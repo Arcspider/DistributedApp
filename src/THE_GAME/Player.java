@@ -25,7 +25,7 @@ public class Player extends GameObject {
 			//Same. Man kunne sætte forskellige farver her. 
 		}
 		g.setColor(Color.BLUE);
-		g.fillRect(x, y, 24, 24);
+		g.fillRect((int)x, (int)y, 24, 24);
 	}
 
 }

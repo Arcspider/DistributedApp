@@ -18,13 +18,15 @@ public class Game extends Canvas implements Runnable {
 	public Game() {
 		handler = new Handler();
 		this.addKeyListener(new KeyInput(handler));
-		
-		
+
 		new Window(WIDTH, HEIGHT, "Title",this);
+
 		//Den her gut tilføjer og kontrollerer alle objekter i spillet.
 		//Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i fremtiden.
-		handler.addObject(new Player(100, 100, ID.Player));
+		Player player1 = new Player(100, 100, ID.Player);
+		handler.addObject(player1);
 		handler.addObject(new Player(200, 200, ID.Player2));
+		handler.addObject(new Zombie(300, 300,ID.Enemy, player1));
 	}
 
 	@Override

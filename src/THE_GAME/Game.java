@@ -38,8 +38,8 @@ public class Game extends Canvas implements Runnable {
 		// fremtiden.
 
 		for (int i = 0; i < number; i++) {
-			handlerPlayer.addObject(new Player(200, 200, "p" + i));
-
+			//handlerPlayer.addObject(new Player(200, 200, "p" + i));
+			handlerPlayer.objects.put(new Player(100, 100, "p" + i));
 		}
 		System.out.println("test");
 		// handler.addObject(new Player(200, 200, ID.Player2));
@@ -67,13 +67,18 @@ public class Game extends Canvas implements Runnable {
 				delta--;
 			}
 			if (gameActive) {
-				render();
+				try {
+					render();
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			}
 			frames++;
 
 			if (System.currentTimeMillis() - timer > 1000) {
 				timer += 1000;
-				System.out.println("FPS: " + frames);
+				//System.out.println("FPS: " + frames);
 				frames = 0;
 			}
 		}
@@ -81,10 +86,10 @@ public class Game extends Canvas implements Runnable {
 	}
 
 	private void tick() throws InterruptedException {
-		handlerPlayer.tick();
+		handlerPlayer.tick2();
 	}
 
-	private void render() {
+	private void render() throws InterruptedException {
 		BufferStrategy bs = this.getBufferStrategy();
 		if (bs == null) {
 			this.createBufferStrategy(3);
@@ -96,7 +101,7 @@ public class Game extends Canvas implements Runnable {
 		g.setColor(Color.gray);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		handlerPlayer.render(g);
+		handlerPlayer.render2(g);
 
 		g.dispose();
 		bs.show();

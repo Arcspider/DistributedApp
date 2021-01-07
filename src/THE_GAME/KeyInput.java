@@ -3,6 +3,8 @@ package THE_GAME;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
+import org.jspace.FormalField;
+
 public class KeyInput extends KeyAdapter{
 	
 	private HandlerPlayer handlerPlayer;
@@ -19,9 +21,12 @@ public class KeyInput extends KeyAdapter{
 	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
+		try {
 		
-		for(int i = 0; i < handlerPlayer.object.size(); i++) {
-			GameObject tempObject = handlerPlayer.object.get(i);
+		Object[] tempObjects;
+		tempObjects = handlerPlayer.objects.query(new FormalField(Player.class));
+		
+		GameObject tempObject = (GameObject) tempObjects[0];
 			
 			if(tempObject.getId().equals(client.getID()) ) {
 				//key events for player1 
@@ -44,7 +49,12 @@ public class KeyInput extends KeyAdapter{
 				}
 				
 			}
-		}
+			} catch (InterruptedException e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			}
+		
+		
 	}
 	
 	public void keyReleased(KeyEvent e) {

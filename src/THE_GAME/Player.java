@@ -20,13 +20,11 @@ public class Player extends GameObject {
 	public void render(Graphics g) {
 		if(id == ID.Player) {
 			//Venter med det her til vi ved hvordan playere fungere sammen med server og klient.
-			g.setColor(Color.RED);
 		}
 		if(id == ID.Player2) {
-			//Same. Man kunne sætte forskellige farver her. 	
-			g.setColor(Color.BLUE);
+			//Same. Man kunne sætte forskellige farver her. 
 		}
-	
+		g.setColor(Color.BLUE);
 		g.fillRect(x, y, 24, 24);
 	}
 

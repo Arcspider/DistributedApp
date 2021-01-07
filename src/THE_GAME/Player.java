@@ -4,12 +4,10 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Player extends GameObject {
-	
+	private int width = 24, height = width;
 	public Player(int x, int y, ID id) {
 		super(x,y,id);
-		
-		
-		
+		this.HP = 100;
 	}
 	
 	public void tick() {
@@ -25,7 +23,13 @@ public class Player extends GameObject {
 			//Same. Man kunne sætte forskellige farver her. 
 		}
 		g.setColor(Color.BLUE);
-		g.fillRect((int)x, (int)y, 24, 24);
+		g.fillRect((int)x, (int)y, width, height);
+	}
+	public int getWidth(){
+		return width;
+	}
+	public int getHeight(){
+		return height;
 	}
 
 }

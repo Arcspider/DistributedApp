@@ -3,7 +3,9 @@ package THE_GAME;
 import java.awt.*;
 
 public class Zombie extends GameObject {
+
     private Player target;
+    private int timer = 0;
     private float acc = 1.5f;
 
     public Zombie(int x, int y, ID id, Player target) {
@@ -11,41 +13,59 @@ public class Zombie extends GameObject {
         this.target = target;
     }
 
+
     @Override
     public void tick() {
-        target = nearestPlayer();
+//        target = nearestPlayer();
         move(target);
+        if (Math.abs(this.x - target.getX()) < 22 && Math.abs(this.y - target.getY()) < 22 && target.getHP() >= 0) {
+            if (timer == 0) {
+                target.attacked();
+                timer = 80;
+            } else {
+                timer--;
+            }
+        } else if(target.getHP() == 0){
+            System.out.println("You are dead!");
+        }
     }
     //TODO: Find other players, to mark as target
-    private Player nearestPlayer() {
+//    private Player nearestPlayer() {
+//
+//        return pp;
+//    }
 
-        return pp;
-    }
-
-    private  void move(Player target){
-        if(this.x < target.x ) {
+    private void move(Player target) {
+        if(Math.abs(this.x - target.getX()) < 21){
+            x += 0;
+        }else if (this.x < target.x + target.getWidth()/2) {
             x += acc;
         }
 
-        if(this.x > target.x ) {
-            x-= acc;
+        if(Math.abs(this.x - target.getX()) < 21){
+            x += 0;
+        }else if (this.x > target.x + target.getWidth()/2) {
+            x -= acc;
         }
 
-        if(this.y < target.y) {
+        if(Math.abs(this.y - target.getY()) < 21){
+            x += 0;
+        }else if (this.y < target.y+target.getHeight()/2) {
             y += acc;
         }
 
-        if(this.y > target.y) {
+        if(Math.abs(this.y - target.getY()) < 21){
+            x += 0;
+        }else if (this.y > target.y+target.getHeight()/2) {
             y -= acc;
         }
 
     }
 
 
-
     @Override
     public void render(Graphics g) {
         g.setColor(Color.GREEN);
-        g.fillRect((int)x, (int)y, 20, 20);
+        g.fillRect((int) x, (int) y, 20, 20);
     }
 }

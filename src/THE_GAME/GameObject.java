@@ -9,6 +9,7 @@ public abstract class GameObject {
 	protected ID id;
 	protected float velX;
 	protected float velY;
+	protected int HP = 0;
 	
 	public GameObject(int x, int y, ID id) {
 		this.x = x;
@@ -43,12 +44,12 @@ public abstract class GameObject {
 	public void setVelY(float velY) {
 		this.velY = velY;
 	}
-	public float getVelX() {
-		return velX;
+	public void attacked (){
+		HP--;
+		System.out.println(""+HP);
 	}
-	public float getVelY() {
-		return velY;
+	public int getHP(){
+		return HP;
 	}
-	
 
 }

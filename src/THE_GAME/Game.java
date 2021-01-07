@@ -26,7 +26,7 @@ public class Game extends Canvas implements Runnable {
 		Player player1 = new Player(100, 100, ID.Player);
 		handler.addObject(player1);
 		handler.addObject(new Player(200, 200, ID.Player2));
-		handler.addObject(new Zombie(300, 300,ID.Enemy, player1));
+		handler.addObject(new Zombie((int)(Math.random()*WIDTH), (int)(Math.random()*HEIGHT),ID.Enemy, player1));
 	}
 
 	@Override

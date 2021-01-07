@@ -3,7 +3,7 @@ package THE_GAME;
 import java.awt.Graphics;
 import java.util.LinkedList;
 
-public class Handler {
+public class HandlerPlayer {
 	
 	//Kan evt. erstattes med et ToupleSpace. 
 	LinkedList<GameObject> object = new LinkedList<GameObject>();

@@ -5,23 +5,25 @@ import java.awt.event.KeyEvent;
 
 public class KeyInput extends KeyAdapter{
 	
-	private Handler handler;
+	private HandlerPlayer handlerPlayer;
 	private boolean pUP;
 	private boolean pDOWN;
 	private boolean pLEFT;
 	private boolean pRIGHT;
+	private Client client; 
 	
-	public KeyInput(Handler handler) {
-		this.handler = handler;
+	public KeyInput(HandlerPlayer handlerPlayer,Client client) {
+		this.handlerPlayer = handlerPlayer;
+		this.client = client;
 	}
 	
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 		
-		for(int i = 0; i < handler.object.size(); i++) {
-			GameObject tempObject = handler.object.get(i);
+		for(int i = 0; i < handlerPlayer.object.size(); i++) {
+			GameObject tempObject = handlerPlayer.object.get(i);
 			
-			if(tempObject.getId() == ID.Player) {
+			if(tempObject.getId().equals(client.getID()) ) {
 				//key events for player1 
 				
 				if(key == KeyEvent.VK_W) {
@@ -48,10 +50,10 @@ public class KeyInput extends KeyAdapter{
 	public void keyReleased(KeyEvent e) {
 		int key = e.getKeyCode();
 		
-		for(int i = 0; i < handler.object.size(); i++) {
-			GameObject tempObject = handler.object.get(i);
+		for(int i = 0; i < handlerPlayer.object.size(); i++) {
+			GameObject tempObject = handlerPlayer.object.get(i);
 			
-			if(tempObject.getId() == ID.Player) {
+			if(tempObject.getId().equals(client.getID())) {
 				if(key == KeyEvent.VK_W) {
 					pUP = false;
 					if(pDOWN) {

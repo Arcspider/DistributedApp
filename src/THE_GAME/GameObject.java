@@ -5,13 +5,13 @@ import java.awt.Graphics;
 public abstract class GameObject {
 	
 	protected int x, y;
-	protected ID id;
+	protected String id;
 	protected int velX, velY;
 	
-	public GameObject(int x, int y, ID id) {
+	public GameObject(int x, int y, String string) {
 		this.x = x;
 		this.y = y;
-		this.id = id;
+		this.id = string;
 	}
 	
 	public abstract void tick();
@@ -29,10 +29,7 @@ public abstract class GameObject {
 	public int getY() {
 		return y;
 	}
-	public void setId(ID id) {
-		this.id = id;
-	}
-	public ID getId() {
+	public String getId() {
 		return id;
 	}
 	public void setVelX(int velX) {

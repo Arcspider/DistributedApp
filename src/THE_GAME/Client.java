@@ -8,21 +8,26 @@ import org.jspace.FormalField;
 import org.jspace.RemoteSpace;
 
 public class Client {
-	private String URI = "tcp://localhost:31145/game?keep";
-	private RemoteSpace game;
+	private int port = 31145;
+	private String URI = "tcp://localhost:31145/lobby?keep";
+	private RemoteSpace lobby;
 	private String id;
 	
 	
+	public Client() {
+		
+	}
 	
 	public void joinGame()  {
 		try {
-			game = new RemoteSpace(URI);
+			lobby = new RemoteSpace(URI);
 		
 		Object[] t;
 		try {
-			t = game.get(new ActualField("getID"),new ActualField("server"),new FormalField(String.class));
+			t = lobby.get(new ActualField("getID"),new ActualField("server"),new FormalField(String.class));
 		id = (String) t[2];
-		game.put("server",id,"hasID");
+		lobby.put("server",id,"hasID");
+
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -36,6 +41,9 @@ public class Client {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 	}
+		
+}	public String getID() {
+			return id;
+		}
 	
-}
 }

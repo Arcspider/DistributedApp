@@ -37,12 +37,11 @@ public class Game extends Canvas implements Runnable {
 		// Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i
 		// fremtiden.
 
-		for (int i = 0; i < number; i++) {
+		
+			handlerPlayer.objects.put(new Player(100, 100, client.getID()),client.getID());
 			//handlerPlayer.addObject(new Player(200, 200, "p" + i));
-			handlerPlayer.objects.put(new Player(100, 100, "p" + i));
-		}
+		
 		System.out.println("test");
-		// handler.addObject(new Player(200, 200, ID.Player2));
 	}
 
 	@Override
@@ -86,7 +85,7 @@ public class Game extends Canvas implements Runnable {
 	}
 
 	private void tick() throws InterruptedException {
-		handlerPlayer.tick2();
+		handlerPlayer.tick();
 	}
 
 	private void render() throws InterruptedException {
@@ -101,7 +100,7 @@ public class Game extends Canvas implements Runnable {
 		g.setColor(Color.gray);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		handlerPlayer.render2(g);
+		handlerPlayer.render(g);
 
 		g.dispose();
 		bs.show();

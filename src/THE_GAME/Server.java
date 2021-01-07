@@ -11,7 +11,7 @@ public class Server implements Runnable {
 	private SpaceRepository repository = new SpaceRepository();
 	private Space lobbySpace = new SequentialSpace();
 	private int numberOfJoinPlayers = 0;
-	private int maxNumberOfJoinPlayers = 2;
+	private int maxNumberOfJoinPlayers = 1;
 	private String nextID = "p0";
 
 	public Server() {
@@ -43,7 +43,6 @@ public class Server implements Runnable {
 				if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
 					nextID = "p" + (numberOfJoinPlayers);
 					lobbySpace.put("getID", "server", "p" + (numberOfJoinPlayers));
-
 				} else {
 					for (int i = 0; i < numberOfJoinPlayers; i++) {
 						lobbySpace.put("p" + i, "go", numberOfJoinPlayers);

@@ -11,7 +11,7 @@ public class Client {
 	private int port = 31145;
 	private String URI = "tcp://localhost:31145/lobby?keep";
 	private RemoteSpace lobby;
-	private String id;
+	private int id;
 	
 	
 	public Client() {
@@ -24,9 +24,9 @@ public class Client {
 		
 		Object[] t;
 		try {
-			t = lobby.get(new ActualField("getID"),new ActualField("server"),new FormalField(String.class));
-		id = (String) t[2];
-		lobby.put("server",id,"hasID");
+			t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
+		id = (int) t[2];
+		lobby.put("gotID",id);
 
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
@@ -42,7 +42,7 @@ public class Client {
 			e.printStackTrace();
 	}
 		
-}	public String getID() {
+}	public int getID() {
 			return id;
 		}
 	

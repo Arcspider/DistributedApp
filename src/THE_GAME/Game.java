@@ -26,11 +26,11 @@ public class Game extends Canvas implements Runnable {
 	private RemoteSpace lobby;
 
 	public Game() throws UnknownHostException, IOException, InterruptedException {
+		new Window(WIDTH, HEIGHT, "Title", this);
 		handlerPlayer = new HandlerPlayer(lobby,client);
 		lobby = new RemoteSpace(URI);
 		this.addKeyListener(new KeyInput(client, lobby));
 		Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
-		new Window(WIDTH, HEIGHT, "Title", this);
 
 		// Den her gut tilføjer og kontrollerer alle objekter i spillet.
 		// Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i

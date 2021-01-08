@@ -33,6 +33,8 @@ public class Game extends Canvas implements Runnable {
 		//Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 
 		handlerPlayer.toRender.put(new Player(200,200,0),client.getID());
+		handlerPlayer.toRender.put(new Player(300,300,1),client.getID());
+
 		
 		System.out.println("test");
 	}
@@ -47,7 +49,7 @@ public class Game extends Canvas implements Runnable {
 		double delta = 0.0;
 		long now = System.nanoTime();
 		while (gameActive) {
-			
+
 			if (gameActive) {
 				try {
 					render();
@@ -75,11 +77,12 @@ public class Game extends Canvas implements Runnable {
 
 		Graphics g = bs.getDrawGraphics();
 
-		g.setColor(Color.grey);
-		System.out.println("rendered");
+		g.setColor(Color.GRAY);
+//		System.out.println("rendered");
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
 		handlerPlayer.render(g);
+//		handlerPlayer.render2(g);
 
 		g.dispose();
 		bs.show();

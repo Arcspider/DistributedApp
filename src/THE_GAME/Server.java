@@ -127,7 +127,7 @@ public class Server implements Runnable {
 		for (int i = 0; i < playerTick.size(); i++) {
 			System.out.println("tick");
 			playerTick.get(i).tick();
-			lobby.put(0,"move",playerTick.get(i).getX(),playerTick.get(i).getY());
+			lobby.put(0,"move",playerTick.get(i));
 		}
 	}
 

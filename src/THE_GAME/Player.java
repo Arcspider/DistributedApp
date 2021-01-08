@@ -10,8 +10,8 @@ public class Player extends GameObject {
 	}
 	
 	public void tick() {
-		x += velX;
-		y += velY;
+		this.x += velX;
+		this.y += velY;
 	}
 	
 	public void render(Graphics g) {
@@ -24,4 +24,5 @@ public class Player extends GameObject {
 		g.setColor(Color.BLUE);
 		g.fillRect(x, y, 24, 24);
 	}
+
 }

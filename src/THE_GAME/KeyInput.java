@@ -14,6 +14,7 @@ public class KeyInput extends KeyAdapter {
 	private boolean pLEFT;
 	private boolean pRIGHT;
 	private Client client;
+	private int x,y;
 
 	public KeyInput(HandlerPlayer handlerPlayer, Client client) {
 		this.handlerPlayer = handlerPlayer;
@@ -53,6 +54,7 @@ public class KeyInput extends KeyAdapter {
 				}
 
 			}
+
 			handlerPlayer.objects.put(tempObject,client.getID());
 
 		} catch (InterruptedException e1) {

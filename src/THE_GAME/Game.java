@@ -37,7 +37,6 @@ public class Game extends Canvas implements Runnable {
 		// Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i
 		// fremtiden.
 
-
 			handlerPlayer.objects.put(new Player(100, 100, client.getID()),client.getID());
 			//handlerPlayer.addObject(new Player(200, 200, "p" + i));
 		

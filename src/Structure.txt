@@ -1,0 +1,51 @@
+
+=== Protocol ===
+
+space: spacey
+
+interface server:
+	createID
+	go
+	update_move
+
+interface client:
+	gotID
+	request_move
+	stop
+
+Goal: create pid.
+	server -> ("createID", id)
+	client <- ("createID", id?)
+	client -> ("gotID", id)
+	server <- ("gotID", id?)
+
+Goal: start game
+	if playerCount == 4:
+		server  -> (client#1, "go", 4)
+		client1 <- (client#1, "go", int?)
+		...
+
+
+Goal: move player
+	press():
+		client# -> (client#, "move", "left")
+		server  <- (client?, "move", str?)
+		broadcast(client#, "move", x,y)
+
+	release:
+		client# -> (client#, "stop", "left")
+=================================
+
+
+Client:
+	mainThread (JFrame):
+	keyListener:
+		get()
+	gameLoop:
+		update()
+		render()
+		getp/queryp()
+
+	handle():
+		run():
+			get("move")

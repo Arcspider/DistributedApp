@@ -13,7 +13,7 @@ public abstract class GameObject {
 		this.y = y;
 		this.id = string;
 	}
-	
+
 	public abstract void tick();
 	public abstract void render(Graphics g);
 	
@@ -21,7 +21,7 @@ public abstract class GameObject {
 		this.x = x;
 	}
 	public void setY(int y) {
-		this.y = x;
+		this.y = y;
 	}
 	public int getX() {
 		return x;
@@ -44,6 +44,12 @@ public abstract class GameObject {
 	public int getVelY() {
 		return velY;
 	}
-	
+
+	public void dx(int x) {
+		this.x += x;
+	}
+	public void dy(int y) {
+		this.y += y;
+	}
 
 }

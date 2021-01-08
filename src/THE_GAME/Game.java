@@ -27,13 +27,12 @@ public class Game extends Canvas implements Runnable {
 
 	public Game() throws UnknownHostException, IOException, InterruptedException {
 		new Window(WIDTH, HEIGHT, "Title", this);
+		lobby = new RemoteSpace(URI);
 		handlerPlayer = new HandlerPlayer(lobby,client);
 		this.addKeyListener(new KeyInput( client,lobby));
-		Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
+		//Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 
-		// Den her gut tilføjer og kontrollerer alle objekter i spillet.
-		// Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i
-		// fremtiden.
+		handlerPlayer.toRender.put(new Player(200,200,0),client.getID());
 		
 		System.out.println("test");
 	}
@@ -53,7 +52,6 @@ public class Game extends Canvas implements Runnable {
 				try {
 					render();
 				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 			}
@@ -77,7 +75,8 @@ public class Game extends Canvas implements Runnable {
 
 		Graphics g = bs.getDrawGraphics();
 
-		g.setColor(Color.gray);
+		g.setColor(Color.grey);
+		System.out.println("rendered");
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 
 		handlerPlayer.render(g);

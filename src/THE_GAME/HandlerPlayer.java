@@ -20,14 +20,23 @@ public class HandlerPlayer {
 		toRender = new SequentialSpace();
 	}
 
+	
 	public void render(Graphics g) throws InterruptedException {
+		Object[] tempObjects = toRender.query(new FormalField(Player.class),new FormalField(String.class));
+			GameObject temp = (GameObject) tempObjects[0];
+			
+			temp.render(g);
+	}
+	
+	
+	public void render2(Graphics g) throws InterruptedException {
 		Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
 				new FormalField(Player.class));
 		
 		if (jobs != null) {
-			System.out.println("handler: yes");
 			// This only works with 1 player(and no other entities) right now.
 			GameObject entity = (GameObject) jobs[2];
+			
 			entity.render(g);
 			
 			

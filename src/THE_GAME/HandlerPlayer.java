@@ -14,16 +14,16 @@ public class HandlerPlayer {
 	
 	private String URI = "tcp://localhost:31145/lobby?keep";
 	Space objects;
-	
+
 	public HandlerPlayer() throws UnknownHostException, IOException {
 		objects = new RemoteSpace(URI);
-		
+
 	}
 	
 	//Kan evt. erstattes med et ToupleSpace. 
 	//LinkedList<GameObject> object = new LinkedList<GameObject>();
 	
-	//Space objects = new SequentialSpace();
+//	Space objects = new SequentialSpace();
 	
 	//Denne metode looper igennem alle game objects. Kan evt. erstattes med tuples i et TupleSpace. 
 //	public void tick() {
@@ -34,10 +34,12 @@ public class HandlerPlayer {
 //		}
 //	}
 	public void tick() throws InterruptedException {
-		Object[] tempObjects = objects.query(new FormalField(Player.class),new FormalField(String.class));
+		Object[] tempObjects = objects.queryp(new FormalField(Player.class),new FormalField(String.class));
+		if (tempObjects != null){
 		GameObject temp = (GameObject) tempObjects[0];
-		
 		temp.tick();
+		}
+
 	}
 	
 //	public void render(Graphics g) {

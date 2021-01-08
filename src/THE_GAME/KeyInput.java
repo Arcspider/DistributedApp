@@ -28,7 +28,7 @@ public class KeyInput extends KeyAdapter {
 			tempObjects = handlerPlayer.objects.get(new FormalField(Player.class),new ActualField(client.getID()));
 			System.out.println("test");
 			GameObject tempObject = (GameObject) tempObjects[0];
-
+// Når man bruger online versionen, så opdateres tick() ikke
 			if (tempObject.getId().equals(client.getID())) {
 				// key events for player1
 
@@ -53,7 +53,6 @@ public class KeyInput extends KeyAdapter {
 				}
 
 			}
-
 			handlerPlayer.objects.put(tempObject,client.getID());
 
 		} catch (InterruptedException e1) {

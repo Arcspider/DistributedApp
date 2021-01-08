@@ -4,11 +4,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 public class Player extends GameObject {
-	
 	public Player(int x, int y, String string) {
 		super(x,y,string);
-		
-		
 		
 	}
 	
@@ -27,5 +24,4 @@ public class Player extends GameObject {
 		g.setColor(Color.BLUE);
 		g.fillRect(x, y, 24, 24);
 	}
-
 }

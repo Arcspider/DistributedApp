@@ -25,7 +25,7 @@ public class Client {
 		Object[] t;
 		try {
 			t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
-		id = (int) t[2];
+		id = (int) t[1];
 		lobby.put("gotID",id);
 
 		} catch (InterruptedException e) {

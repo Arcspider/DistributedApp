@@ -23,7 +23,7 @@ public class HandlerPlayer {
 				new FormalField(Integer.class), new FormalField(Integer.class));
 		if (jobs != null) {
 			// This only works with 1 player(and no other entities) right now.
-			GameObject entity = new Player((int) jobs[2], (int) jobs[3], (int) jobs[1]);
+			GameObject entity = new Player((int) jobs[1], (int) jobs[2], (int) jobs[0]);
 			entity.render(g);
 			// We don't have the object to move, but we have a client, the command and the
 			// position.

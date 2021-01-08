@@ -26,15 +26,12 @@ public class Game extends Canvas implements Runnable {
 	private RemoteSpace lobby;
 
 	public Game() throws UnknownHostException, IOException, InterruptedException {
+	
+		lobby = new RemoteSpace(URI);	
 		handlerPlayer = new HandlerPlayer(lobby,client);
-		lobby = new RemoteSpace(URI);
-		this.addKeyListener(new KeyInput(client, lobby));
+		this.addKeyListener(new KeyInput( client,lobby));
 		Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 		new Window(WIDTH, HEIGHT, "Title", this);
-
-		// Den her gut tilføjer og kontrollerer alle objekter i spillet.
-		// Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i
-		// fremtiden.
 		
 		System.out.println("test");
 	}
@@ -47,15 +44,9 @@ public class Game extends Canvas implements Runnable {
 		double amountOfTicks = 60.0;
 		double ns = 1000000000 / amountOfTicks;
 		double delta = 0.0;
+		long now = System.nanoTime();
 		while (gameActive) {
-			long now = System.nanoTime();
-			delta += (now - lastTime) / ns;
-			lastTime = now;
-			while (delta >= 1) {
-				
-				}
-				delta--;
-			}
+			
 			if (gameActive) {
 				try {
 					render();
@@ -71,11 +62,8 @@ public class Game extends Canvas implements Runnable {
 //				System.out.println("FPS: " + frames);
 				frames = 0;
 			}
+		}
 		gameStop();
-	}
-
-	private void tick() throws InterruptedException {
-		//Der sker ikke noget lige nu.
 	}
 
 	private void render() throws InterruptedException {

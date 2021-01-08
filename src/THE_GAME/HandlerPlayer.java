@@ -19,15 +19,19 @@ public class HandlerPlayer {
 	}
 
 	public void render(Graphics g) throws InterruptedException {
-		Object[] jobs = fromServer.getp(new FormalField(Integer.class), new ActualField("move"),
-				new FormalField(Integer.class), new FormalField(Integer.class));
+		Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
+				new FormalField(Player.class));
+		
 		if (jobs != null) {
+			System.out.println("handler: yes");
 			// This only works with 1 player(and no other entities) right now.
-			GameObject entity = new Player((int) jobs[1], (int) jobs[2], (int) jobs[0]);
+			GameObject entity = (GameObject) jobs[2];
 			entity.render(g);
 			// We don't have the object to move, but we have a client, the command and the
 			// position.
 
+		}else {
+			System.out.println("handler: no");
 		}
 
 	}

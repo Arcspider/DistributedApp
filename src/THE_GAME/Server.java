@@ -21,6 +21,8 @@ public class Server implements Runnable {
     private ArrayList<Player> playerList = new ArrayList<Player>();
     private ArrayList<Player> playerTick = new ArrayList<Player>();
     private int pSpeed=5;
+    
+    int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 
     final int MAX_FRAMESKIP = 5;
     final int TICKS_PER_SECOND = 25;

@@ -5,16 +5,20 @@ import java.awt.Graphics;
 import java.util.Random;
 
 public class Player extends GameObject {
+	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private boolean pUP, pDOWN, pLEFT, pRIGHT;
     public Player(int x, int y, int id) {
         super(x, y, id);
-        
         pUP = pDOWN = pLEFT = pRIGHT = false;
     }
 
     public void tick() {
+    	if(!(x+velX >= WIDTH - 36) && !(x+velX <= 0)) {
         x += velX;
+    	}
+    	if(!(y+velY >= HEIGHT - 60) && !(y+velY <= 0)) {
         y += velY;
+    	}
     }
 
     public void render(Graphics g) {

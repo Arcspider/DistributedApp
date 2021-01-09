@@ -20,6 +20,7 @@ public class Server implements Runnable {
     private int nextID = 0;
     private ArrayList<Player> playerList = new ArrayList<Player>();
     private ArrayList<Player> playerTick = new ArrayList<Player>();
+    private int pSpeed=5;
 
     final int MAX_FRAMESKIP = 5;
     final int TICKS_PER_SECOND = 25;
@@ -97,19 +98,19 @@ public class Server implements Runnable {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
                 switch (player[2] + "") {
                     case ("left"):
-                        playerList.get((int) player[0]).setVelX(-3);
+                        playerList.get((int) player[0]).setVelX(-pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
                         break;
                     case ("right"):
-                        playerList.get((int) player[0]).setVelX(3);
+                        playerList.get((int) player[0]).setVelX(pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
                         break;
                     case ("up"):
-                        playerList.get((int) player[0]).setVelY(-3);
+                        playerList.get((int) player[0]).setVelY(-pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
                         break;
                     case ("down"):
-                        playerList.get((int) player[0]).setVelY(3);
+                        playerList.get((int) player[0]).setVelY(pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
                         break;
                     default:
@@ -145,10 +146,17 @@ public class Server implements Runnable {
 
     public void tick() throws InterruptedException {
         for (int i = 0; i < playerTick.size(); i++) {
-//          System.out.println("tick");
-        	
-            playerTick.get(i).tick();
-            lobby.put(playerTick.get(i).getId(), "move", playerTick.get(i));
+
+//            System.out.println("tick");
+            if(playerTick.get(i).getId() == i){
+                playerTick.get(i).tick();
+//            System.out.println(playerTick.get(i).getX() + "");
+//            System.out.println("Server: tick");
+//            System.out.println(""+playerTick.get(i).getY());
+                lobby.put(playerTick.get(i).getId(), "move", playerTick.get(i));
+            }
+
+
         }
     }
 

@@ -5,26 +5,25 @@ import java.awt.Dimension;
 
 import javax.swing.JFrame;
 
-public class Window extends Canvas {
+public class Window extends JFrame {
 
     private static final long serialVersionUID = 1512593011545432713L;
 
     public Window(int width, int height, String title, Game game) {
 
-        JFrame frame = new JFrame(title);
+        setPreferredSize(new Dimension(width, height));
+        setMaximumSize(new Dimension(width, height));
+        setMinimumSize(new Dimension(width, height));
+        setTitle(title);
 
-        frame.setPreferredSize(new Dimension(width, height));
-        frame.setMaximumSize(new Dimension(width, height));
-        frame.setMinimumSize(new Dimension(width, height));
+        setFocusable(true);
+        requestFocus();
 
-        frame.setFocusable(true);
-        frame.requestFocus();
-
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-        frame.setLocationRelativeTo(null);
-        frame.add(game);
-        frame.setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        add(game);
+        setVisible(true);
         game.gameStart();
     }
 }

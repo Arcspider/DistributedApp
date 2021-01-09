@@ -1,13 +1,13 @@
 package THE_GAME;
 
-import java.awt.Graphics;
-import java.io.IOException;
-import java.net.UnknownHostException;
-
 import org.jspace.ActualField;
 import org.jspace.FormalField;
 import org.jspace.SequentialSpace;
 import org.jspace.Space;
+
+import java.awt.*;
+import java.io.IOException;
+import java.net.UnknownHostException;
 
 public class HandlerPlayer {
     Client client;
@@ -21,8 +21,8 @@ public class HandlerPlayer {
     }
 
 
-    public void render(Graphics g) throws InterruptedException {
-        Object[] tempObjects = toRender.queryp(new FormalField(Player.class), new FormalField(Integer.class));
+    public void render2(Graphics g) throws InterruptedException {
+        Object[] tempObjects = fromServer.queryp(new FormalField(Player.class), new FormalField(Integer.class));
 
         if (tempObjects != null) {
             GameObject temp = (GameObject) tempObjects[0];
@@ -33,7 +33,8 @@ public class HandlerPlayer {
     }
 
 
-    public void render2(Graphics g) throws InterruptedException {
+    public void render(Graphics g) throws InterruptedException {
+        System.out.println("Render call");
         Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
                 new FormalField(Player.class));
 
@@ -48,7 +49,7 @@ public class HandlerPlayer {
             // position.
 
         } else {
-            System.out.println("handler: no");
+//            System.out.println("handler: no");
         }
 
     }

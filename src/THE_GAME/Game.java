@@ -32,11 +32,10 @@ public class Game extends Canvas implements Runnable {
         this.addKeyListener(new KeyInput(lobby, client));
         //Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 
-        handlerPlayer.toRender.put(new Player(200, 200, 0), client.getID());
-//		handlerPlayer.toRender.put(new Player(300,300,1),client.getID());
+//        handlerPlayer.fromServer.put(new Player(200, 200, 0), client.getID());
+//		handlerPlayer.fromServer.put(new Player(300,300,1),client.getID());
 
 
-        System.out.println("test");
     }
 
     @Override
@@ -50,12 +49,10 @@ public class Game extends Canvas implements Runnable {
         long now = System.nanoTime();
         while (gameActive) {
 
-            if (gameActive) {
-                try {
-                    render();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+            try {
+                render();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
             frames++;
 
@@ -106,23 +103,28 @@ public class Game extends Canvas implements Runnable {
 
     public static void main(String[] args) throws IOException, InterruptedException {
         BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
+        System.out.println("host or join: ");
         while (true) {
-            System.out.println("host or join: ");
             String s = input.readLine();
-            if (s.equals("host")) {
-                new Thread(new Server()).start();
-                System.out.println("Join game yes or no: ");
-                s = input.readLine();
-                if (s.equals("yes")) {
+            switch (s) {
+                case "host":
+                    new Thread(new Server()).start();
+                    System.out.println("Join game yes or no: ");
+                    s = input.readLine();
+                    if (s.equals("yes")) {
+                        System.out.println("Enter game with: ready ");
+                        client = new Client();
+                        client.joinGame();
+                    }
+                    break;
+                case "join":
+                    System.out.println("Enter game with: ready ");
                     client = new Client();
                     client.joinGame();
-                }
-            } else if (s.equals("join")) {
-                client = new Client();
-                client.joinGame();
-            } else if (s.equals("ready")) {
-
-                new Game();
+                    break;
+                case "ready":
+                    new Game();
+                    break;
             }
         }
     }

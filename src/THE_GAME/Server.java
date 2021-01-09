@@ -134,6 +134,7 @@ public class Server implements Runnable {
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("right"):
+                    	playerList.get((int) player[0]).setDirection("right",false);
                     	if(playerList.get((int) player[0]).getDirection("left") == true) {
                     		playerList.get((int) player[0]).setVelX(-pSpeed);
                     	} else {
@@ -142,6 +143,7 @@ public class Server implements Runnable {
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("up"):
+                    	playerList.get((int) player[0]).setDirection("up",false);
                     	if(playerList.get((int) player[0]).getDirection("down") == true) {
                     		playerList.get((int) player[0]).setVelY(pSpeed);
                     	} else {
@@ -150,6 +152,7 @@ public class Server implements Runnable {
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("down"):
+                    	playerList.get((int) player[0]).setDirection("down",false);
                     	if(playerList.get((int) player[0]).getDirection("up") == true) {
                     		playerList.get((int) player[0]).setVelY(-pSpeed);
                     	} else {

@@ -20,19 +20,6 @@ public class HandlerPlayer {
         toRender = new SequentialSpace();
     }
 
-
-    public void render2(Graphics g) throws InterruptedException {
-        Object[] tempObjects = fromServer.queryp(new FormalField(Player.class), new FormalField(Integer.class));
-
-        if (tempObjects != null) {
-            GameObject temp = (GameObject) tempObjects[0];
-            temp.render(g);
-
-        }
-
-    }
-
-
     public void render(Graphics g) throws InterruptedException {
         Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
                 new FormalField(Player.class));

@@ -5,9 +5,11 @@ import java.awt.Graphics;
 import java.util.Random;
 
 public class Player extends GameObject {
+	private boolean pUP, pDOWN, pLEFT, pRIGHT;
     public Player(int x, int y, int id) {
         super(x, y, id);
         
+        pUP = pDOWN = pLEFT = pRIGHT = false;
     }
 
     public void tick() {
@@ -16,16 +18,25 @@ public class Player extends GameObject {
     }
 
     public void render(Graphics g) {
-//		if(id == ID.Player) {
-//			//Venter med det her til vi ved hvordan playere fungere sammen med server og klient.
-//		}
-//		if(id == ID.Player2) {
-//			//Same. Man kunne sætte forskellige farver her. 
-//		}
-    	//int rand = random.nextInt(50);
+
         g.setColor(Color.BLUE);
         g.fillRect(x, y, 24, 24);
-        System.out.println("Drawn square at: " + x + " " + y);
+        //System.out.println("Drawn square at: " + x + " " + y);
+    }
+    
+    public void setDirection(String id,boolean val) {
+    	if(id == "up") pUP = val;
+    	if(id == "down") pDOWN = val;
+    	if(id == "left") pLEFT = val;
+    	if(id == "right") pRIGHT = val;
+    	
+    }
+    public boolean getDirection(String id) {
+    	if(id == "up") return pUP;
+    	if(id == "down") return pDOWN;
+    	if(id == "left") return pLEFT;
+    	if(id == "right") return pRIGHT;
+    	return false;
     }
 
 }

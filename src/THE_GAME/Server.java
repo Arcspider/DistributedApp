@@ -11,6 +11,7 @@ import org.jspace.SpaceRepository;
 import org.jspace.StackSpace;
 
 public class Server implements Runnable {
+	
     private String URI = "tcp://localhost:31145/?keep";
     private SpaceRepository repository = new SpaceRepository();
     private Space lobby = new StackSpace();
@@ -115,20 +116,25 @@ public class Server implements Runnable {
 
                 }
             }
-            player = lobby.getp(new FormalField(String.class), new ActualField("stop"), new FormalField(String.class));
+            player = lobby.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
             if (player != null) {
                 switch (player[2] + "") {
                     case ("left"):
-
+                        playerList.get((int) player[0]).setVelX(0);
+                        playerTick.remove(playerList.get((int) player[0]));
+                        System.out.println();
                         break;
                     case ("right"):
-
+                        playerList.get((int) player[0]).setVelX(0);
+                        playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("up"):
-
+                        playerList.get((int) player[0]).setVelY(0);
+                        playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("down"):
-
+                        playerList.get((int) player[0]).setVelY(0);
+                        playerTick.remove(playerList.get((int) player[0]));
                         break;
                     default:
 
@@ -139,11 +145,9 @@ public class Server implements Runnable {
 
     public void tick() throws InterruptedException {
         for (int i = 0; i < playerTick.size(); i++) {
-//            System.out.println("tick");
+//          System.out.println("tick");
         	
             playerTick.get(i).tick();
-            System.out.println(playerTick.get(i).getX() + ""); 
-            System.out.println("Server: tick");
             lobby.put(playerTick.get(i).getId(), "move", playerTick.get(i));
         }
     }

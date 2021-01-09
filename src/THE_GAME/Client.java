@@ -13,11 +13,7 @@ public class Client {
 	private RemoteSpace lobby;
 	private int id;
 	
-	
-	public Client() {
-		
-	}
-	
+
 	public void joinGame()  {
 		try {
 			lobby = new RemoteSpace(URI);
@@ -27,6 +23,7 @@ public class Client {
 			t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
 		id = (int) t[1];
 		lobby.put("gotID",id);
+		lobby.put(id, "move", new Player(200,200,id));
 
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block

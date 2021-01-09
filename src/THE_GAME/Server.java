@@ -1,6 +1,7 @@
 package THE_GAME;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
@@ -18,19 +19,22 @@ public class Server implements Runnable {
     private ArrayList<Player> playerList = new ArrayList<Player>();
     private ArrayList<Player> playerTick = new ArrayList<Player>();
 
+    final int MAX_FRAMESKIP = 5;
+    final int TICKS_PER_SECOND = 25;
+    final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
+
     public Server() {
 
     }
 
     public void run() {
         repository.add("lobby", lobby);
-
         repository.addGate(URI);
+
         try {
             lobbyState();
             gameState();
         } catch (InterruptedException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
@@ -38,13 +42,11 @@ public class Server implements Runnable {
 
     public void lobbyState() throws InterruptedException {
         lobby.put("createID", nextID);
-        nextID++;
         while (true) {
-
             Object[] t = lobby.get(new ActualField("gotID"), new ActualField(nextID));
+            System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
             playerList.add(new Player(200, 200, 0));
             numberOfJoinPlayers++;
-            System.out.println("Server: Player" + numberOfJoinPlayers + " has join");
             if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
                 nextID = numberOfJoinPlayers;
                 lobby.put("createID", numberOfJoinPlayers);
@@ -54,11 +56,12 @@ public class Server implements Runnable {
                 }
                 break;
             }
-
         }
     }
 
     public void gameState() throws InterruptedException {
+        double next_game_tick = System.currentTimeMillis();
+        int loops;
         while (true) {
             int frames = 0;
             long timer = System.currentTimeMillis();
@@ -67,11 +70,19 @@ public class Server implements Runnable {
             double ns = 1000000000 / amountOfTicks;
             double delta = 0.0;
             long now = System.nanoTime();
+            loops = 0;
+
+
             delta += (now - lastTime) / ns;
-            lastTime = now;
-            while (delta >= 1) {
+//            System.out.println((double)delta+"");
+//            while (delta >= 1.0) {
+            while (System.currentTimeMillis() > next_game_tick
+                    && loops < MAX_FRAMESKIP) {
                 try {
+//                    System.out.println("tick tock");
                     tick();
+                    next_game_tick += SKIP_TICKS;
+                    loops++;
                 } catch (InterruptedException e) {
                     // TODO Auto-generated catch block
                     e.printStackTrace();
@@ -81,7 +92,7 @@ public class Server implements Runnable {
             Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
                     new FormalField(String.class));
             if (player != null) {
-                System.out.println(player[2]);
+//                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
                 switch (player[2] + "") {
                     case ("left"):
                         playerList.get((int) player[0]).setVelX(-3);
@@ -127,9 +138,10 @@ public class Server implements Runnable {
 
     public void tick() throws InterruptedException {
         for (int i = 0; i < playerTick.size(); i++) {
-            System.out.println("tick");
+//            System.out.println("tick");
             playerTick.get(i).tick();
-            lobby.put(0, "move", playerTick.get(i));
+            System.out.println(playerTick.get(i).getX() + "");
+            lobby.put(playerTick.get(i).getId(), "move", playerTick.get(i));
         }
     }
 

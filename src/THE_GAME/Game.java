@@ -8,6 +8,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
@@ -24,11 +25,13 @@ public class Game extends Canvas implements Runnable {
     private HandlerPlayer handlerPlayer;
     private String URI = "tcp://localhost:31145/lobby?keep";
     private RemoteSpace lobby;
+    private ArrayList<Player> player = new ArrayList<Player>();
 
     public Game() throws UnknownHostException, IOException, InterruptedException {
         new Window(WIDTH, HEIGHT, "Title", this);
         lobby = new RemoteSpace(URI);
-        handlerPlayer = new HandlerPlayer(lobby, client);
+        new Thread(new GameData(player)).start();
+        handlerPlayer = new HandlerPlayer(player, client);
         this.addKeyListener(new KeyInput(lobby, client));
         //Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 

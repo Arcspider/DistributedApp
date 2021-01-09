@@ -36,8 +36,8 @@ public class HandlerPlayer {
     public void render(Graphics g) throws InterruptedException {
         Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
                 new FormalField(Player.class));
-
         if (jobs != null) {
+        	
             // This only works with 1 player(and no other entities) right now.
             GameObject entity = (GameObject) jobs[2];
 

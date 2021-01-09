@@ -25,7 +25,7 @@ public class Player extends GameObject {
     	//int rand = random.nextInt(50);
         g.setColor(Color.BLUE);
         g.fillRect(x, y, 24, 24);
-        System.out.println("Drawn square at: " + x + " " + y);
+//        System.out.println("Drawn square at: " + x + " " + y);
     }
 
 }

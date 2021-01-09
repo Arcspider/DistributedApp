@@ -98,20 +98,24 @@ public class Server implements Runnable {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
                 switch (player[2] + "") {
                     case ("left"):
-                        playerList.get((int) player[0]).setVelX(-pSpeed);
-                        playerTick.add(playerList.get((int) player[0]));
+                    	playerList.get((int) player[0]).setVelX(-pSpeed);
+                    	playerTick.add(playerList.get((int) player[0]));
+                    	playerList.get((int) player[0]).setDirection("left",true);
                         break;
                     case ("right"):
                         playerList.get((int) player[0]).setVelX(pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
+                        playerList.get((int) player[0]).setDirection("right",true);
                         break;
                     case ("up"):
                         playerList.get((int) player[0]).setVelY(-pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
+                        playerList.get((int) player[0]).setDirection("up",true);
                         break;
                     case ("down"):
                         playerList.get((int) player[0]).setVelY(pSpeed);
                         playerTick.add(playerList.get((int) player[0]));
+                        playerList.get((int) player[0]).setDirection("down",true);
                         break;
                     default:
 
@@ -121,20 +125,36 @@ public class Server implements Runnable {
             if (player != null) {
                 switch (player[2] + "") {
                     case ("left"):
-                        playerList.get((int) player[0]).setVelX(0);
+                    	playerList.get((int) player[0]).setDirection("left",false);
+                    	if(playerList.get((int) player[0]).getDirection("right") == true) {
+                    		playerList.get((int) player[0]).setVelX(pSpeed);
+                    	} else {
+                    		playerList.get((int) player[0]).setVelX(0);                    		
+                    	}
                         playerTick.remove(playerList.get((int) player[0]));
-                        System.out.println();
                         break;
                     case ("right"):
-                        playerList.get((int) player[0]).setVelX(0);
+                    	if(playerList.get((int) player[0]).getDirection("left") == true) {
+                    		playerList.get((int) player[0]).setVelX(-pSpeed);
+                    	} else {
+                    		playerList.get((int) player[0]).setVelX(0);                    		
+                    	}
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("up"):
-                        playerList.get((int) player[0]).setVelY(0);
+                    	if(playerList.get((int) player[0]).getDirection("down") == true) {
+                    		playerList.get((int) player[0]).setVelY(pSpeed);
+                    	} else {
+                    		playerList.get((int) player[0]).setVelY(0);                    		
+                    	}
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     case ("down"):
-                        playerList.get((int) player[0]).setVelY(0);
+                    	if(playerList.get((int) player[0]).getDirection("up") == true) {
+                    		playerList.get((int) player[0]).setVelY(-pSpeed);
+                    	} else {
+                    		playerList.get((int) player[0]).setVelY(0);                    		
+                    	}
                         playerTick.remove(playerList.get((int) player[0]));
                         break;
                     default:

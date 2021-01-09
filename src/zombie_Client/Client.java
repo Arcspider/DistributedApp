@@ -1,0 +1,35 @@
+package zombie_Client;
+
+import java.io.IOException;
+import java.net.UnknownHostException;
+
+import org.jspace.ActualField;
+import org.jspace.FormalField;
+import org.jspace.RemoteSpace;
+
+
+public class Client {
+	private String URI = "tcp://localhost:31146/lobby?keep";
+	private RemoteSpace lobby;
+	private int id;
+
+	public void joinGame() throws UnknownHostException, IOException, InterruptedException {
+		System.out.println("Client: joinGame");
+		lobby = new RemoteSpace(URI);
+		
+		Object[] t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
+		id = (int) t[1];
+		lobby.put("gotIt",id);
+		System.out.println("Client: getID");
+		
+		lobby.get(new ActualField(id),new ActualField("beginGame"));
+		System.out.println("Client: beginGame");
+		new Game(this);
+
+	}
+
+	public int getID() {
+		return id;
+	}
+
+}

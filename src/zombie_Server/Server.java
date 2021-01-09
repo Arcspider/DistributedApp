@@ -1,0 +1,164 @@
+package zombie_Server;
+
+import java.util.ArrayList;
+
+import org.jspace.ActualField;
+import org.jspace.FormalField;
+import org.jspace.Space;
+import org.jspace.SpaceRepository;
+import org.jspace.StackSpace;
+
+import zombie_Client.Player;
+
+public class Server {
+	private static String URI = "tcp://localhost:31146/?keep";
+	private static SpaceRepository repository = new SpaceRepository();
+	private static Space lobby = new StackSpace();
+	private static int numberOfJoinPlayers = 0;
+	private static int maxNumberOfJoinPlayers = 2;
+	private static int nextID = 0;
+	private static ArrayList<Player> playerList = new ArrayList<Player>();
+	private static ArrayList<Player> playerTick = new ArrayList<Player>();
+	private static int pSpeed = 5;
+	private static String state = "lobby";
+
+	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
+
+	final int MAX_FRAMESKIP = 5;
+	final int TICKS_PER_SECOND = 25;
+	final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
+
+	
+
+	public static void main(String[] args) throws InterruptedException {
+		System.out.println("Server: Stating ");
+		repository.add("lobby", lobby);
+		repository.addGate(URI);
+		System.out.println("Server: ready");
+		switch (state) {
+		case ("lobby"):
+			
+			try {
+				lobbyState();
+			} catch (InterruptedException e) {
+			}
+		case ("initGame"):
+			initGame();
+		case ("game"):
+			try {
+				game();
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+
+	}
+
+	private static void game() throws InterruptedException {
+		lobby.put(0,"beginGame");
+		lobby.put(1,"beginGame");
+		System.out.println("Server: Game begin");
+		while (state.equals("game")) {
+			Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
+					new FormalField(String.class));
+			if (player != null) {
+//                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
+				switch (player[2] + "") {
+				case ("left"):
+					playerList.get((int) player[0]).setVelX(-pSpeed);
+					playerTick.add(playerList.get((int) player[0]));
+					playerList.get((int) player[0]).setDirection("left", true);
+					break;
+				case ("right"):
+					playerList.get((int) player[0]).setVelX(pSpeed);
+					playerTick.add(playerList.get((int) player[0]));
+					playerList.get((int) player[0]).setDirection("right", true);
+					break;
+				case ("up"):
+					playerList.get((int) player[0]).setVelY(-pSpeed);
+					playerTick.add(playerList.get((int) player[0]));
+					playerList.get((int) player[0]).setDirection("up", true);
+					break;
+				case ("down"):
+					playerList.get((int) player[0]).setVelY(pSpeed);
+					playerTick.add(playerList.get((int) player[0]));
+					playerList.get((int) player[0]).setDirection("down", true);
+					break;
+				default:
+
+				}
+			}
+			player = lobby.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
+			if (player != null) {
+				switch (player[2] + "") {
+				case ("left"):
+					playerList.get((int) player[0]).setDirection("left", false);
+					if (playerList.get((int) player[0]).getDirection("right") == true) {
+						playerList.get((int) player[0]).setVelX(pSpeed);
+					} else {
+						playerList.get((int) player[0]).setVelX(0);
+					}
+					playerTick.remove(playerList.get((int) player[0]));
+					break;
+				case ("right"):
+					playerList.get((int) player[0]).setDirection("right", false);
+					if (playerList.get((int) player[0]).getDirection("left") == true) {
+						playerList.get((int) player[0]).setVelX(-pSpeed);
+					} else {
+						playerList.get((int) player[0]).setVelX(0);
+					}
+					playerTick.remove(playerList.get((int) player[0]));
+					break;
+				case ("up"):
+					playerList.get((int) player[0]).setDirection("up", false);
+					if (playerList.get((int) player[0]).getDirection("down") == true) {
+						playerList.get((int) player[0]).setVelY(pSpeed);
+					} else {
+						playerList.get((int) player[0]).setVelY(0);
+					}
+					playerTick.remove(playerList.get((int) player[0]));
+					break;
+				case ("down"):
+					playerList.get((int) player[0]).setDirection("down", false);
+					if (playerList.get((int) player[0]).getDirection("up") == true) {
+						playerList.get((int) player[0]).setVelY(-pSpeed);
+					} else {
+						playerList.get((int) player[0]).setVelY(0);
+					}
+					playerTick.remove(playerList.get((int) player[0]));
+					break;
+				default:
+				}
+			}
+		}
+	}
+
+	private static void initGame() throws InterruptedException {
+		for(int i = 0; i<playerList.size();i++) {
+			lobby.put(0,i,"move",playerList.get(i));
+			lobby.put(1,i,"move",playerList.get(i));
+		}
+		new Thread(new TickServer(lobby, playerTick)).start();;
+		state = "game";
+
+	}
+
+	private static void lobbyState() throws InterruptedException {
+		lobby.put("createID", nextID);
+		while (true) {
+			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
+			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
+			playerList.add(new Player(200, 200, 0));
+			numberOfJoinPlayers++;
+			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
+				nextID = numberOfJoinPlayers;
+				lobby.put("createID", numberOfJoinPlayers);
+			} else {
+				state = "initGame";
+				break;
+			}
+		}
+	}
+
+}

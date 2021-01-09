@@ -21,7 +21,7 @@ public class HandlerPlayer {
     }
 
 
-    public void render(Graphics g) throws InterruptedException {
+    public void render2(Graphics g) throws InterruptedException {
         Object[] tempObjects = toRender.queryp(new FormalField(Player.class), new FormalField(Integer.class));
 
         if (tempObjects != null) {
@@ -33,7 +33,7 @@ public class HandlerPlayer {
     }
 
 
-    public void render2(Graphics g) throws InterruptedException {
+    public void render(Graphics g) throws InterruptedException {
         Object[] jobs = fromServer.queryp(new FormalField(Integer.class), new ActualField("move"),
                 new FormalField(Player.class));
 

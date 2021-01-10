@@ -22,6 +22,8 @@ public class GameData implements Runnable {
 		this.player = player;
 		this.id=id;
 		lobby = new RemoteSpace(URI);
+		player.add(new Player(200,200,0));
+		player.add(new Player(200,200,1));
 	}
 
 	@Override
@@ -31,12 +33,15 @@ public class GameData implements Runnable {
 				Object[] t = lobby.get(new ActualField(id),new FormalField(Integer.class), new ActualField("move"),
 						new FormalField(Player.class));
 				int index = (int) t[0];
+				Player p = (Player) t[3];
 
 				for (int i = 0; i < player.size(); i++) {
-						player.remove(i);
+					if (player.get(i).getId() == index) {
+						player.get(i).setX(p.getX());
+						player.get(i).setY(p.getY());
 						break;
+					}
 				}
-				player.add((Player) t[3]);
 			} catch (InterruptedException e) {
 			}
 		}

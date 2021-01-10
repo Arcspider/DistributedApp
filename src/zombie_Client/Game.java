@@ -26,9 +26,10 @@ public class Game extends Canvas implements Runnable {
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		this.client = client;
+		new Thread(new GameData(client.getID(),player)).start();
 		new Window(WIDTH, HEIGHT, "Title"+client.getID(), this);
 		lobby = new RemoteSpace(URI);
-		new Thread(new GameData(client.getID(),player)).start();
+	
 		handlerPlayer = new HandlerPlayer(player, client);
 		this.addKeyListener(new Keys(lobby, client));
 	}

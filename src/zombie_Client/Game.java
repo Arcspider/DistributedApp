@@ -24,7 +24,7 @@ public class Game extends Canvas implements Runnable {
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		this.client = client;
-		new Window(WIDTH, HEIGHT, "Title", this);
+		new Window(WIDTH, HEIGHT, "Title"+client.getID(), this);
 		lobby = new RemoteSpace(URI);
 		new Thread(new GameData(client.getID(),player)).start();
 		handlerPlayer = new HandlerPlayer(player, client);
@@ -36,7 +36,7 @@ public class Game extends Canvas implements Runnable {
 		int frames = 0;
 		long timer = System.currentTimeMillis();
 		long lastTime = System.nanoTime();
-		double amountOfTicks = 60.0;
+		double amountOfTicks = 30.0;
 		double ns = 1000000000 / amountOfTicks;
 		double delta = 0.0;
 		long now = System.nanoTime();

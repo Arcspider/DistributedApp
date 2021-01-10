@@ -71,5 +71,6 @@ public class TickServer implements Runnable {
 	private void broadcast(Player player) throws InterruptedException {
 		space.put(0,player.getId(), "move", player);
 		space.put(1,player.getId(), "move", player);
+		
 	}
 }

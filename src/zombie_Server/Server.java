@@ -139,7 +139,7 @@ public class Server {
 			lobby.put(0,i,"move",playerList.get(i));
 			lobby.put(1,i,"move",playerList.get(i));
 		}
-		new Thread(new TickServer(lobby, playerTick)).start();;
+		new Thread(new TickServer(lobby, playerList)).start();;
 		state = "game";
 
 	}
@@ -149,7 +149,7 @@ public class Server {
 		while (true) {
 			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
 			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
-			playerList.add(new Player(200, 200, 0));
+			playerList.add(new Player(200, 200, numberOfJoinPlayers));
 			numberOfJoinPlayers++;
 			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
 				nextID = numberOfJoinPlayers;

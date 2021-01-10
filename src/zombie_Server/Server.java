@@ -11,7 +11,7 @@ import org.jspace.StackSpace;
 import zombie_Client.Player;
 
 public class Server {
-	private static String URI = "tcp://localhost:80/?keep";
+	private static String URI = "tcp://localhost:31146/?keep";
 	private static SpaceRepository repository = new SpaceRepository();
 	private static Space lobby = new StackSpace();
 	private static int numberOfJoinPlayers = 0;

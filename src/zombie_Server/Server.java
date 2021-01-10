@@ -139,7 +139,7 @@ public class Server {
 			lobby.put(0,i,"move",playerList.get(i));
 			lobby.put(1,i,"move",playerList.get(i));
 		}
-		new Thread(new TickServer(lobby, playerList)).start();;
+		new Thread(new TickServer(lobby, playerTick)).start();;
 		state = "game";
 
 	}

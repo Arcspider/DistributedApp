@@ -1,7 +1,5 @@
 package zombie_Client;
 
-import org.jspace.FormalField;
-import org.jspace.SequentialSpace;
 import org.jspace.Space;
 
 import java.awt.*;
@@ -13,16 +11,17 @@ public class HandlerPlayer {
 	Client client;
 	Space fromServer;
 	Space toRender;
-	private ArrayList<Player> player;
+	private int[][] player;
 
-	public HandlerPlayer(ArrayList<Player> player, Client client) throws UnknownHostException, IOException {
+	public HandlerPlayer(int[][] playerData, Client client) throws UnknownHostException, IOException {
 		this.client = client;
-		this.player = player;
+		this.player = playerData;
 	}
 
 	public void render(Graphics g) throws InterruptedException {
-			for (int i = 0; i < player.size(); i++) {
-				player.get(i).render(g);
+			for (int i = 0; i < player.length; i++) {
+				 g.setColor(Color.BLUE);
+			     g.fillRect(player[i][0], player[i][1], 24, 24);
 			}
 	}
 }

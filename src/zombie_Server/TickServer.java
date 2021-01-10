@@ -4,20 +4,19 @@ import java.util.ArrayList;
 
 import org.jspace.Space;
 
-import zombie_Client.Player;
 
 public class TickServer implements Runnable {
 
 	private Space space;
-	private ArrayList<Player> playerTick;
 
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
+	private int[][] playerData;
 
-	public TickServer(Space space, ArrayList<Player> playerTick) {
+	public TickServer(Space space,int[][] playerData) {
 		this.space = space;
-		this.playerTick = playerTick;
+		this.playerData = playerData;
 	}
 
 	@Override
@@ -53,24 +52,17 @@ public class TickServer implements Runnable {
 	}
 
 	public void tick() throws InterruptedException {
-		for (int i = 0; i < playerTick.size(); i++) {
-
-//            System.out.println("tick");
-			if (playerTick.get(i).getId() == i) {
-				playerTick.get(i).tick();
-//            System.out.println(playerTick.get(i).getX() + "");
-//            System.out.println("Server: tick");
-//            System.out.println(""+playerTick.get(i).getY());
-				broadcast(playerTick.get(i));
-				
-			}
-
-		}
+		playerData[0][0] =playerData[0][0] +playerData[0][2];
+		playerData[0][1] =playerData[0][1] +playerData[0][3];
+		playerData[1][0] =playerData[1][0] +playerData[1][2];
+		playerData[1][1] =playerData[1][1] +playerData[1][3];
+		broadcast();
 	}
 
-	private void broadcast(Player player) throws InterruptedException {
-		space.put(0,player.getId(), "move", player);
-		space.put(1,player.getId(), "move", player);
-		
+	private void broadcast() throws InterruptedException {
+		space.put(0,0,"move",playerData[0][0],playerData[0][1]);
+		space.put(1,0,"move",playerData[0][0],playerData[0][1]);
+		space.put(0,1,"move",playerData[1][0],playerData[1][1]);
+		space.put(1,1,"move",playerData[1][0],playerData[1][1]);
 	}
 }

@@ -22,15 +22,15 @@ public class Game extends Canvas implements Runnable {
 	private String URI = "tcp://localhost:80/lobby?keep";
 //	private String URI =  "tcp://4.tcp.ngrok.io:15984/lobby?keep";
 	private RemoteSpace lobby;
-	private ArrayList<Player> player = new ArrayList<Player>();
+	private static int[][] playerData = new int[2][4];
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		this.client = client;
-		new Thread(new GameData(client.getID(), player)).start();
+		new Thread(new GameData(client.getID(), playerData)).start();
 		new Window(WIDTH, HEIGHT, "Title" + client.getID(), this);
 		lobby = new RemoteSpace(URI);
 
-		handlerPlayer = new HandlerPlayer(player, client);
+		handlerPlayer = new HandlerPlayer(playerData, client);
 		this.addKeyListener(new Keys(lobby, client));
 	}
 
@@ -63,7 +63,6 @@ public class Game extends Canvas implements Runnable {
 	}
 
 	private void render() throws InterruptedException {
-		if (!player.isEmpty()) {
 			BufferStrategy bs = this.getBufferStrategy();
 			if (bs == null) {
 				this.createBufferStrategy(3);
@@ -81,7 +80,6 @@ public class Game extends Canvas implements Runnable {
 
 			g.dispose();
 			bs.show();
-		}
 	}
 
 	public synchronized void gameStart() {

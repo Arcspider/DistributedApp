@@ -13,8 +13,8 @@ public class HandlerPlayer {
     Client client;
     Space fromServer;
     Space toRender;
-	private ArrayList<Player> player;
-    
+    private ArrayList<Player> player;
+
 
     public HandlerPlayer(ArrayList<Player> player, Client client) throws UnknownHostException, IOException {
         this.client = client;
@@ -22,8 +22,11 @@ public class HandlerPlayer {
     }
 
     public void render(Graphics g) throws InterruptedException {
-       for(int i = 0; i<player.size();i++) {
+        for (int i = 0; i < player.size(); i++) {
+            if (player.get(i).getId() == 0) {
+                player.get(i).setColor(Color.RED);
+            }
             player.get(i).render(g);
-       }
+        }
     }
 }

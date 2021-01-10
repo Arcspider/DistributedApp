@@ -94,7 +94,7 @@ public class Server {
 				switch (player[2] + "") {
 				case ("left"):
 					playerList.get((int) player[0]).setDirection("left", false);
-					if (playerList.get((int) player[0]).getDirection("right") == true) {
+					if (playerList.get((int) player[0]).getDirection("right")) {
 						playerList.get((int) player[0]).setVelX(pSpeed);
 					} else {
 						playerList.get((int) player[0]).setVelX(0);
@@ -103,7 +103,7 @@ public class Server {
 					break;
 				case ("right"):
 					playerList.get((int) player[0]).setDirection("right", false);
-					if (playerList.get((int) player[0]).getDirection("left") == true) {
+					if (playerList.get((int) player[0]).getDirection("left")) {
 						playerList.get((int) player[0]).setVelX(-pSpeed);
 					} else {
 						playerList.get((int) player[0]).setVelX(0);
@@ -112,7 +112,7 @@ public class Server {
 					break;
 				case ("up"):
 					playerList.get((int) player[0]).setDirection("up", false);
-					if (playerList.get((int) player[0]).getDirection("down") == true) {
+					if (playerList.get((int) player[0]).getDirection("down")) {
 						playerList.get((int) player[0]).setVelY(pSpeed);
 					} else {
 						playerList.get((int) player[0]).setVelY(0);
@@ -121,7 +121,7 @@ public class Server {
 					break;
 				case ("down"):
 					playerList.get((int) player[0]).setDirection("down", false);
-					if (playerList.get((int) player[0]).getDirection("up") == true) {
+					if (playerList.get((int) player[0]).getDirection("up")) {
 						playerList.get((int) player[0]).setVelY(-pSpeed);
 					} else {
 						playerList.get((int) player[0]).setVelY(0);
@@ -139,7 +139,7 @@ public class Server {
 			lobby.put(0,i,"move",playerList.get(i));
 			lobby.put(1,i,"move",playerList.get(i));
 		}
-		new Thread(new TickServer(lobby, playerList)).start();;
+		new Thread(new TickServer(lobby, playerTick)).start();;
 		state = "game";
 
 	}

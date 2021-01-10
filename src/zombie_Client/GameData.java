@@ -32,6 +32,7 @@ public class GameData implements Runnable {
 
 				for (int i = 0; i < player.size(); i++) {
 						player.remove(i);
+						break;
 				}
 				player.add((Player) t[3]);
 			} catch (InterruptedException e) {

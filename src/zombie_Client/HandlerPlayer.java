@@ -21,13 +21,11 @@ public class HandlerPlayer {
 	}
 
 	public void render(Graphics g) throws InterruptedException {
-		if (!player.isEmpty()) {
 			for (int i = 0; i < player.size(); i++) {
 				if (player.get(i).getId() == 0) {
 					player.get(i).setColor(Color.RED);
 				}
 				player.get(i).render(g);
 			}
-		}
 	}
 }

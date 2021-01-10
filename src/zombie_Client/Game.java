@@ -26,10 +26,10 @@ public class Game extends Canvas implements Runnable {
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		this.client = client;
-		new Thread(new GameData(client.getID(),player)).start();
-		new Window(WIDTH, HEIGHT, "Title"+client.getID(), this);
+		new Thread(new GameData(client.getID(), player)).start();
+		new Window(WIDTH, HEIGHT, "Title" + client.getID(), this);
 		lobby = new RemoteSpace(URI);
-	
+
 		handlerPlayer = new HandlerPlayer(player, client);
 		this.addKeyListener(new Keys(lobby, client));
 	}
@@ -63,24 +63,25 @@ public class Game extends Canvas implements Runnable {
 	}
 
 	private void render() throws InterruptedException {
-		BufferStrategy bs = this.getBufferStrategy();
-		if (bs == null) {
-			this.createBufferStrategy(3);
-			return;
-		}
+		if (!player.isEmpty()) {
+			BufferStrategy bs = this.getBufferStrategy();
+			if (bs == null) {
+				this.createBufferStrategy(3);
+				return;
+			}
 
-		Graphics g = bs.getDrawGraphics();
+			Graphics g = bs.getDrawGraphics();
 
-		g.setColor(Color.GRAY);
+			g.setColor(Color.GRAY);
 //		System.out.println("rendered");
-		g.fillRect(0, 0, WIDTH, HEIGHT);
+			g.fillRect(0, 0, WIDTH, HEIGHT);
 
-		handlerPlayer.render(g);
+			handlerPlayer.render(g);
 //		handlerPlayer.render2(g);
 
-		g.dispose();
-		bs.show();
-
+			g.dispose();
+			bs.show();
+		}
 	}
 
 	public synchronized void gameStart() {

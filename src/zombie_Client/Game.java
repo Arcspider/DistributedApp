@@ -18,7 +18,9 @@ public class Game extends Canvas implements Runnable {
 	boolean gameActive;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private HandlerPlayer handlerPlayer;
-	private String URI = "tcp://localhost:31146/lobby?keep";
+//	private String URI = "tcp://localhost:31146/lobby?keep";
+	private String URI = "tcp://localhost:80/lobby?keep";
+//	private String URI =  "tcp://4.tcp.ngrok.io:15984/lobby?keep";
 	private RemoteSpace lobby;
 	private ArrayList<Player> player = new ArrayList<Player>();
 

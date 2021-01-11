@@ -20,8 +20,9 @@ public class Game extends Canvas implements Runnable {
 	private HandlerPlayer handlerPlayer;
 //	private String URI = "tcp://localhost:31146/lobby?keep";
 	private String URI = "tcp://localhost:80/lobby?keep";
-//	private String URI =  "tcp://0.tcp.ngrok.io:13208/lobby?keep";
+//	private String URI =  "tcp://2.tcp.ngrok.io:12224/lobby?keep";
 	private RemoteSpace lobby;
+	// [id][0 = x,1 = y]
 	private static int[][] playerData = new int[2][2];
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {

@@ -9,30 +9,32 @@ import org.jspace.RemoteSpace;
 
 
 public class Client {
-//	private String URI = "tcp://localhost:31146/lobby?keep";
-	private String URI = "tcp://localhost:80/lobby?keep";
-//	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep"; 
-	private RemoteSpace lobby;
-	private int id;
+    //	private String URI = "tcp://localhost:31146/lobby?keep";
+    private String URI = "tcp://localhost:80/lobby?keep";
+    //	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
+    private RemoteSpace lobby;
+    private int id;
 
-	public void joinGame() throws UnknownHostException, IOException, InterruptedException {
-		System.out.println("Client: joinGame");
-		lobby = new RemoteSpace(URI);
-		
-		Object[] t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
-		id = (int) t[1];
-		System.out.println("Client: " + id);
-		lobby.put("gotIt",id);
-		System.out.println("Client: getID");
-		
-		lobby.get(new ActualField("beginGame"));
-		System.out.println("Client: beginGame");
-		new Game(this);
+    public void joinGame() throws UnknownHostException, IOException, InterruptedException {
+        System.out.println("Client: joinGame");
+        lobby = new RemoteSpace(URI);
 
-	}
+        Object[] t = lobby.get(new ActualField("createID"), new FormalField(Integer.class));
+        id = (int) t[1];
+        System.out.println("Client: " + id);
+        lobby.put("gotIt", id);
+        System.out.println("Client: getID");
 
-	public int getID() {
-		return id;
-	}
+        lobby.get(new ActualField("beginGame"));
+        lobby.put("playerJoined", true);
+        System.out.println("Client: beginGame");
+
+        new Game(this);
+
+    }
+
+    public int getID() {
+        return id;
+    }
 
 }

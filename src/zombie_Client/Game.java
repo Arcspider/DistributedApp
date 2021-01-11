@@ -25,7 +25,7 @@ public class Game extends Canvas implements Runnable {
 	private static int[][] playerData = new int[3][2];
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
-		this.client = client;
+		Game.client = client;
 		new Thread(new GameData(client.getID(), playerData)).start();
 		new Window(WIDTH, HEIGHT, "Title" + client.getID(), this);
 		lobby = new RemoteSpace(URI);
@@ -80,7 +80,7 @@ public class Game extends Canvas implements Runnable {
 				g.setColor(Color.BLUE);
 				}else if(i==1) {
 					g.setColor(Color.RED);
-				}else {
+				}else if(i==2){
 					g.setColor(Color.GREEN);
 				}
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);

@@ -56,13 +56,22 @@ public class TickServer implements Runnable {
 		playerData[0][1] =playerData[0][1] +playerData[0][3];
 		playerData[1][0] =playerData[1][0] +playerData[1][2];
 		playerData[1][1] =playerData[1][1] +playerData[1][3];
+		playerData[2][0] =playerData[2][0] +playerData[2][2];
+		playerData[2][1] =playerData[2][1] +playerData[2][3];
 		broadcast();
 	}
 
 	private void broadcast() throws InterruptedException {
 		space.put(0,0,"move",playerData[0][0],playerData[0][1]);
 		space.put(1,0,"move",playerData[0][0],playerData[0][1]);
+		space.put(2,0,"move",playerData[0][0],playerData[0][1]);
+		
 		space.put(0,1,"move",playerData[1][0],playerData[1][1]);
 		space.put(1,1,"move",playerData[1][0],playerData[1][1]);
+		space.put(2,1,"move",playerData[1][0],playerData[1][1]);
+	
+		space.put(0,2,"move",playerData[2][0],playerData[2][1]);
+		space.put(1,2,"move",playerData[2][0],playerData[2][1]);
+		space.put(2,2,"move",playerData[2][0],playerData[2][1]);
 	}
 }

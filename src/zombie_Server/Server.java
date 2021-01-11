@@ -1,7 +1,5 @@
 package zombie_Server;
 
-import java.util.ArrayList;
-
 import org.jspace.ActualField;
 import org.jspace.FormalField;
 import org.jspace.Space;
@@ -14,7 +12,7 @@ public class Server {
 	private static SpaceRepository repository = new SpaceRepository();
 	private static Space lobby = new StackSpace();
 	private static int numberOfJoinPlayers = 0;
-	private static int maxNumberOfJoinPlayers = 2;
+	private static int maxNumberOfJoinPlayers = 3;
 	private static int nextID = 0;
 
 	private static int pSpeed = 5;
@@ -58,7 +56,7 @@ public class Server {
 	private static void game() throws InterruptedException {
 		lobby.put("beginGame");
 		lobby.put("beginGame");
-
+		lobby.put("beginGame");
 		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
 			Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
@@ -184,10 +182,18 @@ public class Server {
 			playerData[i][2] = 0; // set valX
 			playerData[i][3] = 0; // set valY
 		}
+		//Player 1
 		lobby.put(0,0,"move",playerData[0][0],playerData[0][1]);
 		lobby.put(1,0,"move",playerData[0][0],playerData[0][1]);
+		lobby.put(2,0,"move",playerData[0][0],playerData[0][1]);
+		//Player 2
 		lobby.put(0,1,"move",playerData[1][0],playerData[1][1]);
 		lobby.put(1,1,"move",playerData[1][0],playerData[1][1]);
+		lobby.put(2,1,"move",playerData[1][0],playerData[1][1]);
+		//Player 3
+		lobby.put(0,1,"move",playerData[1][0],playerData[1][1]);
+		lobby.put(1,1,"move",playerData[1][0],playerData[1][1]);
+		lobby.put(2,1,"move",playerData[1][0],playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData)).start();
 		;
 		state = "game";

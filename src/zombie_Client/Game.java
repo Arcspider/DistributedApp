@@ -17,8 +17,8 @@ public class Game extends Canvas implements Runnable {
 	boolean gameActive;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private HandlerPlayer handlerPlayer;
-//	private String URI = "tcp://localhost:31146/lobby?keep";
-	private String URI = "tcp://localhost:80/lobby?keep";
+	private String URI = "tcp://localhost:31146/lobby?keep";
+//	private String URI = "tcp://localhost:80/lobby?keep";
 //	private String URI =  "tcp://2.tcp.ngrok.io:12224/lobby?keep";
 	private RemoteSpace lobby;
 	// [id][0 = x,1 = y]
@@ -39,7 +39,7 @@ public class Game extends Canvas implements Runnable {
 		int frames = 0;
 		long timer = System.currentTimeMillis();
 		long lastTime = System.nanoTime();
-		double amountOfTicks = 10.0;
+		double amountOfTicks = 30.0;
 		double ns = 1000000000 / amountOfTicks;
 		double delta = 0.0;
 		long now = System.nanoTime();

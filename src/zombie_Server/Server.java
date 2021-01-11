@@ -2,15 +2,16 @@ package zombie_Server;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
+import org.jspace.SequentialSpace;
 import org.jspace.Space;
 import org.jspace.SpaceRepository;
 import org.jspace.StackSpace;
 
 
 public class Server {
-    private static String URI = "tcp://localhost:80/?keep";
+    private static String URI = "tcp://localhost:31146/?keep";
     private static SpaceRepository repository = new SpaceRepository();
-    private static Space lobby = new StackSpace();
+    private static Space lobby = new SequentialSpace();
     private static int numberOfJoinPlayers = 0;
     private static int maxNumberOfJoinPlayers = 2;
     private static int nextID = 0;

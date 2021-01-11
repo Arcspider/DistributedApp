@@ -9,19 +9,17 @@ import java.util.ArrayList;
 
 public class HandlerPlayer {
 	Client client;
-	Space fromServer;
-	Space toRender;
 	private int[][] player;
 
-	public HandlerPlayer(int[][] playerData, Client client) throws UnknownHostException, IOException {
+	public HandlerPlayer(int[][] playerData, Client client) {
 		this.client = client;
 		this.player = playerData;
 	}
 
-	public void render(Graphics g) throws InterruptedException {
-			for (int i = 0; i < player.length; i++) {
-				 g.setColor(Color.BLUE);
-			     g.fillRect(player[i][0], player[i][1], 24, 24);
-			}
+	public void render(Graphics g) {
+		for (int i = 0; i < player.length; i++) {
+			g.setColor(Color.BLUE);
+			g.fillRect(player[i][0], player[i][1], 24, 24);
+		}
 	}
 }

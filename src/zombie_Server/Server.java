@@ -54,7 +54,7 @@ public class Server {
 		}
 
 	}
-
+	
 	private static void game() throws InterruptedException {
 		lobby.put("beginGame");
 		lobby.put("beginGame");
@@ -150,10 +150,12 @@ public class Server {
 //					playerTick.remove(playerList.get((int) player[0]));
 					playerDirection[id][0] = false;
 					if (playerDirection[id][1]) {
-						playerData[id][2] = pSpeed;
+						playerData[id][3] = pSpeed;
 					} else {
-						playerData[id][2] = 0;
+						playerData[id][3] = 0;
 					}
+					// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
+					// [id][0 = up, 1 = down. 2 = left, 3 =right]
 					break;
 				case ("down"):
 //					playerList.get((int) player[0]).setDirection("down", false);
@@ -166,9 +168,9 @@ public class Server {
 
 					playerDirection[id][1] = false;
 					if (playerDirection[id][0]) {
-						playerData[id][2] = -pSpeed;
+						playerData[id][3] = -pSpeed;
 					} else {
-						playerData[id][2] = 0;
+						playerData[id][3] = 0;
 					}
 					break;
 				default:

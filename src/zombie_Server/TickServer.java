@@ -7,7 +7,7 @@ import org.jspace.Space;
 public class TickServer implements Runnable {
 
 	private Space space;
-
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -53,21 +53,26 @@ public class TickServer implements Runnable {
 	}
 
 	public void tick() throws InterruptedException {
-		// Tick Player 1
-		playerData[0][0] = playerData[0][0] + playerData[0][2];
-		playerData[0][1] = playerData[0][1] + playerData[0][3];
-		// Tick Player 2
-		playerData[1][0] = playerData[1][0] + playerData[1][2];
-		playerData[1][1] = playerData[1][1] + playerData[1][3];
+		for (int i = 0; i < 2; i++) {
+			int newX = playerData[i][0] + playerData[i][2];
+			int newY = playerData[i][1] + playerData[i][3];
+			if (!(newX >= WIDTH - 35) && !(newX <= -5)) {
+				playerData[i][0] = newX;
+			}
+			if (!(newY >= HEIGHT - 60) && !(newY <= -5)) {
+				playerData[i][1] = newY;
+			}
+		}
 
 		broadcast();
+
 	}
 
 	private void broadcast() throws InterruptedException {
 		if (playerD[0][0] || playerD[0][1] || playerD[0][2] || playerD[0][3]) {
 			space.put(0, 0, "move", playerData[0][0], playerData[0][1]);
 			space.put(1, 0, "move", playerData[0][0], playerData[0][1]);
-			
+
 		}
 		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
 			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);

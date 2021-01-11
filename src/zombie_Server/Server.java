@@ -14,7 +14,7 @@ public class Server {
 	private static SpaceRepository repository = new SpaceRepository();
 	private static Space lobby = new StackSpace();
 	private static int numberOfJoinPlayers = 0;
-	private static int maxNumberOfJoinPlayers = 2;
+	private static int maxNumberOfJoinPlayers = 1;
 	private static int nextID = 0;
 
 	private static int pSpeed = 5;
@@ -56,8 +56,8 @@ public class Server {
 	}
 
 	private static void game() throws InterruptedException {
-		lobby.put(0, "beginGame");
-		lobby.put(1, "beginGame");
+		lobby.put("beginGame");
+		lobby.put("beginGame");
 		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
 			Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),

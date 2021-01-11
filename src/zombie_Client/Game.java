@@ -6,7 +6,6 @@ import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.io.IOException;
 import java.net.UnknownHostException;
-import java.util.ArrayList;
 
 import org.jspace.RemoteSpace;
 
@@ -73,7 +72,7 @@ public class Game extends Canvas implements Runnable {
 			Graphics g = bs.getDrawGraphics();
 
 			g.setColor(Color.GRAY);
-//		System.out.println("rendered");
+
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 
 			for (int i = 0; i < playerData.length; i++) {

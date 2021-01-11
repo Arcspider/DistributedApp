@@ -21,10 +21,11 @@ public class Client {
 		
 		Object[] t = lobby.get(new ActualField("createID"),new FormalField(Integer.class));
 		id = (int) t[1];
+		System.out.println("Client: " + id);
 		lobby.put("gotIt",id);
 		System.out.println("Client: getID");
 		
-		lobby.get(new ActualField(id),new ActualField("beginGame"));
+		lobby.get(new ActualField("beginGame"));
 		System.out.println("Client: beginGame");
 		new Game(this);
 

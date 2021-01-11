@@ -26,6 +26,12 @@ public class Client extends Canvas implements Runnable {
 	public void createMenu() throws UnknownHostException, IOException, InterruptedException {
 		new Game(this);
 	}
+public class Client {
+    	private String URI = "tcp://localhost:31146/lobby?keep";
+//    private String URI = "tcp://localhost:80/lobby?keep";
+//    	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
+    private RemoteSpace lobby;
+    private int id;
 
 	public void joinGame() throws UnknownHostException, IOException, InterruptedException {
 

@@ -31,7 +31,7 @@ public class Game extends Canvas implements Runnable {
 		new Window(WIDTH, HEIGHT, "Title" + client.getID(), this);
 		lobby = new RemoteSpace(URI);
 
-		handlerPlayer = new HandlerPlayer(playerData, client);
+		//handlerPlayer = new HandlerPlayer(playerData, client);
 		this.addKeyListener(new Keys(lobby, client));
 	}
 
@@ -76,7 +76,12 @@ public class Game extends Canvas implements Runnable {
 //		System.out.println("rendered");
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 
-			handlerPlayer.render(g);
+			for (int i = 0; i < playerData.length; i++) {
+				g.setColor(Color.BLUE);
+				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
+			}
+			
+//			handlerPlayer.render(g);
 //		handlerPlayer.render2(g);
 
 			g.dispose();

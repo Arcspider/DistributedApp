@@ -1,11 +1,6 @@
 package zombie_Client;
 
-import org.jspace.Space;
-
 import java.awt.*;
-import java.io.IOException;
-import java.net.UnknownHostException;
-import java.util.ArrayList;
 
 public class HandlerPlayer {
 	Client client;

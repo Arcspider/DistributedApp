@@ -52,10 +52,13 @@ public class TickServer implements Runnable {
 	}
 
 	public void tick() throws InterruptedException {
+		// Tick Player 1
 		playerData[0][0] =playerData[0][0] +playerData[0][2];
 		playerData[0][1] =playerData[0][1] +playerData[0][3];
+		// Tick Player 2
 		playerData[1][0] =playerData[1][0] +playerData[1][2];
 		playerData[1][1] =playerData[1][1] +playerData[1][3];
+		// Tick Player 1
 		playerData[2][0] =playerData[2][0] +playerData[2][2];
 		playerData[2][1] =playerData[2][1] +playerData[2][3];
 		broadcast();

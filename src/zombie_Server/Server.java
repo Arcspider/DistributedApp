@@ -19,9 +19,9 @@ public class Server {
 	private static String state = "lobby";
 
 	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-	private static int[][] playerData = new int[2][4];
+	private static int[][] playerData = new int[3][4];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
-	private static boolean[][] playerDirection = new boolean[2][4];
+	private static boolean[][] playerDirection = new boolean[3][4];
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 
 	final int MAX_FRAMESKIP = 5;
@@ -52,7 +52,7 @@ public class Server {
 		}
 
 	}
-	
+
 	private static void game() throws InterruptedException {
 		lobby.put("beginGame");
 		lobby.put("beginGame");
@@ -148,12 +148,10 @@ public class Server {
 //					playerTick.remove(playerList.get((int) player[0]));
 					playerDirection[id][0] = false;
 					if (playerDirection[id][1]) {
-						playerData[id][3] = pSpeed;
+						playerData[id][2] = pSpeed;
 					} else {
-						playerData[id][3] = 0;
+						playerData[id][2] = 0;
 					}
-					// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-					// [id][0 = up, 1 = down. 2 = left, 3 =right]
 					break;
 				case ("down"):
 //					playerList.get((int) player[0]).setDirection("down", false);
@@ -166,9 +164,9 @@ public class Server {
 
 					playerDirection[id][1] = false;
 					if (playerDirection[id][0]) {
-						playerData[id][3] = -pSpeed;
+						playerData[id][2] = -pSpeed;
 					} else {
-						playerData[id][3] = 0;
+						playerData[id][2] = 0;
 					}
 					break;
 				default:
@@ -193,9 +191,9 @@ public class Server {
 		lobby.put(1,1,"move",playerData[1][0],playerData[1][1]);
 		lobby.put(2,1,"move",playerData[1][0],playerData[1][1]);
 		//Player 3
-		lobby.put(0,1,"move",playerData[1][0],playerData[1][1]);
-		lobby.put(1,1,"move",playerData[1][0],playerData[1][1]);
-		lobby.put(2,1,"move",playerData[1][0],playerData[1][1]);
+		lobby.put(0,1,"move",playerData[2][0],playerData[2][1]);
+		lobby.put(1,1,"move",playerData[2][0],playerData[2][1]);
+		lobby.put(2,1,"move",playerData[2][0],playerData[2][1]);
 		new Thread(new TickServer(lobby, playerData)).start();
 		;
 		state = "game";

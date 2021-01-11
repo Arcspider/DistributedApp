@@ -12,7 +12,7 @@ public class Server {
     private static SpaceRepository repository = new SpaceRepository();
     private static Space lobby = new StackSpace();
     private static int numberOfJoinPlayers = 0;
-    private static int maxNumberOfJoinPlayers = 3;
+    private static int maxNumberOfJoinPlayers = 2;
     private static int nextID = 0;
 
     private static int pSpeed = 5;
@@ -57,15 +57,13 @@ public class Server {
         for (int i = 0; i < numberOfJoinPlayers; i++) {
             lobby.put("beginGame");
         }
-//		lobby.put("beginGame");
-//		lobby.put("beginGame");
-//		lobby.put("beginGame");
+
 		int i = 0;
 		while (true){
 		Object[] u = lobby.get(new ActualField("playerJoined"),new FormalField(Boolean.class));
 		if ((boolean)u[1]){
 			i++;
-			if (i == 3){
+			if (i == numberOfJoinPlayers){
 				break;
 			}
 		}
@@ -80,35 +78,25 @@ public class Server {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
                 switch (player[2] + "") {
                     case ("left"):
-//					playerList.get((int) player[0]).setVelX(-pSpeed);
-//					playerTick.add(playerList.get((int) player[0]));
-//					playerList.get((int) player[0]).setDirection("left", true);
 
                         playerData[id][2] = -pSpeed;
                         playerDirection[id][2] = true;
 
                         break;
                     case ("right"):
-//					playerList.get((int) player[0]).setVelX(pSpeed);
-//					playerTick.add(playerList.get((int) player[0]));
-//					playerList.get((int) player[0]).setDirection("right", true);
+
                         playerData[id][2] = pSpeed;
                         playerDirection[id][3] = true;
 
                         break;
                     case ("up"):
-//					playerList.get((int) player[0]).setVelY(-pSpeed);
-//					playerTick.add(playerList.get((int) player[0]));
-//					playerList.get((int) player[0]).setDirection("up", true);
+
 
                         playerData[id][3] = -pSpeed;
                         playerDirection[id][0] = true;
 
                         break;
                     case ("down"):
-//					playerList.get((int) player[0]).setVelY(pSpeed);
-//					playerTick.add(playerList.get((int) player[0]));
-//					playerList.get((int) player[0]).setDirection("down", true);
                         playerData[id][3] = pSpeed;
                         playerDirection[id][1] = true;
                         break;
@@ -121,13 +109,7 @@ public class Server {
                 int id = (int) player[0];
                 switch (player[2] + "") {
                     case ("left"):
-//					playerList.get((int) player[0]).setDirection("left", false);
-//					if (playerList.get((int) player[0]).getDirection("right")) {
-//						playerList.get((int) player[0]).setVelX(pSpeed);
-//					} else {
-//						playerList.get((int) player[0]).setVelX(0);
-//					}
-//					playerTick.remove(playerList.get((int) player[0]));
+
                         playerDirection[id][2] = false;
                         if (playerDirection[id][3]) {
                             playerData[id][2] = pSpeed;
@@ -137,13 +119,7 @@ public class Server {
 
                         break;
                     case ("right"):
-//					playerList.get((int) player[0]).setDirection("right", false);
-//					if (playerList.get((int) player[0]).getDirection("left")) {
-//						playerList.get((int) player[0]).setVelX(-pSpeed);
-//					} else {
-//						playerList.get((int) player[0]).setVelX(0);
-//					}
-//					playerTick.remove(playerList.get((int) player[0]));
+
 
                         playerDirection[id][3] = false;
                         if (playerDirection[id][2]) {
@@ -153,13 +129,7 @@ public class Server {
                         }
                         break;
                     case ("up"):
-//					playerList.get((int) player[0]).setDirection("up", false);
-//					if (playerList.get((int) player[0]).getDirection("down")) {
-//						playerList.get((int) player[0]).setVelY(pSpeed);
-//					} else {
-//						playerList.get((int) player[0]).setVelY(0);
-//					}
-//					playerTick.remove(playerList.get((int) player[0]));
+
                         playerDirection[id][0] = false;
                         if (playerDirection[id][1]) {
                             playerData[id][3] = pSpeed;
@@ -168,14 +138,6 @@ public class Server {
                         }
                         break;
                     case ("down"):
-//					playerList.get((int) player[0]).setDirection("down", false);
-//					if (playerList.get((int) player[0]).getDirection("up")) {
-//						playerList.get((int) player[0]).setVelY(-pSpeed);
-//					} else {
-//						playerList.get((int) player[0]).setVelY(0);
-//					}
-//					playerTick.remove(playerList.get((int) player[0]));'
-
                         playerDirection[id][1] = false;
                         if (playerDirection[id][0]) {
                             playerData[id][3] = -pSpeed;
@@ -199,15 +161,9 @@ public class Server {
         //Player 1
         lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
         lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
-        lobby.put(2, 0, "move", playerData[0][0], playerData[0][1]);
         //Player 2
         lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
         lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-        lobby.put(2, 1, "move", playerData[1][0], playerData[1][1]);
-        //Player 3
-        lobby.put(0, 1, "move", playerData[2][0], playerData[2][1]);
-        lobby.put(1, 1, "move", playerData[2][0], playerData[2][1]);
-        lobby.put(2, 1, "move", playerData[2][0], playerData[2][1]);
         new Thread(new TickServer(lobby, playerData,playerDirection)).start();
         state = "game";
 
@@ -218,12 +174,11 @@ public class Server {
         while (true) {
             Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
             System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
-//			playerList.add(new Player(200, 200, numberOfJoinPlayers));
+
             numberOfJoinPlayers++;
             if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
                 nextID = numberOfJoinPlayers;
                 lobby.put("createID", numberOfJoinPlayers);
-                Thread.sleep(1000);
             } else {
                 state = "initGame";
                 break;

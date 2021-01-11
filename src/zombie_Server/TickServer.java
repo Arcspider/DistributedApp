@@ -59,9 +59,7 @@ public class TickServer implements Runnable {
 		// Tick Player 2
 		playerData[1][0] = playerData[1][0] + playerData[1][2];
 		playerData[1][1] = playerData[1][1] + playerData[1][3];
-		// Tick Player 1
-		playerData[2][0] = playerData[2][0] + playerData[2][2];
-		playerData[2][1] = playerData[2][1] + playerData[2][3];
+
 		broadcast();
 	}
 
@@ -69,17 +67,11 @@ public class TickServer implements Runnable {
 		if (playerD[0][0] || playerD[0][1] || playerD[0][2] || playerD[0][3]) {
 			space.put(0, 0, "move", playerData[0][0], playerData[0][1]);
 			space.put(1, 0, "move", playerData[0][0], playerData[0][1]);
-			space.put(2, 0, "move", playerData[0][0], playerData[0][1]);
+			
 		}
 		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
 			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 			space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-			space.put(2, 1, "move", playerData[1][0], playerData[1][1]);
-		}
-		if (playerD[2][0] || playerD[2][1] || playerD[2][2] || playerD[2][3]) {
-			space.put(0, 2, "move", playerData[2][0], playerData[2][1]);
-			space.put(1, 2, "move", playerData[2][0], playerData[2][1]);
-			space.put(2, 2, "move", playerData[2][0], playerData[2][1]);
 		}
 	}
 }

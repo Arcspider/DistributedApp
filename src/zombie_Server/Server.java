@@ -12,7 +12,7 @@ public class Server {
     private static SpaceRepository repository = new SpaceRepository();
     private static Space lobby = new StackSpace();
     private static int numberOfJoinPlayers = 0;
-    private static int maxNumberOfJoinPlayers = 2;
+    private static int maxNumberOfJoinPlayers = 3;
     private static int nextID = 0;
 
     private static int pSpeed = 5;
@@ -223,6 +223,7 @@ public class Server {
             if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
                 nextID = numberOfJoinPlayers;
                 lobby.put("createID", numberOfJoinPlayers);
+                Thread.sleep(1000);
             } else {
                 state = "initGame";
                 break;

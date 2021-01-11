@@ -9,7 +9,6 @@ import zombie_Client.Client;
 import zombie_Server.Server;
 
 public class ZombieGame {
-	
 	public static void main(String[] args) throws UnknownHostException, IOException, InterruptedException {
 		Client client = new Client();
 		client.joinGame();

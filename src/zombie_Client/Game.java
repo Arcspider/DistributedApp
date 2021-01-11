@@ -80,7 +80,7 @@ public class Game extends Canvas implements Runnable {
 				g.setColor(Color.BLUE);
 				}else if(i==1) {
 					g.setColor(Color.RED);
-				}else {
+				}else if(i==2){
 					g.setColor(Color.GREEN);
 				}
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);

@@ -12,7 +12,7 @@ public class Server {
     private static SpaceRepository repository = new SpaceRepository();
     private static Space lobby = new StackSpace();
     private static int numberOfJoinPlayers = 0;
-    private static int maxNumberOfJoinPlayers = 3;
+    private static int maxNumberOfJoinPlayers = 2;
     private static int nextID = 0;
 
     private static int pSpeed = 5;
@@ -208,7 +208,7 @@ public class Server {
         lobby.put(0, 1, "move", playerData[2][0], playerData[2][1]);
         lobby.put(1, 1, "move", playerData[2][0], playerData[2][1]);
         lobby.put(2, 1, "move", playerData[2][0], playerData[2][1]);
-        new Thread(new TickServer(lobby, playerData)).start();
+        new Thread(new TickServer(lobby, playerData,playerDirection)).start();
         state = "game";
 
     }

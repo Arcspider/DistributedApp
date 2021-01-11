@@ -39,7 +39,7 @@ public class Game extends Canvas implements Runnable {
 		int frames = 0;
 		long timer = System.currentTimeMillis();
 		long lastTime = System.nanoTime();
-		double amountOfTicks = 30.0;
+		double amountOfTicks = 10.0;
 		double ns = 1000000000 / amountOfTicks;
 		double delta = 0.0;
 		long now = System.nanoTime();

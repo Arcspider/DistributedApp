@@ -28,7 +28,13 @@ public class Game extends Canvas implements Runnable {
 	private static Thread[] zombieThread = new Thread[10];
 
 	private Menu menu;
+<<<<<<< Updated upstream
 
+=======
+	private ImageCanvas imgCan;
+	
+	
+>>>>>>> Stashed changes
 	public enum STATE {
 		Menu, Game;
 	}
@@ -39,8 +45,14 @@ public class Game extends Canvas implements Runnable {
 		Game.client = client;
 		menu = new Menu(this, client);
 		this.addMouseListener(menu);
+<<<<<<< Updated upstream
 		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
 
+=======
+		window = new Window(WIDTH, HEIGHT, "Zombie Menu",this);
+		imgCan = new ImageCanvas();
+		
+>>>>>>> Stashed changes
 	}
 
 	@Override
@@ -96,8 +108,27 @@ public class Game extends Canvas implements Runnable {
 			menu.render(g);
 		} else {
 
+<<<<<<< Updated upstream
 			g.setColor(Color.GRAY);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
+=======
+			Graphics g = bs.getDrawGraphics();
+			
+			if(gameState == STATE.Menu) {
+				
+				imgCan.paint(g);
+				g.setColor(Color.black);
+				g.fillRect(0, 0, WIDTH, HEIGHT);
+				menu.render(g);
+				
+				
+			} else {
+				
+
+				g.setColor(Color.GRAY);
+				g.fillRect(0, 0, WIDTH, HEIGHT);
+			
+>>>>>>> Stashed changes
 			for (int i = 0; i < playerData.length; i++) {
 				if (i == 0) {
 					g.setColor(Color.BLUE);

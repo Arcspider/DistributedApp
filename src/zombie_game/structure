@@ -56,4 +56,7 @@ Goal: removeZombie
 	server 	-> (client#,"removeZombie",zombieID)
 	client# <- (client#,"removeZombie",zombieID) 
 
-to do shoot
+Goal: Shoot
+	client# -> (client#,"shoot","left")
+	server 	<- (client#,"shoot",str?)
+	

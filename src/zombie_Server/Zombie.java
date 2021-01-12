@@ -27,7 +27,7 @@ public class Zombie {
 //        calculation for nearest player
 
     }
-
+ 
     public void move(int id) {
         if(Math.abs(this.x - playerData[id][0]) < 21){
             x += 0;

@@ -68,8 +68,10 @@ public class TickServer implements Runnable {
 
 		for (int i = 0; i < zombieData.length; i++) {
 			zombieData[i].move(0);
-			space.put(zombieData[i].getX(),zombieData[i].getY(),"Zombie",20);
+			space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+			space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 		}
+		System.out.println("ServerTick: zombier tick");
 
 		broadcast();
 

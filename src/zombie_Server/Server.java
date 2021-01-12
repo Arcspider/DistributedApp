@@ -7,17 +7,17 @@ import org.jspace.Space;
 import org.jspace.SpaceRepository;
 import org.jspace.StackSpace;
 
-public class Server {
-	private static String URI = "tcp://localhost:31146/?keep";
-	private static SpaceRepository repository = new SpaceRepository();
-	private static Space lobby = new SequentialSpace();
-	private static int numberOfJoinPlayers = 0;
-	private static int maxNumberOfJoinPlayers = 2;
-	private static int maxZombies = 10;
-	private static int nextID = 0;
 
-	private static int pSpeed = 5;
-	private static String state = "lobby";
+public class Server implements Runnable{
+	 private static int numberOfJoinPlayers = 0;
+    private static int maxNumberOfJoinPlayers = 2;
+
+ 
+    
+
+
+	private static int maxZombies = 10;
+
 
 	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
 	private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
@@ -29,54 +29,15 @@ public class Server {
 	final int MAX_FRAMESKIP = 5;
 	final int TICKS_PER_SECOND = 25;
 	final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
-
-	public static void main(String[] args) throws InterruptedException {
-		System.out.println("Server: Stating ");
-		repository.add("lobby", lobby);
-		repository.addGate(URI);
-		System.out.println("Server: ready");
-		switch (state) {
-		case ("lobby"):
-
-			try {
-				lobbyState();
-			} catch (InterruptedException e) {
-			}
-		case ("initGame"):
-			initGame();
-		case ("game"):
-			try {
-				game();
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-
-	}
-
-	private static void game() throws InterruptedException {
-		for (int i = 0; i < numberOfJoinPlayers; i++) {
-			lobby.put("beginGame");
-		}
-
-public class Server implements Runnable{
     private static String URI = "tcp://localhost:31146/?keep";
     private static SpaceRepository repository = new SpaceRepository();
     private static Space lobby = new SequentialSpace();
-    private static int numberOfJoinPlayers = 0;
-    private static int maxNumberOfJoinPlayers = 2;
+   
     private static int nextID = 0;
 
     private static int pSpeed = 5;
     private static String state = "lobby";
 
-    // [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-    private static int[][] playerData = new int[3][4];
-    // [id][0 = up, 1 = down. 2 = left, 3 =right]
-    private static boolean[][] playerDirection = new boolean[3][4];
-    int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
-    
     
 
     @Override
@@ -203,10 +164,11 @@ public class Server implements Runnable{
 				default:
 				}
 			}
+		
 		}
-	}
+    }
 
-	private static void initGame() throws InterruptedException {
+    private static void initGame() throws InterruptedException {
 		for (int i = 0; i < numberOfJoinPlayers; i++) {
 			playerData[i][0] = 200; // set x
 			playerData[i][1] = 200; // set y
@@ -248,130 +210,6 @@ public class Server implements Runnable{
 
 	}
 
-	private static void lobbyState() throws InterruptedException {
-		lobby.put("createID", nextID);
-		while (true) {
-			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
-			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
-
-			numberOfJoinPlayers++;
-			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
-				nextID = numberOfJoinPlayers;
-				lobby.put("createID", numberOfJoinPlayers);
-			} else {
-				state = "initGame";
-				break;
-			}
-		}
-	}
-
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
-		for (int i = 0; i < maxZombies; i++) {
-			int spawnLoc = (int) (Math.random() * 4) + 1;
-			if (spawnLoc == 1) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData);
-			} else if (spawnLoc == 2) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData);
-			} else if (spawnLoc == 3) {
-				zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
-			} else if (spawnLoc == 4) {
-				zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
-			}
-		}
-	}
-                switch (player[2] + "") {
-                    case ("left"):
-
-                        playerData[id][2] = -pSpeed;
-                        playerDirection[id][2] = true;
-
-                        break;
-                    case ("right"):
-
-                        playerData[id][2] = pSpeed;
-                        playerDirection[id][3] = true;
-
-                        break;
-                    case ("up"):
-
-
-                        playerData[id][3] = -pSpeed;
-                        playerDirection[id][0] = true;
-
-                        break;
-                    case ("down"):
-                        playerData[id][3] = pSpeed;
-                        playerDirection[id][1] = true;
-                        break;
-                    default:
-
-                }
-            }
-            player = lobby.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
-            if (player != null) {
-                int id = (int) player[0];
-                switch (player[2] + "") {
-                    case ("left"):
-
-                        playerDirection[id][2] = false;
-                        if (playerDirection[id][3]) {
-                            playerData[id][2] = pSpeed;
-                        } else {
-                            playerData[id][2] = 0;
-                        }
-
-                        break;
-                    case ("right"):
-
-
-                        playerDirection[id][3] = false;
-                        if (playerDirection[id][2]) {
-                            playerData[id][2] = -pSpeed;
-                        } else {
-                            playerData[id][2] = 0;
-                        }
-                        break;
-                    case ("up"):
-
-                        playerDirection[id][0] = false;
-                        if (playerDirection[id][1]) {
-                            playerData[id][3] = pSpeed;
-                        } else {
-                            playerData[id][3] = 0;
-                        }
-                        break;
-                    case ("down"):
-                        playerDirection[id][1] = false;
-                        if (playerDirection[id][0]) {
-                            playerData[id][3] = -pSpeed;
-                        } else {
-                            playerData[id][3] = 0;
-                        }
-                        break;
-                    default:
-                }
-            }
-        }
-    }
-
-    private static void initGame() throws InterruptedException {
-        for (int i = 0; i < numberOfJoinPlayers; i++) {
-            playerData[i][0] = 200; // set x
-            playerData[i][1] = 200; // set y
-            playerData[i][2] = 0; // set valX
-            playerData[i][3] = 0; // set valY
-        }
-        //Player 1
-        lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
-        lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
-        //Player 2
-        lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-        lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-        new Thread(new TickServer(lobby, playerData,playerDirection)).start();
-        state = "game";
-
-    }
-
     private static void lobbyState() throws InterruptedException {
     	for(int i = 0; i < maxNumberOfJoinPlayers; i++) {
     		lobby.put("ServerExists"); //Lets the menu know that players can join now.    		
@@ -398,5 +236,20 @@ public class Server implements Runnable{
             }
         }
     }
+	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+		for (int i = 0; i < maxZombies; i++) {
+			int spawnLoc = (int) (Math.random() * 4) + 1;
+			if (spawnLoc == 1) {
+				zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData);
+			} else if (spawnLoc == 2) {
+				zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData);
+			} else if (spawnLoc == 3) {
+				zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
+			} else if (spawnLoc == 4) {
+				zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
+			}
+		}
+	}
+         
 
 }

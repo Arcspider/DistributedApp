@@ -28,20 +28,19 @@ public class Game extends Canvas implements Runnable {
 	private static Thread[] zombieThread = new Thread[10];
 
 	private Menu menu;
-	
-	
+
 	public enum STATE {
-		Menu,Game;
+		Menu, Game;
 	}
-	
+
 	public STATE gameState = STATE.Menu;
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		Game.client = client;
-		menu = new Menu(this,client);
+		menu = new Menu(this, client);
 		this.addMouseListener(menu);
-		window = new Window(WIDTH, HEIGHT, "Zombie Menu",this);
-		
+		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
+
 	}
 
 	@Override
@@ -57,23 +56,8 @@ public class Game extends Canvas implements Runnable {
 
 			try {
 				render();
-				Object[] t = lobby.getp(new ActualField(client.getID()), new ActualField("addZombie"),
-						new FormalField(Integer.class), new FormalField(Integer.class), new FormalField(Integer.class));
-				if (t != null) {
-					int zombieID = (int) t[2];
-					int x = (int) t[3];
-					int y = (int) t[4];
-					zombieThread[zombieID] = new Thread(new ZombieData(client.getID(), zombieID, zombieData));
-					zombieThread[zombieID].start();
-					zombieData[zombieID][0] = x;
-					zombieData[zombieID][1] = y;
-					zombieData[zombieID][2] = 1;
-				}
-				t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
-				if (t != null) {
-					int zombieID = (int) t[2];
-					zombieThread[zombieID].stop();
-					zombieData[zombieID][2] = 0;
+				if (gameState == STATE.Game) {
+					zombieAddRemove();
 				}
 			} catch (InterruptedException e) {
 				e.printStackTrace();
@@ -104,41 +88,40 @@ public class Game extends Canvas implements Runnable {
 			return;
 		}
 
-			Graphics g = bs.getDrawGraphics();
-			
-			if(gameState == STATE.Menu) {
-				g.setColor(Color.black);
-				g.fillRect(0, 0, WIDTH, HEIGHT);
-				menu.render(g);
-			} else {
-				
+		Graphics g = bs.getDrawGraphics();
 
-				g.setColor(Color.GRAY);
-				g.fillRect(0, 0, WIDTH, HEIGHT);
-			
+		if (gameState == STATE.Menu) {
+			g.setColor(Color.black);
+			g.fillRect(0, 0, WIDTH, HEIGHT);
+			menu.render(g);
+		} else {
+
+			g.setColor(Color.GRAY);
+			g.fillRect(0, 0, WIDTH, HEIGHT);
 			for (int i = 0; i < playerData.length; i++) {
-				if (i==0) {
-				g.setColor(Color.BLUE);
-			} else if (i == 1) {
-				g.setColor(Color.RED);
-			} else if (i == 2) {
-				g.setColor(Color.GREEN);
+				if (i == 0) {
+					g.setColor(Color.BLUE);
+				} else if (i == 1) {
+					g.setColor(Color.RED);
+				} else if (i == 2) {
+					g.setColor(Color.GREEN);
+				}
+				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
-			g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
-		}
 
-		for (int i = 0; i < zombieData.length; i++) {
-			if (zombieData[i][2] > 0) {
-				g.setColor(Color.GREEN);
-				g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+			for (int i = 0; i < zombieData.length; i++) {
+				if (zombieData[i][2] > 0) {
+					g.setColor(Color.GREEN);
+					g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+				}
 			}
 		}
-		
 //			handlerPlayer.render(g);
 //		handlerPlayer.render2(g);
 
 		g.dispose();
 		bs.show();
+
 	}
 
 	public synchronized void gameStart() {
@@ -155,7 +138,7 @@ public class Game extends Canvas implements Runnable {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void setServer() throws UnknownHostException, IOException {
 		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
@@ -164,5 +147,25 @@ public class Game extends Canvas implements Runnable {
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;
 	}
-	
+
+	public void zombieAddRemove() throws InterruptedException, UnknownHostException, IOException {
+		Object[] t = lobby.getp(new ActualField(client.getID()), new ActualField("addZombie"),
+				new FormalField(Integer.class), new FormalField(Integer.class), new FormalField(Integer.class));
+		if (t != null) {
+			int zombieID = (int) t[2];
+			int x = (int) t[3];
+			int y = (int) t[4];
+			zombieThread[zombieID] = new Thread(new ZombieData(client.getID(), zombieID, zombieData));
+			zombieThread[zombieID].start();
+			zombieData[zombieID][0] = x;
+			zombieData[zombieID][1] = y;
+			zombieData[zombieID][2] = 1;
+		}
+		t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
+		if (t != null) {
+			int zombieID = (int) t[2];
+			zombieThread[zombieID].stop();
+			zombieData[zombieID][2] = 0;
+		}
+	}
 }

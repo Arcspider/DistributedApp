@@ -1,0 +1,59 @@
+
+=== Protocol ===
+
+
+
+interface server
+
+
+interface client
+
+
+Goal: create pid
+	server -> ("createID", id)
+	client <- ("createID", id?)
+	client -> ("gotID", id)
+	server <- ("gotID", id?)
+
+Goal: start game
+	client -> ("ReadyPressed")
+	server <- ("ReadyPressed")
+	
+	if readyCount = 2:
+		server -> (client#,0,"move",x,y)
+		server -> (client#,1,"move",x,y)
+		client <- (client#,?,"move",x?,y?)
+		client <- (client#,?,"move",x?,y?)
+		
+		server -> ("beginGame")
+		client <- ("beginGame")
+		client -> ("playerJoined")
+		server <- ("playerJoined") 
+
+
+Goal: move player
+	press():
+		client# -> (client#, "move", "left")
+		server  <- (client?, "move", str?)
+		
+	release():
+		client# -> (client#, "stop", "left")
+		server  <- (client?, "stop", str?)
+
+Goal: tick
+	if id move
+		server 	-> (client#,id,"move",x,y)
+		client# <- (client#,id,"move",x,y)
+	forall zombies
+		server 	-> (client#,zombieIe,"moveZomvie",x,y)
+		client# <- (client#,zombieIe,"moveZomvie",x,y)
+
+Goal: addZombie
+	server 	-> (client#,"addZombie",zombieID,x,y)
+	client# <- (client#,"addZombie",zombieID,x,y)
+	
+Goal: removeZombie
+	server 	-> (client#,"removeZombie",zombieID)
+	client# <- (client#,"removeZombie",zombieID) 
+
+to do shoot

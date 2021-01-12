@@ -10,26 +10,26 @@ import org.jspace.RemoteSpace;
 
 
 
-public class GameData implements Runnable {
+public class PlayerData implements Runnable {
 	private String URI = "tcp://localhost:31146/lobby?keep";
 //	private String URI = "tcp://localhost:80/lobby?keep";
 //	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
-	private RemoteSpace lobby;
+	private RemoteSpace space;
 
 	private int id;
 	private int[][] player;
 
-	public GameData(int id,int[][] player) throws UnknownHostException, IOException {
+	public PlayerData(int id,int[][] player) throws UnknownHostException, IOException {
 		this.player = player;
 		this.id=id;
-		lobby = new RemoteSpace(URI);
+		space = new RemoteSpace(URI);
 	}
 
 	@Override
 	public void run() {
 		while (true) {
 			try {
-				Object[] t = lobby.get(new ActualField(id),new FormalField(Integer.class), new ActualField("move"),new FormalField(Integer.class),new FormalField(Integer.class));
+				Object[] t = space.get(new ActualField(id),new FormalField(Integer.class), new ActualField("move"),new FormalField(Integer.class),new FormalField(Integer.class));
 				int id = (int) t[1];
 				int x = (int) t[3];
 				int y = (int) t[4];

@@ -58,10 +58,10 @@ public class TickServer implements Runnable {
 		for (int i = 0; i < 2; i++) {
 			int newX = playerData[i][0] + playerData[i][2];
 			int newY = playerData[i][1] + playerData[i][3];
-			if (!(newX >= WIDTH - 35) && !(newX <= -5)) {
+			if (!(newX >= WIDTH - 32) && !(newX <= -5)) {
 				playerData[i][0] = newX;
 			}
-			if (!(newY >= HEIGHT - 60) && !(newY <= -5)) {
+			if (!(newY >= HEIGHT - 56) && !(newY <= -5)) {
 				playerData[i][1] = newY;
 			}
 		}
@@ -71,7 +71,6 @@ public class TickServer implements Runnable {
 			space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 			space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 		}
-		System.out.println("ServerTick: zombier tick");
 
 		broadcast();
 
@@ -85,7 +84,7 @@ public class TickServer implements Runnable {
 		}
 		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
 			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-			space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+			space.put(1, 1, "move", playerData[1][0], playerData[1][1]); 
 		}
 	}
 }

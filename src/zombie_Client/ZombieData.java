@@ -30,7 +30,7 @@ public class ZombieData implements Runnable{
 				int y = (int) t[4];
 				zombieData[zombieID][0]=x;
 				zombieData[zombieID][1]=y;	
-			} catch (InterruptedException e) {
+			} catch (InterruptedException e) { 
 			}
 		}
 		

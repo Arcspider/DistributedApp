@@ -5,7 +5,6 @@ import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.net.UnknownHostException;
 
 import javax.imageio.ImageIO;
@@ -117,11 +116,11 @@ public class Game extends Canvas implements Runnable {
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
 
-			for (int i = 0; i < zombieData.length; i++) {
+			for (int[] zombies : zombieData) {
 				Graphics2D q = (Graphics2D) g;
-				if (zombieData[i][2] > 0) {
+				if (zombies[2] > 0) {
 					q.setColor(Color.GREEN);
-					q.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+					q.fillRect(zombies[0], zombies[1], 20, 20);
 				}
 			}
 		}

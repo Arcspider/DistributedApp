@@ -13,8 +13,9 @@ public class Game extends Canvas implements Runnable {
 	private static final long serialVersionUID = -6914405215118544814L;
 	private static Client client;
 
-	Thread gameThread;
-	boolean gameActive;
+	private Thread gameThread;
+	private boolean gameActive;
+	private Window window;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private HandlerPlayer handlerPlayer;
 	private String URI = "tcp://localhost:31146/lobby?keep";
@@ -23,15 +24,22 @@ public class Game extends Canvas implements Runnable {
 	private RemoteSpace lobby;
 	// [id][0 = x,1 = y]
 	private static int[][] playerData = new int[2][2];
+	
+	private Menu menu;
+	
+	
+	public enum STATE {
+		Menu,Game;
+	}
+	
+	public STATE gameState = STATE.Menu;
 
 	public Game(Client client) throws UnknownHostException, IOException, InterruptedException {
 		Game.client = client;
-		new Thread(new GameData(client.getID(), playerData)).start();
-		new Window(WIDTH, HEIGHT, "Title" + client.getID(), this);
-		lobby = new RemoteSpace(URI);
-
-		//handlerPlayer = new HandlerPlayer(playerData, client);
-		this.addKeyListener(new Keys(lobby, client));
+		menu = new Menu(this,client);
+		this.addMouseListener(menu);
+		window = new Window(WIDTH, HEIGHT, "Zombie Menu",this);
+		
 	}
 
 	@Override
@@ -70,11 +78,17 @@ public class Game extends Canvas implements Runnable {
 			}
 
 			Graphics g = bs.getDrawGraphics();
+			
+			if(gameState == STATE.Menu) {
+				g.setColor(Color.black);
+				g.fillRect(0, 0, WIDTH, HEIGHT);
+				menu.render(g);
+			} else {
+				
 
-			g.setColor(Color.GRAY);
-
-			g.fillRect(0, 0, WIDTH, HEIGHT);
-
+				g.setColor(Color.GRAY);
+				g.fillRect(0, 0, WIDTH, HEIGHT);
+			
 			for (int i = 0; i < playerData.length; i++) {
 				if (i==0) {
 				g.setColor(Color.BLUE);
@@ -86,8 +100,7 @@ public class Game extends Canvas implements Runnable {
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
 			
-//			handlerPlayer.render(g);
-//		handlerPlayer.render2(g);
+			}
 
 			g.dispose();
 			bs.show();
@@ -107,4 +120,13 @@ public class Game extends Canvas implements Runnable {
 			e.printStackTrace();
 		}
 	}
+	
+	public void setServer() throws UnknownHostException, IOException {
+		lobby = new RemoteSpace(URI);
+		new Thread(new GameData(client.getID(), playerData)).start();
+		this.addKeyListener(new Keys(lobby, client));
+		window.setTitle("Zombie game player: " + client.getID());
+		gameState = STATE.Game;
+	}
+	
 }

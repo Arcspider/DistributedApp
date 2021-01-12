@@ -7,8 +7,11 @@ import javax.swing.JFrame;
 public class Window extends JFrame {
 
     private static final long serialVersionUID = 1512593011545432713L;
+    
+    private String title;
 
     public Window(int width, int height, String title, Game game) {
+    	this.title = title;
 
         setPreferredSize(new Dimension(width, height));
         setMaximumSize(new Dimension(width, height));
@@ -24,5 +27,9 @@ public class Window extends JFrame {
         add(game);
         setVisible(true);
         game.gameStart();
+    }
+    
+    public void setTitle(String title) {
+    	this.title = title;
     }
 }

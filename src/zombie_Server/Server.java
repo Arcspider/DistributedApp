@@ -8,7 +8,7 @@ import org.jspace.SpaceRepository;
 import org.jspace.StackSpace;
 
 
-public class Server {
+public class Server implements Runnable{
     private static String URI = "tcp://localhost:31146/?keep";
     private static SpaceRepository repository = new SpaceRepository();
     private static Space lobby = new SequentialSpace();
@@ -24,12 +24,11 @@ public class Server {
     // [id][0 = up, 1 = down. 2 = left, 3 =right]
     private static boolean[][] playerDirection = new boolean[3][4];
     int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
+    
+    
 
-    final int MAX_FRAMESKIP = 5;
-    final int TICKS_PER_SECOND = 25;
-    final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
-
-    public static void main(String[] args) throws InterruptedException {
+    @Override
+    public void run() {
         System.out.println("Server: Stating ");
         repository.add("lobby", lobby);
         repository.addGate(URI);
@@ -42,7 +41,12 @@ public class Server {
                 } catch (InterruptedException e) {
                 }
             case ("initGame"):
-                initGame();
+			try {
+				initGame();
+			} catch (InterruptedException e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			}
             case ("game"):
                 try {
                     game();
@@ -171,7 +175,11 @@ public class Server {
     }
 
     private static void lobbyState() throws InterruptedException {
-        lobby.put("createID", nextID);
+    	for(int i = 0; i < maxNumberOfJoinPlayers; i++) {
+    		lobby.put("ServerExists"); //Lets the menu know that players can join now.    		
+    	}
+        
+    	lobby.put("createID", nextID);
         while (true) {
             Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
             System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
@@ -180,7 +188,13 @@ public class Server {
             if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
                 nextID = numberOfJoinPlayers;
                 lobby.put("createID", numberOfJoinPlayers);
+                for(int i = 0; i < numberOfJoinPlayers; i++) {
+                	lobby.put("#Players", numberOfJoinPlayers);                	
+                }
             } else {
+            	for(int i = 0; i < numberOfJoinPlayers; i++) {
+            		lobby.get(new ActualField("ReadyPressed"));
+            	}
                 state = "initGame";
                 break;
             }

@@ -14,6 +14,11 @@ public class Client {
 //    	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
     private RemoteSpace lobby;
     private int id;
+    
+    public void createMenu() throws UnknownHostException, IOException, InterruptedException {
+    	id = -1;
+    	new Game(this);
+    }
 
     public void joinGame() throws UnknownHostException, IOException, InterruptedException {
         System.out.println("Client: joinGame");
@@ -26,10 +31,10 @@ public class Client {
         System.out.println("Client: getID");
 
         lobby.get(new ActualField("beginGame"));
-       ;
+        
         System.out.println("Client: beginGame");
 
-        new Game(this);
+        //new Game(this);
         lobby.put("playerJoined", true);
     }
 

@@ -1,8 +1,6 @@
 package zombie_Client;
 
-import java.awt.Canvas;
-import java.awt.Color;
-import java.awt.Graphics;
+import java.awt.*;
 import java.awt.image.BufferStrategy;
 import java.io.IOException;
 import java.net.UnknownHostException;
@@ -110,9 +108,10 @@ public class Game extends Canvas implements Runnable {
 			}
 
 			for (int i = 0; i < zombieData.length; i++) {
+				Graphics2D q = (Graphics2D) g;
 				if (zombieData[i][2] > 0) {
-					g.setColor(Color.GREEN);
-					g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+					q.setColor(Color.GREEN);
+					q.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
 				}
 			}
 		}

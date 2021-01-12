@@ -236,20 +236,23 @@ public class Server implements Runnable{
             }
         }
     }
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
-		for (int i = 0; i < maxZombies; i++) {
-			int spawnLoc = (int) (Math.random() * 4) + 1;
-			if (spawnLoc == 1) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData);
-			} else if (spawnLoc == 2) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData);
-			} else if (spawnLoc == 3) {
-				zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
-			} else if (spawnLoc == 4) {
-				zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
-			}
-		}
-	}
-         
+
+    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+        for (int i = 0; i < maxZombies; i++) {
+            int spawnLoc = (int) (Math.random() * 4) + 1;
+            if (spawnLoc == 1) {
+                zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData,i);
+            } else if (spawnLoc == 2) {
+                zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData,i);
+            } else if (spawnLoc == 3) {
+                zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData,i);
+            } else if (spawnLoc == 4) {
+                zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData,i);
+            }
+        }
+        for (int i = 0; i < maxZombies; i++) {
+            zombieData[i].setZombieData(zombieData);
+        }
+    }
 
 }

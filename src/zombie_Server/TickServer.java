@@ -12,12 +12,14 @@ public class TickServer implements Runnable {
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
 	private int[][] playerData;
+	private Zombie[] zombieData;
 	private boolean[][] playerD;
 
-	public TickServer(Space space, int[][] playerData, boolean[][] playerD) {
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData) {
 		this.space = space;
 		this.playerData = playerData;
 		this.playerD = playerD;
+		this.zombieData = zombieData;
 	}
 
 	@Override
@@ -62,6 +64,11 @@ public class TickServer implements Runnable {
 			if (!(newY >= HEIGHT - 60) && !(newY <= -5)) {
 				playerData[i][1] = newY;
 			}
+		}
+
+		for (int i = 0; i < zombieData.length; i++) {
+			zombieData[i].move(0);
+			space.put(zombieData[i].getX(),zombieData[i].getY(),"Zombie",20);
 		}
 
 		broadcast();

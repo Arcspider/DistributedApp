@@ -14,13 +14,15 @@ public class Server {
     private static Space lobby = new SequentialSpace();
     private static int numberOfJoinPlayers = 0;
     private static int maxNumberOfJoinPlayers = 2;
+    private static int maxZombies = 10;
     private static int nextID = 0;
 
     private static int pSpeed = 5;
     private static String state = "lobby";
 
     // [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-    private static int[][] playerData = new int[3][4];
+    private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
+    private static Zombie[] zombieData = new Zombie[maxZombies];
     // [id][0 = up, 1 = down. 2 = left, 3 =right]
     private static boolean[][] playerDirection = new boolean[3][4];
     int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
@@ -59,17 +61,17 @@ public class Server {
             lobby.put("beginGame");
         }
 
-		int i = 0;
-		while (true){
-		Object[] u = lobby.get(new ActualField("playerJoined"),new FormalField(Boolean.class));
-		if ((boolean)u[1]){
-			i++;
-			if (i == numberOfJoinPlayers){
-				break;
-			}
-		}
+        int i = 0;
+        while (true) {
+            Object[] u = lobby.get(new ActualField("playerJoined"), new FormalField(Boolean.class));
+            if ((boolean) u[1]) {
+                i++;
+                if (i == numberOfJoinPlayers) {
+                    break;
+                }
+            }
 
-		}
+        }
         System.out.println("Server: Game begin");
         while (state.equals("game")) {
             Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
@@ -159,13 +161,30 @@ public class Server {
             playerData[i][2] = 0; // set valX
             playerData[i][3] = 0; // set valY
         }
+        createZombies(maxZombies, 20, 2, 0, playerData);
+        for (int i = 0; i < maxZombies; i++) {
+            int spawnLoc = (int) (Math.random() * 4) + 1;
+            if (spawnLoc == 1) {
+                zombieData[i].setX((int) (Math.random() * 980));
+                zombieData[i].setY(0);
+            } else if (spawnLoc == 2) {
+                zombieData[i].setX((int) (Math.random() * 980));
+                zombieData[i].setY(980 / 12 * 9);
+            } else if (spawnLoc == 3) {
+                zombieData[i].setX(0);
+                zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
+            } else if (spawnLoc == 4) {
+                zombieData[i].setX(980);
+                zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
+            }
+        }
         //Player 1
         lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
         lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
         //Player 2
         lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
         lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-        new Thread(new TickServer(lobby, playerData,playerDirection)).start();
+        new Thread(new TickServer(lobby, playerData, playerDirection, zombieData)).start();
         state = "game";
 
     }
@@ -183,6 +202,21 @@ public class Server {
             } else {
                 state = "initGame";
                 break;
+            }
+        }
+    }
+
+    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+        for (int i = 0; i < maxZombies; i++) {
+            int spawnLoc = (int) (Math.random() * 4) + 1;
+            if (spawnLoc == 1) {
+                zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData);
+            } else if (spawnLoc == 2) {
+                zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData);
+            } else if (spawnLoc == 3) {
+                zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
+            } else if (spawnLoc == 4) {
+                zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData);
             }
         }
     }

@@ -23,10 +23,10 @@ public class Window extends JFrame {
     	this.title = title;
     	
     	
-    	//setLayout(new FlowLayout());
-    	//image1 = new ImageIcon(getClass().getResource("zombie.jpeg"));
-    	//label1 = new JLabel(image1);
-    	//add(label1);
+    	setLayout(new FlowLayout());
+    	image1 = new ImageIcon(getClass().getResource("zombie.jpeg"));
+    	label1 = new JLabel(image1);
+    	add(label1);
     	
 
         setPreferredSize(new Dimension(width, height));

@@ -140,7 +140,7 @@ public class Server implements Runnable{
 					playerDirection[id][3] = false;
 					if (playerDirection[id][2]) {
 						playerData[id][2] = -pSpeed;
-					} else {
+					} else { 
 						playerData[id][2] = 0;
 					}
 					break;

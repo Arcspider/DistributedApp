@@ -28,13 +28,8 @@ public class Game extends Canvas implements Runnable {
 	private static Thread[] zombieThread = new Thread[10];
 
 	private Menu menu;
-<<<<<<< Updated upstream
-
-=======
 	private ImageCanvas imgCan;
-	
-	
->>>>>>> Stashed changes
+
 	public enum STATE {
 		Menu, Game;
 	}
@@ -45,14 +40,10 @@ public class Game extends Canvas implements Runnable {
 		Game.client = client;
 		menu = new Menu(this, client);
 		this.addMouseListener(menu);
-<<<<<<< Updated upstream
 		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
 
-=======
-		window = new Window(WIDTH, HEIGHT, "Zombie Menu",this);
-		imgCan = new ImageCanvas();
-		
->>>>>>> Stashed changes
+		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
+
 	}
 
 	@Override
@@ -108,42 +99,37 @@ public class Game extends Canvas implements Runnable {
 			menu.render(g);
 		} else {
 
-<<<<<<< Updated upstream
 			g.setColor(Color.GRAY);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
-=======
-			Graphics g = bs.getDrawGraphics();
-			
-			if(gameState == STATE.Menu) {
-				
+
+			if (gameState == STATE.Menu) {
+
 				imgCan.paint(g);
 				g.setColor(Color.black);
 				g.fillRect(0, 0, WIDTH, HEIGHT);
 				menu.render(g);
-				
-				
+
 			} else {
-				
 
 				g.setColor(Color.GRAY);
 				g.fillRect(0, 0, WIDTH, HEIGHT);
-			
->>>>>>> Stashed changes
-			for (int i = 0; i < playerData.length; i++) {
-				if (i == 0) {
-					g.setColor(Color.BLUE);
-				} else if (i == 1) {
-					g.setColor(Color.RED);
-				} else if (i == 2) {
-					g.setColor(Color.GREEN);
-				}
-				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
-			}
 
-			for (int i = 0; i < zombieData.length; i++) {
-				if (zombieData[i][2] > 0) {
-					g.setColor(Color.GREEN);
-					g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+				for (int i = 0; i < playerData.length; i++) {
+					if (i == 0) {
+						g.setColor(Color.BLUE);
+					} else if (i == 1) {
+						g.setColor(Color.RED);
+					} else if (i == 2) {
+						g.setColor(Color.GREEN);
+					}
+					g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
+				}
+
+				for (int i = 0; i < zombieData.length; i++) {
+					if (zombieData[i][2] > 0) {
+						g.setColor(Color.GREEN);
+						g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+					}
 				}
 			}
 		}

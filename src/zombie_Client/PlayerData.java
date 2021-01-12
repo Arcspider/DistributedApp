@@ -10,7 +10,7 @@ import org.jspace.RemoteSpace;
 
 
 
-public class GameData implements Runnable {
+public class PlayerData implements Runnable {
 	private String URI = "tcp://localhost:31146/lobby?keep";
 //	private String URI = "tcp://localhost:80/lobby?keep";
 //	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
@@ -19,7 +19,7 @@ public class GameData implements Runnable {
 	private int id;
 	private int[][] player;
 
-	public GameData(int id,int[][] player) throws UnknownHostException, IOException {
+	public PlayerData(int id,int[][] player) throws UnknownHostException, IOException {
 		this.player = player;
 		this.id=id;
 		lobby = new RemoteSpace(URI);

@@ -126,7 +126,7 @@ public class Menu extends MouseAdapter {
 
 		if (hasClickedHostButton) {
 			g.setColor(Color.gray);
-			Thread.sleep(100);
+			Thread.sleep(500);
 			updatePlayerCount();
 			g.setFont(fnt2);
 			g.drawString("Players joined: " + currentPlayers, 385, 300);

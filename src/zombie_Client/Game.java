@@ -123,7 +123,7 @@ public class Game extends Canvas implements Runnable {
 	
 	public void setServer() throws UnknownHostException, IOException {
 		lobby = new RemoteSpace(URI);
-		new Thread(new GameData(client.getID(), playerData)).start();
+		new Thread(new PlayerData(client.getID(), playerData)).start();
 		this.addKeyListener(new Keys(lobby, client));
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;

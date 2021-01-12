@@ -4,8 +4,13 @@ import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.net.UnknownHostException;
+
+import javax.imageio.ImageIO;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
@@ -91,13 +96,18 @@ public class Game extends Canvas implements Runnable {
 		Graphics g = bs.getDrawGraphics();
 
 		if (gameState == STATE.Menu) {
+			
 			g.setColor(Color.black);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 			menu.render(g);
 		} else {
 
-			g.setColor(Color.GRAY);
-			g.fillRect(0, 0, WIDTH, HEIGHT);
+//			g.setColor(Color.GRAY);
+//			g.fillRect(0, 0, WIDTH, HEIGHT);
+			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
+			g.drawImage(image, 0, 0, this); 
+			
+			
 			for (int i = 0; i < playerData.length; i++) {
 				if (i == 0) {
 					g.setColor(Color.BLUE);
@@ -116,8 +126,6 @@ public class Game extends Canvas implements Runnable {
 				}
 			}
 		}
-//			handlerPlayer.render(g);
-//		handlerPlayer.render2(g);
 
 		g.dispose();
 		bs.show();

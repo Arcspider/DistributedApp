@@ -5,8 +5,14 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.awt.image.ImageObserver;
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.net.UnknownHostException;
+
+import javax.imageio.ImageIO;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
@@ -112,7 +118,7 @@ public class Menu extends MouseAdapter {
 			return false;
 	}
 
-	public void render(Graphics g) throws InterruptedException {
+	public void render(Graphics g) throws InterruptedException, MalformedURLException, IOException {
 		Font fnt = new Font("arial", 1, 50);
 		Font fnt2 = new Font("arial", 1, 20);
 		g.setFont(fnt);

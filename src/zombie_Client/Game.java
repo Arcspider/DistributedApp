@@ -122,6 +122,7 @@ public class Game extends Canvas implements Runnable {
 	}
 	
 	public void setServer() throws UnknownHostException, IOException {
+		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
 		this.addKeyListener(new Keys(lobby, client));

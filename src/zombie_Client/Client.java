@@ -29,10 +29,7 @@ public class Client {
         System.out.println("Client: " + id);
         lobby.put("gotIt", id);
         System.out.println("Client: getID");
-
-        lobby.get(new ActualField("beginGame"));
         
-        System.out.println("Client: beginGame");
 
         //new Game(this);
         lobby.put("playerJoined", true);

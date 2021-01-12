@@ -42,11 +42,11 @@ public class Menu extends MouseAdapter {
 
 		if (!hasClickedHostButton) {
 			if (mouseOnTarget(mx, my, 300, 150, 340, 100)) {
-				hasClickedHostButton = true;
 				new Thread(new Server()).start();
 
 				try {
 					lookForServer = new RemoteSpace(URI);
+					hasClickedHostButton = true;
 				} catch (IOException e1) {
 				}
 
@@ -73,12 +73,6 @@ public class Menu extends MouseAdapter {
 
 						} catch (IOException | InterruptedException e1) {
 						}
-						try {
-
-							game.setServer();
-
-						} catch (IOException e1) {
-						}
 					}
 
 				} catch (InterruptedException e2) {
@@ -93,7 +87,9 @@ public class Menu extends MouseAdapter {
 				hasClickedReadyButton = true;
 				try {
 					lookForServer.put("ReadyPressed");
-				} catch (InterruptedException e1) {
+					lookForServer.get(new ActualField("beginGame"));
+					game.setServer();
+				} catch (InterruptedException | IOException e1) {
 				}
 			}
 		}
@@ -126,7 +122,6 @@ public class Menu extends MouseAdapter {
 
 		if (hasClickedHostButton) {
 			g.setColor(Color.gray);
-			Thread.sleep(500);
 			updatePlayerCount();
 			g.setFont(fnt2);
 			g.drawString("Players joined: " + currentPlayers, 385, 300);

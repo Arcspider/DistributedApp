@@ -25,13 +25,15 @@ public class BulletData implements Runnable {
 			try {
 				Object[] t = space.get(new ActualField(clientID), new FormalField(Integer.class),
 						new FormalField(Integer.class), new ActualField("moveBullet"), new FormalField(Integer.class),
-						new FormalField(Integer.class));
+						new FormalField(Integer.class),new FormalField(Integer.class));
 				int playerID = (int) t[1];
 				int bulletID = (int) t[2];
 				int x = (int) t[4];
 				int y = (int) t[5];
+				int bool = (int) t[6]; 
 				bulletData[playerID][bulletID][0] = x;
-				bulletData[playerID][bulletID][1] = y;	
+				bulletData[playerID][bulletID][1] = y;
+				bulletData[playerID][bulletID][2] = bool;
 			} catch (InterruptedException e) {
 			}
 		}

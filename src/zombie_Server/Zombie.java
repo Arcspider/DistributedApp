@@ -1,58 +1,143 @@
 package zombie_Server;
 
 
+import zombie_Client.PlayerData;
 
 import java.awt.*;
+import java.util.Random;
 
 public class Zombie {
-    private int x, y, size, acc, id;
-    private int velX = 0, velY = 0;
+    private int x, y, size, acc, id, zomID;
+    private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
+    private Zombie[] zombieData;
+    private boolean alive = true;
+    private Random random = new Random();
 
-    public Zombie(int x, int y, int size,int acc, int id, int[][] playerData) {
+    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int zomID) {
         this.x = x;
         this.y = y;
         this.size = size;
         this.id = id;
         this.acc = acc;
+        this.zomID = zomID;
         this.playerData = playerData;
     }
 
-    public void update(){
+    public void setZombieData(Zombie[] zombieData) {
+        this.zombieData = zombieData;
+    }
+
+    public void update() {
         nearestPlayer();
-        move(id);
+        move();
     }
 
     private void nearestPlayer() {
-//        calculation for nearest player
-
+        if (Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) < Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)) {
+            id = 0;
+        } else if(Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) > Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)){
+            id = 1;
+        }
+        System.out.println("zombie: " + zomID + " Target: " + id);
     }
- 
-    public void move(int id) {
-        if(Math.abs(this.x - playerData[id][0]) < 21){
-            x += 0;
-        }else if (this.x < playerData[id][0] ) {
-            x += acc;
+
+    public void move() {
+        nearestPlayer();
+        colliding();
+        if (!(timer > 0)) {
+            if (Math.abs(this.x - playerData[id][0]) < 21) {
+                x += 0;
+            } else if (this.x < playerData[id][0]) {
+                x += velX;
+            }
+
+            if (Math.abs(this.x - playerData[id][0]) < 21) {
+                x += 0;
+            } else if (this.x > playerData[id][0]) {
+                x += velX;
+            }
+
+            if (Math.abs(this.y - playerData[id][1]) < 21) {
+                y += 0;
+            } else if (this.y < playerData[id][1]) {
+                y += velY;
+            }
+
+            if (Math.abs(this.y - playerData[id][1]) < 21) {
+                y += 0;
+            } else if (this.y > playerData[id][1]) {
+                y += velY;
+            }
+        } else {
+            x += velX;
+            y += velY;
+            timer--;
+        }
+    }
+
+    private void colliding() {
+        if (!(timer > 0)) {
+            if (this.x < playerData[id][0]) {
+                velX = acc;
+            }
+
+            if (this.x > playerData[id][0]) {
+                velX = (-acc);
+            }
+
+
+            if (this.y < playerData[id][1]) {
+                velY = acc;
+            }
+
+            if (this.y > playerData[id][1]) {
+                velY = (-acc);
+            }
         }
 
-        if(Math.abs(this.x - playerData[id][0]) < 21){
-            x += 0;
-        }else if (this.x > playerData[id][0]) {
-            x -= acc;
-        }
+        for (Zombie tempObject : zombieData) {
+            if (!(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
+                if (zomID != tempObject.getZomID()) {
+                    switch (random.nextInt(8)) {
+                        case (0):
+                            velY = -acc;
+                            velX = -acc;
+                            break;
+                        case (1):
+                            velY = -acc;
+                            velX = acc;
+                            break;
+                        case (2):
+                            velY = acc;
+                            velX = -acc;
+                            break;
+                        case (3):
+                            velY = acc;
+                            velX = acc;
+                            break;
+                        case (4):
+                            velY = 0;
+                            velX = -acc;
+                            break;
+                        case (5):
+                            velY = 0;
+                            velX = acc;
+                            break;
+                        case (6):
+                            velY = -acc;
+                            velX = 0;
+                            break;
+                        case (7):
+                            velY = acc;
+                            velX = 0;
+                            break;
+                    }
+                    timer = 2;
+                }
+            }
 
-        if(Math.abs(this.y - playerData[id][1]) < 21){
-            x += 0;
-        }else if (this.y < playerData[id][1]) {
-            y += acc;
         }
-
-        if(Math.abs(this.y - playerData[id][1]) < 21){
-            x += 0;
-        }else if (this.y > playerData[id][1]) {
-            y -= acc;
-        }
-
     }
 
 
@@ -72,12 +157,38 @@ public class Zombie {
         this.y = y;
     }
 
-    public void render(Graphics g) {
-        g.setColor(Color.GREEN);
-        g.fillRect(x, y, size,size);
+    public int getSize() {
+        return size;
     }
 
-    public Rectangle getBounds() {
-        return new Rectangle(x, y, size, size);
+    public int getZomID() {
+        return zomID;
+    }
+
+    public int getVelX() {
+        return velX;
+    }
+
+    public int getVelY() {
+        return velY;
+    }
+
+    public void render(Graphics g) {
+        g.setColor(Color.GREEN);
+        g.fillRect(x, y, size, size);
+    }
+
+    public Rectangle getBoundsX() {
+        int bx = x + getVelX(), by = y, bw = size + getVelX() / 2, bh = size;
+        return new Rectangle(bx, by, bw, bh);
+    }
+
+    public Rectangle getBoundsY() {
+        int bx = x, by = y + getVelY(), bw = size, bh = size + getVelY() / 2;
+        return new Rectangle(bx, by, bw, bh);
+    }
+
+    public boolean isAlive() {
+        return alive;
     }
 }

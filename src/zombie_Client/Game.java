@@ -1,13 +1,10 @@
 package zombie_Client;
 
-import java.awt.Canvas;
-import java.awt.Color;
-import java.awt.Graphics;
+import java.awt.*;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.net.UnknownHostException;
 
 import javax.imageio.ImageIO;
@@ -29,8 +26,9 @@ public class Game extends Canvas implements Runnable {
 	// [id][0 = x,1 = y]
 	private static int[][] playerData = new int[2][2];
 	// [id][0 = x, 1 = y, 2 = boolean]
-	private static int[][] zombieData = new int[10][3];
-	private static Thread[] zombieThread = new Thread[10];
+	private static int maxZombies = 10;
+	private static int[][] zombieData = new int[maxZombies][3];
+	private static Thread[] zombieThread = new Thread[maxZombies];
 
 	private static int[][][] bulletData = new int[2][5][5];
 
@@ -123,10 +121,12 @@ public class Game extends Canvas implements Runnable {
 				}
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
-			for (int i = 0; i < zombieData.length; i++) {
-				if (zombieData[i][2] > 0) {
-					g.setColor(Color.GREEN);
-					g.fillRect(zombieData[i][0], zombieData[i][1], 20, 20);
+
+			for (int[] zombies : zombieData) {
+				Graphics2D q = (Graphics2D) g;
+				if (zombies[2] > 0) {
+					q.setColor(Color.GREEN);
+					q.fillRect(zombies[0], zombies[1], 20, 20);
 				}
 			}
 		}

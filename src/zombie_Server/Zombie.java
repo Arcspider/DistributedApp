@@ -1,6 +1,8 @@
 package zombie_Server;
 
 
+import zombie_Client.PlayerData;
+
 import java.awt.*;
 import java.io.IOException;
 import java.net.UnknownHostException;
@@ -39,16 +41,20 @@ public class Zombie {
 
     public void update() throws InterruptedException {
         nearestPlayer();
-        move(id);
+        move();
     }
 
     private void nearestPlayer() {
-//        calculation for nearest player
-
+        if (Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) < Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)) {
+            id = 0;
+        } else if(Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) > Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)){
+            id = 1;
+        }
+        System.out.println("zombie: " + zomID + " Target: " + id);
     }
 
-    public void move(int id) throws InterruptedException {
-
+    public void move() throws InterruptedException {
+        nearestPlayer();
         colliding();
         if (!(timer > 0)) {
             if (Math.abs(this.x - playerData[id][0]) < 21) {
@@ -150,7 +156,7 @@ public class Zombie {
                             velX = 0;
                             break;
                     }
-                    timer = 5;
+                    timer = 2;
                 }
             }
 

@@ -16,12 +16,12 @@ public class Server implements Runnable{
     
 
 
-	private static int maxZombies = 10;
+	private static int maxZombiesTotal = 20, maxZombiesInitial = 5, zomTimer = 0,zombCurrent = maxZombiesInitial;
 
 
 	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
 	private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
-	private static Zombie[] zombieData = new Zombie[maxZombies];
+	private static Zombie[] zombieData = new Zombie[maxZombiesTotal];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
 	private static boolean[][] playerDirection = new boolean[3][4];
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
@@ -164,7 +164,6 @@ public class Server implements Runnable{
 				default:
 				}
 			}
-		
 		}
     }
 
@@ -176,8 +175,8 @@ public class Server implements Runnable{
 			playerData[i][3] = 0; // set valY
 		}
 
-		createZombies(maxZombies, 10, 3, 0, playerData);
-		for (int i = 0; i < maxZombies; i++) {
+		createZombies(maxZombiesInitial, 10, 3, 0, playerData);
+		for (int i = 0; i < maxZombiesInitial; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
 				zombieData[i].setX((int) (Math.random() * 980));
@@ -194,10 +193,9 @@ public class Server implements Runnable{
 			}
 
 		}
-		for (int i = 0; i < maxZombies; i++) {
+		for (int i = 0; i < maxZombiesInitial; i++) {
 			lobby.put(0, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 			lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
-
 		}
 		// Player 1
 		lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
@@ -206,6 +204,7 @@ public class Server implements Runnable{
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData)).start();
+		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData)).start();
 		state = "game";
 
 	}
@@ -239,17 +238,8 @@ public class Server implements Runnable{
 
     public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
         for (int i = 0; i < maxZombies; i++) {
-            int spawnLoc = (int) (Math.random() * 4) + 1;
-            if (spawnLoc == 1) {
-                zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData,i);
-            } else if (spawnLoc == 2) {
-                zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData,i);
-            } else if (spawnLoc == 3) {
-                zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData,i);
-            } else if (spawnLoc == 4) {
-                zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData,i);
-            }
-        }
+			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData);
+		}
         for (int i = 0; i < maxZombies; i++) {
             zombieData[i].setZombieData(zombieData);
         }

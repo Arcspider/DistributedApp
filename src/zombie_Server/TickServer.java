@@ -7,7 +7,7 @@ import org.jspace.Space;
 public class TickServer implements Runnable {
 
 	private Space space;
-	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer=0;
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -67,13 +67,19 @@ public class TickServer implements Runnable {
 		}
 
 		for (int i = 0; i < zombieData.length; i++) {
+			if (zombieData[i] != null){
 			zombieData[i].move();
 			space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 			space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+			}
 		}
 
 		broadcast();
-
+		if (zombieTimer == 3*30){
+			space.put("spawnZombie", true);
+			zombieTimer=0;
+		}
+		zombieTimer++;
 	}
 
 	private void broadcast() throws InterruptedException {

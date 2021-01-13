@@ -94,7 +94,7 @@ public class Game extends Canvas implements Runnable {
 		Graphics g = bs.getDrawGraphics();
 
 		if (gameState == STATE.Menu) {
-			
+
 			g.setColor(Color.black);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 			menu.render(g);
@@ -118,11 +118,14 @@ public class Game extends Canvas implements Runnable {
 			}
 
 			for (int[] zombies : zombieData) {
-				Graphics2D q = (Graphics2D) g;
-				if (zombies[2] > 0) {
-					q.setColor(Color.GREEN);
-					q.fillRect(zombies[0], zombies[1], 20, 20);
+				if (zombies != null){
+					Graphics2D q = (Graphics2D) g;
+					if (zombies[2] > 0) {
+						q.setColor(Color.GREEN);
+						q.fillRect(zombies[0], zombies[1], 20, 20);
+					}
 				}
+
 			}
 		}
 
@@ -159,6 +162,7 @@ public class Game extends Canvas implements Runnable {
 		Object[] t = lobby.getp(new ActualField(client.getID()), new ActualField("addZombie"),
 				new FormalField(Integer.class), new FormalField(Integer.class), new FormalField(Integer.class));
 		if (t != null) {
+			System.out.println("zombie: " + (int) t[2]);
 			int zombieID = (int) t[2];
 			int x = (int) t[3];
 			int y = (int) t[4];

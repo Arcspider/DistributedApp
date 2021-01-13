@@ -21,16 +21,18 @@ public class Keys extends KeyAdapter {
 			switch (key) {
 			case (KeyEvent.VK_W):
 				toServer.put(client.getID(), "move", "up");
-				
+
 			case (KeyEvent.VK_S):
 				toServer.put(client.getID(), "move", "down");
-			
+
 			case (KeyEvent.VK_A):
 				toServer.put(client.getID(), "move", "left");
-				
+
 			case (KeyEvent.VK_D):
 				toServer.put(client.getID(), "move", "right");
-				
+
+			}
+			switch (key) {
 			case (KeyEvent.VK_UP):
 				toServer.put(client.getID(), "bullet", "up");
 				break;
@@ -43,6 +45,7 @@ public class Keys extends KeyAdapter {
 			case (KeyEvent.VK_RIGHT):
 				toServer.put(client.getID(), "bullet", "right");
 				break;
+
 			}
 
 		} catch (InterruptedException e1) {

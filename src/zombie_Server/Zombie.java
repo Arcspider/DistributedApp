@@ -50,7 +50,6 @@ public class Zombie {
         } else if(Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) > Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)){
             id = 1;
         }
-        System.out.println("zombie: " + zomID + " Target: " + id);
     }
 
     public void move() throws InterruptedException {
@@ -120,7 +119,7 @@ public class Zombie {
         
 
         for (Zombie tempObject : zombieData) {
-            if (!(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
+            if (tempObject != null && !(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
                 if (zomID != tempObject.getZomID()) {
                     switch (random.nextInt(8)) {
                         case (0):
@@ -213,5 +212,8 @@ public class Zombie {
 
     public boolean isAlive() {
         return alive;
+    }
+    public void setAlive(boolean alive){
+        this.alive = alive;
     }
 }

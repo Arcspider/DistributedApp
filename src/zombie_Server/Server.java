@@ -1,5 +1,8 @@
 package zombie_Server;
 
+import java.io.IOException;
+import java.net.UnknownHostException;
+
 import org.jspace.ActualField;
 import org.jspace.FormalField;
 import org.jspace.SequentialSpace;
@@ -19,8 +22,8 @@ public class Server implements Runnable{
 	private static int maxZombies = 10;
 
 
-	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-	private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
+	// [id][0 = x, 1 = y, 2 = valX. 3 = valY, 4 = Life]
+	private static int[][] playerData = new int[maxNumberOfJoinPlayers][5];
 	private static Zombie[] zombieData = new Zombie[maxZombies];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
 	private static boolean[][] playerDirection = new boolean[3][4];
@@ -55,7 +58,12 @@ public class Server implements Runnable{
                 }
             case ("initGame"):
 			try {
-				initGame();
+				try {
+					initGame();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			} catch (InterruptedException e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
@@ -89,6 +97,9 @@ public class Server implements Runnable{
 		}
 		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
+			
+			
+			
 			Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
 					new FormalField(String.class));
 			if (player != null) {
@@ -168,12 +179,13 @@ public class Server implements Runnable{
 		}
     }
 
-    private static void initGame() throws InterruptedException {
+    private static void initGame() throws InterruptedException, UnknownHostException, IOException {
 		for (int i = 0; i < numberOfJoinPlayers; i++) {
 			playerData[i][0] = 200; // set x
 			playerData[i][1] = 200; // set y
 			playerData[i][2] = 0; // set valX
 			playerData[i][3] = 0; // set valY
+			playerData[i][4] = 1; // Is the player alive? 1 = yes 0 = no
 		}
 
 		createZombies(maxZombies, 10, 3, 0, playerData);
@@ -237,7 +249,7 @@ public class Server implements Runnable{
         }
     }
 
-    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) throws UnknownHostException, IOException {
         for (int i = 0; i < maxZombies; i++) {
             int spawnLoc = (int) (Math.random() * 4) + 1;
             if (spawnLoc == 1) {

@@ -1,8 +1,5 @@
 package zombie_Server;
 
-import java.io.IOException;
-import java.net.UnknownHostException;
-
 import org.jspace.ActualField;
 import org.jspace.FormalField;
 import org.jspace.SequentialSpace;
@@ -10,9 +7,14 @@ import org.jspace.Space;
 import org.jspace.SpaceRepository;
 import org.jspace.StackSpace;
 
-public class Server implements Runnable {
+
+public class Server implements Runnable{
 	private static int numberOfJoinPlayers = 0;
 	private static int maxNumberOfJoinPlayers = 2;
+
+
+
+
 
 	private static int maxZombiesTotal = 20, maxZombiesInitial = 5, zomTimer = 0,zombCurrent = maxZombiesInitial;
 
@@ -36,6 +38,8 @@ public class Server implements Runnable {
 	private static int pSpeed = 5;
 	private static String state = "lobby";
 
+
+
 	@Override
 	public void run() {
 		System.out.println("Server: Stating ");
@@ -43,31 +47,26 @@ public class Server implements Runnable {
 		repository.addGate(URI);
 		System.out.println("Server: ready");
 		switch (state) {
-		case ("lobby"):
+			case ("lobby"):
 
-			try {
-				lobbyState();
-			} catch (InterruptedException e) {
-			}
-		case ("initGame"):
-			try {
+				try {
+					lobbyState();
+				} catch (InterruptedException e) {
+				}
+			case ("initGame"):
 				try {
 					initGame();
-				} catch (IOException e) {
+				} catch (InterruptedException e1) {
+					// TODO Auto-generated catch block
+					e1.printStackTrace();
+				}
+			case ("game"):
+				try {
+					game();
+				} catch (InterruptedException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-			} catch (InterruptedException e1) {
-				// TODO Auto-generated catch block
-				e1.printStackTrace();
-			}
-		case ("game"):
-			try {
-				game();
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
 		}
 
 	}
@@ -90,14 +89,12 @@ public class Server implements Runnable {
 		}
 		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
-
 			Object[] player = lobby.getp(new FormalField(Integer.class), new ActualField("move"),
 					new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
-				if (playerData[id][4] != 0) {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
-					switch (player[2] + "") {
+				switch (player[2] + "") {
 					case ("left"):
 
 						playerData[id][2] = -pSpeed;
@@ -122,62 +119,60 @@ public class Server implements Runnable {
 						break;
 					default:
 
-					}
 				}
 			}
 			player = lobby.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
 				switch (player[2] + "") {
-				case ("left"):
+					case ("left"):
 
-					playerDirection[id][2] = false;
-					if (playerDirection[id][3]) {
-						playerData[id][2] = pSpeed;
-					} else {
-						playerData[id][2] = 0;
-					}
+						playerDirection[id][2] = false;
+						if (playerDirection[id][3]) {
+							playerData[id][2] = pSpeed;
+						} else {
+							playerData[id][2] = 0;
+						}
 
-					break;
-				case ("right"):
+						break;
+					case ("right"):
 
-					playerDirection[id][3] = false;
-					if (playerDirection[id][2]) {
-						playerData[id][2] = -pSpeed;
-					} else {
-						playerData[id][2] = 0;
-					}
-					break;
-				case ("up"):
+						playerDirection[id][3] = false;
+						if (playerDirection[id][2]) {
+							playerData[id][2] = -pSpeed;
+						} else {
+							playerData[id][2] = 0;
+						}
+						break;
+					case ("up"):
 
-					playerDirection[id][0] = false;
-					if (playerDirection[id][1]) {
-						playerData[id][3] = pSpeed;
-					} else {
-						playerData[id][3] = 0;
-					}
-					break;
-				case ("down"):
-					playerDirection[id][1] = false;
-					if (playerDirection[id][0]) {
-						playerData[id][3] = -pSpeed;
-					} else {
-						playerData[id][3] = 0;
-					}
-					break;
-				default:
+						playerDirection[id][0] = false;
+						if (playerDirection[id][1]) {
+							playerData[id][3] = pSpeed;
+						} else {
+							playerData[id][3] = 0;
+						}
+						break;
+					case ("down"):
+						playerDirection[id][1] = false;
+						if (playerDirection[id][0]) {
+							playerData[id][3] = -pSpeed;
+						} else {
+							playerData[id][3] = 0;
+						}
+						break;
+					default:
 				}
 			}
 		}
 	}
 
-	private static void initGame() throws InterruptedException, UnknownHostException, IOException {
+	private static void initGame() throws InterruptedException {
 		for (int i = 0; i < numberOfJoinPlayers; i++) {
 			playerData[i][0] = 200; // set x
 			playerData[i][1] = 200; // set y
 			playerData[i][2] = 0; // set valX
 			playerData[i][3] = 0; // set valY
-			playerData[i][4] = 1; // Is the player alive? 1 = yes 0 = no
 		}
 
 		createZombies(maxZombiesInitial, 10, 3, 0, playerData);
@@ -214,40 +209,40 @@ public class Server implements Runnable {
 
 	}
 
-    private static void lobbyState() throws InterruptedException {
-    	for(int i = 0; i < maxNumberOfJoinPlayers; i++) {
-    		lobby.put("ServerExists"); //Lets the menu know that players can join now.    		
-    	}
-        
-    	lobby.put("createID", nextID);
-        while (true) {
-            Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
-            System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
+	private static void lobbyState() throws InterruptedException {
+		for(int i = 0; i < maxNumberOfJoinPlayers; i++) {
+			lobby.put("ServerExists"); //Lets the menu know that players can join now.
+		}
 
-            numberOfJoinPlayers++;
-            if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
-                nextID = numberOfJoinPlayers;
-                lobby.put("createID", numberOfJoinPlayers);
-                for(int i = 0; i < numberOfJoinPlayers; i++) {
-                	lobby.put("#Players", numberOfJoinPlayers);                	
-                }
-            } else {
-            	for(int i = 0; i < numberOfJoinPlayers; i++) {
-            		lobby.get(new ActualField("ReadyPressed"));
-            	}
-                state = "initGame";
-                break;
-            }
-        }
-    }
+		lobby.put("createID", nextID);
+		while (true) {
+			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
+			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
 
-    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
-        for (int i = 0; i < maxZombies; i++) {
+			numberOfJoinPlayers++;
+			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
+				nextID = numberOfJoinPlayers;
+				lobby.put("createID", numberOfJoinPlayers);
+				for(int i = 0; i < numberOfJoinPlayers; i++) {
+					lobby.put("#Players", numberOfJoinPlayers);
+				}
+			} else {
+				for(int i = 0; i < numberOfJoinPlayers; i++) {
+					lobby.get(new ActualField("ReadyPressed"));
+				}
+				state = "initGame";
+				break;
+			}
+		}
+	}
+
+	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+		for (int i = 0; i < maxZombies; i++) {
 			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData);
 		}
-        for (int i = 0; i < maxZombies; i++) {
-            zombieData[i].setZombieData(zombieData);
-        }
-    }
+		for (int i = 0; i < maxZombies; i++) {
+			zombieData[i].setZombieData(zombieData);
+		}
+	}
 
 }

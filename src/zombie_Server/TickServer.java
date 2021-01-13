@@ -68,9 +68,9 @@ public class TickServer implements Runnable {
 
 		for (int i = 0; i < zombieData.length; i++) {
 			if (zombieData[i] != null){
-			zombieData[i].move();
-			space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
-			space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+				zombieData[i].move();
+				space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+				space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 			}
 		}
 
@@ -90,7 +90,7 @@ public class TickServer implements Runnable {
 		}
 		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
 			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-			space.put(1, 1, "move", playerData[1][0], playerData[1][1]); 
+			space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		}
 	}
 }

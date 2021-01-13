@@ -9,15 +9,15 @@ import org.jspace.RemoteSpace;
 
 
 public class Client {
-    	private String URI = "tcp://localhost:31146/lobby?keep";
-//    private String URI = "tcp://localhost:80/lobby?keep";
+    private String URI = "tcp://localhost:31146/lobby?keep";
+    //    private String URI = "tcp://localhost:80/lobby?keep";
 //    	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
     private RemoteSpace lobby;
     private int id;
-    
+
     public void createMenu() throws UnknownHostException, IOException, InterruptedException {
-    	id = -1;
-    	new Game(this);
+        id = -1;
+        new Game(this);
     }
 
     public void joinGame() throws UnknownHostException, IOException, InterruptedException {
@@ -29,7 +29,7 @@ public class Client {
         System.out.println("Client: " + id);
         lobby.put("gotIt", id);
         System.out.println("Client: getID");
-        
+
 
         //new Game(this);
         lobby.put("playerJoined", true);

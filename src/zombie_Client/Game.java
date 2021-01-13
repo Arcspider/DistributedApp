@@ -103,9 +103,9 @@ public class Game extends Canvas implements Runnable {
 //			g.setColor(Color.GRAY);
 //			g.fillRect(0, 0, WIDTH, HEIGHT);
 			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
-			g.drawImage(image, 0, 0, this); 
-			
-			
+			g.drawImage(image, 0, 0, this);
+
+
 			for (int i = 0; i < playerData.length; i++) {
 				if (i == 0) {
 					g.setColor(Color.BLUE);

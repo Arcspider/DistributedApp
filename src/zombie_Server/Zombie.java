@@ -106,14 +106,19 @@ public class Zombie {
         for(int i = 0; i < 5; i++) { //5 is the hardcoded number of bullets a player can have.
         	if(bulletData[0][i][0] >= this.x && bulletData[0][i][0] <= this.x+19) {
         		if(bulletData[0][i][1] >= this.y && bulletData[0][i][1] <= this.y+19) {
-        			bulletData[0][i][2] = 0;
+        			bulletData[0][i][0] = 0;
+        			bulletData[0][i][1] = 0;
+        			bulletData[0][i][4] = 0;
+        			
         			alive = false;
         			System.out.println("1 Hit a zombie");
         		}
         	} else 
         	if(bulletData[1][i][0] >= this.x && bulletData[1][i][0] <= this.x+19) {
         		if(bulletData[1][i][1] >= this.y && bulletData[1][i][1] <= this.y+19) {
-        			bulletData[1][i][2] = 0;
+        			bulletData[1][i][0] = 0;
+        			bulletData[1][i][1] = 0;
+        			bulletData[1][i][4] = 0;
         			alive = false; //Nothing actually happens because of this value as far as I am aware, for now.
         			System.out.println("2 Hit a zombie");
         			

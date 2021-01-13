@@ -4,6 +4,8 @@ package zombie_Server;
 import zombie_Client.PlayerData;
 
 import java.awt.*;
+import java.io.IOException;
+import java.net.UnknownHostException;
 import java.util.Random;
 
 public class Zombie {
@@ -100,11 +102,31 @@ public class Zombie {
         }
         
         
-        //Handle bullets
+        //Handle bullets.
+        for(int i = 0; i < 5; i++) { //5 is the hardcoded number of bullets a player can have.
+        	if(bulletData[0][i][0] >= this.x && bulletData[0][i][0] <= this.x+19) {
+        		if(bulletData[0][i][1] >= this.y && bulletData[0][i][1] <= this.y+19) {
+        			bulletData[0][i][2] = 0;
+        			alive = false;
+        			System.out.println("1 Hit a zombie");
+        		}
+        	} else 
+        	if(bulletData[1][i][0] >= this.x && bulletData[1][i][0] <= this.x+19) {
+        		if(bulletData[1][i][1] >= this.y && bulletData[1][i][1] <= this.y+19) {
+        			bulletData[1][i][2] = 0;
+        			alive = false; //Nothing actually happens because of this value as far as I am aware, for now.
+        			System.out.println("2 Hit a zombie");
+        			
+        		}
+        	}
+        }
+        
 
         
 
         for (Zombie tempObject : zombieData) {
+        	
+        	
             if (!(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
                 if (zomID != tempObject.getZomID()) {
                     switch (random.nextInt(8)) {

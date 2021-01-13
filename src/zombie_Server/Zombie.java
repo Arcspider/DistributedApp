@@ -45,25 +45,25 @@ public class Zombie {
         nearestPlayer();
         colliding();
         if (!(timer > 0)) {
-            if (Math.abs(this.x - playerData[id][0]) < 21) {
+            if (Math.abs(this.x - playerData[id][0]) < 17) {
                 x += 0;
             } else if (this.x < playerData[id][0]) {
                 x += velX;
             }
 
-            if (Math.abs(this.x - playerData[id][0]) < 21) {
+            if (Math.abs(this.x - playerData[id][0]) < 17) {
                 x += 0;
             } else if (this.x > playerData[id][0]) {
                 x += velX;
             }
 
-            if (Math.abs(this.y - playerData[id][1]) < 21) {
+            if (Math.abs(this.y - playerData[id][1]) < 17) {
                 y += 0;
             } else if (this.y < playerData[id][1]) {
                 y += velY;
             }
 
-            if (Math.abs(this.y - playerData[id][1]) < 21) {
+            if (Math.abs(this.y - playerData[id][1]) < 17) {
                 y += 0;
             } else if (this.y > playerData[id][1]) {
                 y += velY;

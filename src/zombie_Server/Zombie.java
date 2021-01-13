@@ -17,6 +17,8 @@ public class Zombie {
     private int x, y, size, acc, id, zomID;
     private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
+    private int[][][] bulletData;
+    
     private Zombie[] zombieData;
     private boolean alive = true;
     private boolean canBite = true;
@@ -25,7 +27,7 @@ public class Zombie {
     
     RemoteSpace broadcastBite;
 
-    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int zomID) throws UnknownHostException, IOException {
+    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int[][][] bulletData, int zomID) throws UnknownHostException, IOException {
         this.x = x;
         this.y = y;
         this.size = size;
@@ -33,6 +35,7 @@ public class Zombie {
         this.acc = acc;
         this.zomID = zomID;
         this.playerData = playerData;
+        this.bulletData = bulletData;
     }
 
     public void setZombieData(Zombie[] zombieData) {
@@ -117,6 +120,9 @@ public class Zombie {
             }
         }
         
+        
+        //Handle bullets
+
         
 
         for (Zombie tempObject : zombieData) {

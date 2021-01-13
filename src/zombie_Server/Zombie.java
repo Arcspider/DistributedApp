@@ -2,13 +2,15 @@ package zombie_Server;
 
 
 import java.awt.*;
+import java.util.Random;
 
 public class Zombie {
     private int x, y, size, acc, id, zomID;
-    private int velX = acc, velY = acc, hp = 10;
+    private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
     private Zombie[] zombieData;
     private boolean alive = true;
+    private Random random = new Random();
 
     public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int zomID) {
         this.x = x;
@@ -37,6 +39,7 @@ public class Zombie {
     public void move(int id) {
 
         colliding();
+        if (!(timer > 0)) {
             if (Math.abs(this.x - playerData[id][0]) < 21) {
                 x += 0;
             } else if (this.x < playerData[id][0]) {
@@ -60,133 +63,77 @@ public class Zombie {
             } else if (this.y > playerData[id][1]) {
                 y += velY;
             }
+        } else {
+            x += velX;
+            y += velY;
+            timer--;
+        }
     }
 
     private void colliding() {
-        if (this.x < playerData[id][0]) {
-            velX = acc;
-        }
+        if (!(timer > 0)) {
+            if (this.x < playerData[id][0]) {
+                velX = acc;
+            }
 
-        if (this.x > playerData[id][0]) {
-            velX = (-acc);
-        }
+            if (this.x > playerData[id][0]) {
+                velX = (-acc);
+            }
 
 
-        if (this.y < playerData[id][1]) {
-            velY = acc;
-        }
+            if (this.y < playerData[id][1]) {
+                velY = acc;
+            }
 
-        if (this.y > playerData[id][1]) {
-            velY = (-acc);
+            if (this.y > playerData[id][1]) {
+                velY = (-acc);
+            }
         }
 
         for (Zombie tempObject : zombieData) {
-            if (getBounds().intersects(tempObject.getBounds())) {
+            if (!(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
                 if (zomID != tempObject.getZomID()) {
-                    velX = 0;
-                    if (y < playerData[id][1]) {
-                        velY = acc;
+                    switch (random.nextInt(8)) {
+                        case (0):
+                            velY = -acc;
+                            velX = -acc;
+                            break;
+                        case (1):
+                            velY = -acc;
+                            velX = acc;
+                            break;
+                        case (2):
+                            velY = acc;
+                            velX = -acc;
+                            break;
+                        case (3):
+                            velY = acc;
+                            velX = acc;
+                            break;
+                        case (4):
+                            velY = 0;
+                            velX = -acc;
+                            break;
+                        case (5):
+                            velY = 0;
+                            velX = acc;
+                            break;
+                        case (6):
+                            velY = -acc;
+                            velX = 0;
+                            break;
+                        case (7):
+                            velY = acc;
+                            velX = 0;
+                            break;
                     }
-
-                    if (y > playerData[id][1]) {
-                        velY = (-acc);
-                    }
-
-
-                }
-            }
-            if (getBounds2().intersects(tempObject.getBounds2())) {
-                if (zomID != tempObject.getZomID()) {
-                    velY = 0;
-
-                    if (this.x < playerData[id][0]) {
-                        velX = acc;
-                    }
-
-                    if (this.x > playerData[id][0]) {
-                        velX = (-acc);
-                    }
+                    timer = 5;
                 }
             }
 
         }
     }
 
-    private void test(int id) {
-        if (this.x < playerData[id][0]) {
-            velX = acc;
-        }
-
-        if (this.x > playerData[id][0]) {
-            velX = (-acc);
-        }
-
-
-        if (this.y < playerData[id][1]) {
-            velY = acc;
-        }
-
-        if (this.y > playerData[id][1]) {
-            velY = (-acc);
-        }
-
-
-        for (Zombie tempObject : zombieData) {
-            if (zomID != tempObject.zomID){
-                if (((getBounds().intersects(tempObject.getBounds())))) {
-
-                    if (Math.abs(this.y - playerData[id][1]) < 21) {
-                        y += 0;
-                    } else if (this.y < playerData[id][1]) {
-                        y += velY;
-                    }
-
-                    if (Math.abs(this.y - playerData[id][1]) < 21) {
-                        y += 0;
-                    } else if (this.y > playerData[id][1]) {
-                        y += velY;
-                    }
-
-                } else if ((getBounds2().intersects(tempObject.getBounds2()))) {
-                    if (Math.abs(this.x - playerData[id][0]) < 21) {
-                        x += 0;
-                    } else if (this.x < playerData[id][0]) {
-                        x += velX;
-                    }
-
-                    if (Math.abs(this.x - playerData[id][0]) < 21) {
-                        x += 0;
-                    } else if (this.x > playerData[id][0]) {
-                        x += velX;
-                    }
-                } else {
-                    if (Math.abs(this.x - playerData[id][0]) < 21) {
-                        x += 0;
-                    } else if (this.x < playerData[id][0]) {
-                        x += velX;
-                    }
-
-                    if (Math.abs(this.x - playerData[id][0]) < 21) {
-                        x += 0;
-                    } else if (this.x > playerData[id][0]) {
-                        x += velX;
-                    }
-                    if (Math.abs(this.y - playerData[id][1]) < 21) {
-                        y += 0;
-                    } else if (this.y < playerData[id][1]) {
-                        y += velY;
-                    }
-
-                    if (Math.abs(this.y - playerData[id][1]) < 21) {
-                        y += 0;
-                    } else if (this.y > playerData[id][1]) {
-                        y += velY;
-                    }
-                }
-            }
-
-        }
-    }
 
     public int getX() {
         return x;
@@ -225,12 +172,12 @@ public class Zombie {
         g.fillRect(x, y, size, size);
     }
 
-    public Rectangle getBounds() {
+    public Rectangle getBoundsX() {
         int bx = x + getVelX(), by = y, bw = size + getVelX() / 2, bh = size;
         return new Rectangle(bx, by, bw, bh);
     }
 
-    public Rectangle getBounds2() {
+    public Rectangle getBoundsY() {
         int bx = x, by = y + getVelY(), bw = size, bh = size + getVelY() / 2;
         return new Rectangle(bx, by, bw, bh);
     }

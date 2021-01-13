@@ -176,7 +176,7 @@ public class Server implements Runnable{
 			playerData[i][3] = 0; // set valY
 		}
 
-		createZombies(maxZombies, 20, 2, 0, playerData);
+		createZombies(maxZombies, 10, 3, 0, playerData);
 		for (int i = 0; i < maxZombies; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
@@ -194,7 +194,7 @@ public class Server implements Runnable{
 			}
 
 		}
-		for (int i = 0; i < 10; i++) {
+		for (int i = 0; i < maxZombies; i++) {
 			lobby.put(0, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 			lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 

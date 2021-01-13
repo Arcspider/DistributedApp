@@ -34,5 +34,8 @@ public class ZombieData implements Runnable{
 			}
 		}
 		
-	} 
+	}
+	public RemoteSpace getSpace() {
+		return space;
+	}
 }

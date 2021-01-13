@@ -81,7 +81,7 @@ public class Zombie {
                 velX = acc;
             }
 
-            if (this.x > playerData[id][0]) {
+            else if (this.x > playerData[id][0]) {
                 velX = (-acc);
             }
 
@@ -90,9 +90,16 @@ public class Zombie {
                 velY = acc;
             }
 
-            if (this.y > playerData[id][1]) {
+            else if (this.y > playerData[id][1]) {
                 velY = (-acc);
             }
+            
+        }
+        
+        if(this.x+19 > playerData[id][0] && this.x < playerData[id][0]+23) {
+        	if(this.y+19 > playerData[id][1] && this.y < playerData[id][1]+23) {
+        		System.out.println("bite player " + id);
+        	}
         }
 
         for (Zombie tempObject : zombieData) {

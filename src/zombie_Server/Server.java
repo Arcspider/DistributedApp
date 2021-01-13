@@ -244,7 +244,7 @@ public class Server implements Runnable {
 			playerData[i][4] = 1; // Is the player alive? 1 = yes 0 = no
 		}
 
-		createZombies(maxZombies, 10, 3, 0, playerData);
+		createZombies(maxZombies, 10, 3, 0, playerData, bulletData);
 		for (int i = 0; i < maxZombies; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
@@ -306,18 +306,18 @@ public class Server implements Runnable {
 		}
 	}
 
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData)
+	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData, int[][][] bulletData)
 			throws UnknownHostException, IOException {
 		for (int i = 0; i < maxZombies; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData, i);
+				zombieData[i] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData, bulletData, i);
 			} else if (spawnLoc == 2) {
-				zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData, i);
+				zombieData[i] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData, bulletData, i);
 			} else if (spawnLoc == 3) {
-				zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, i);
+				zombieData[i] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, bulletData, i);
 			} else if (spawnLoc == 4) {
-				zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, i);
+				zombieData[i] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, bulletData, i);
 			}
 		}
 		for (int i = 0; i < maxZombies; i++) {

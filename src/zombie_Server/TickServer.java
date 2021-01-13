@@ -57,7 +57,7 @@ public class TickServer implements Runnable {
 			}
 		}
 	}
-
+	
 	public void tick() throws InterruptedException {
 		for (int i = 0; i < 2; i++) {
 			int newX = playerData[i][0] + playerData[i][2];

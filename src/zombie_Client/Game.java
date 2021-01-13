@@ -32,6 +32,8 @@ public class Game extends Canvas implements Runnable {
 	private static int[][] zombieData = new int[10][3];
 	private static Thread[] zombieThread = new Thread[10];
 
+	private static int[][][] bulletData = new int[2][5][5];
+
 	private Menu menu;
 
 	public enum STATE {
@@ -96,7 +98,7 @@ public class Game extends Canvas implements Runnable {
 		Graphics g = bs.getDrawGraphics();
 
 		if (gameState == STATE.Menu) {
-			
+
 			g.setColor(Color.black);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 			menu.render(g);
@@ -105,20 +107,22 @@ public class Game extends Canvas implements Runnable {
 //			g.setColor(Color.GRAY);
 //			g.fillRect(0, 0, WIDTH, HEIGHT);
 			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
-			g.drawImage(image, 0, 0, this); 
-			
-			
+			g.drawImage(image, 0, 0, this);
+			for (int i = 0; i < bulletData.length; i++) {
+				for (int j = 0; j < bulletData[i].length; j++) {
+					g.setColor(Color.PINK);
+					g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 30, 30);
+				}
+			}
+
 			for (int i = 0; i < playerData.length; i++) {
 				if (i == 0) {
 					g.setColor(Color.BLUE);
 				} else if (i == 1) {
 					g.setColor(Color.RED);
-				} else if (i == 2) {
-					g.setColor(Color.GREEN);
 				}
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
-
 			for (int i = 0; i < zombieData.length; i++) {
 				if (zombieData[i][2] > 0) {
 					g.setColor(Color.GREEN);
@@ -151,6 +155,7 @@ public class Game extends Canvas implements Runnable {
 		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
+		new Thread(new BulletData(client.getID(), bulletData)).start();
 		this.addKeyListener(new Keys(lobby, client));
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;

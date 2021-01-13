@@ -32,7 +32,7 @@ public class Keys extends KeyAdapter {
 				toServer.put(client.getID(), "move", "right");
 				break;
 			case (KeyEvent.VK_UP):
-				System.out.println("shoot up");
+				toServer.put(client.getID(), "bullet", "up");
 				break;
 			}
 

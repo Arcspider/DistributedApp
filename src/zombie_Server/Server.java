@@ -23,7 +23,10 @@ public class Server implements Runnable{
 	private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
 	private static Zombie[] zombieData = new Zombie[maxZombiesTotal];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
-	private static boolean[][] playerDirection = new boolean[3][4];
+	private static boolean[][] playerDirection = new boolean[maxNumberOfJoinPlayers][4];
+//	[PlayerID][bulletID][0 = x, 1 = y, 2= valX, 3= valY, 4=boolean]
+	private static int[][][] bulletData = new int[2][5][5];
+
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 
 	final int MAX_FRAMESKIP = 5;
@@ -37,6 +40,7 @@ public class Server implements Runnable{
 
 	private static int pSpeed = 5;
 	private static String state = "lobby";
+	private static int bSpeed = 7;
 
 
 
@@ -164,6 +168,68 @@ public class Server implements Runnable{
 					default:
 				}
 			}
+			player = lobby.getp(new FormalField(Integer.class), new ActualField("bullet"),
+					new FormalField(String.class));
+			if (player != null) {
+				int id = (int) player[0];
+//                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
+				switch (player[2] + "") {
+				case ("left"):
+					for (int j = 0; j < bulletData[id].length; j++) {
+						if (bulletData[id][j][4] == 0) {
+							bulletData[id][j][4] = 1;
+							bulletData[id][j][0] = playerData[id][0];
+							bulletData[id][j][1] = playerData[id][1];
+							bulletData[id][j][2] = -bSpeed;
+							bulletData[id][j][3] = 0;
+							break;
+						}
+					}
+
+					break;
+				case ("right"):
+					for (int j = 0; j < bulletData[id].length; j++) {
+						if (bulletData[id][j][4] == 0) {
+							bulletData[id][j][4] = 1;
+							bulletData[id][j][0] = playerData[id][0];
+							bulletData[id][j][1] = playerData[id][1];
+							bulletData[id][j][2] = bSpeed;
+							bulletData[id][j][3] = 0;
+							break;
+						}
+					}
+
+					break;
+				case ("up"):
+
+					for (int j = 0; j < bulletData[id].length; j++) {
+						if (bulletData[id][j][4] == 0) {
+							bulletData[id][j][4] = 1;
+							bulletData[id][j][0] = playerData[id][0];
+							bulletData[id][j][1] = playerData[id][1];
+							bulletData[id][j][2] = 0;
+							bulletData[id][j][3] = -bSpeed;
+							break;
+						}
+					}
+					break;
+				case ("down"):
+					for (int j = 0; j < bulletData[id].length; j++) {
+						if (bulletData[id][j][4] == 0) {
+							bulletData[id][j][4] = 1;
+							bulletData[id][j][0] = playerData[id][0];
+							bulletData[id][j][1] = playerData[id][1];
+							bulletData[id][j][2] = 0;
+							bulletData[id][j][3] = bSpeed;
+							break;
+						}
+					}
+					break;
+				default:
+
+				}
+			}
+
 		}
 	}
 
@@ -203,7 +269,7 @@ public class Server implements Runnable{
 		// Player 2
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData)).start();
+		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
 		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData)).start();
 		state = "game";
 

@@ -4,28 +4,17 @@ package zombie_Server;
 import zombie_Client.PlayerData;
 
 import java.awt.*;
-import java.io.IOException;
-import java.net.UnknownHostException;
 import java.util.Random;
 
-import org.jspace.RemoteSpace;
-
-
-
 public class Zombie {
-	
     private int x, y, size, acc, id, zomID;
     private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
     private Zombie[] zombieData;
     private boolean alive = true;
-    private boolean canBite = true;
-    
     private Random random = new Random();
-    
-    RemoteSpace broadcastBite;
 
-    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int zomID) throws UnknownHostException, IOException {
+    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int zomID) {
         this.x = x;
         this.y = y;
         this.size = size;
@@ -39,7 +28,7 @@ public class Zombie {
         this.zombieData = zombieData;
     }
 
-    public void update() throws InterruptedException {
+    public void update() {
         nearestPlayer();
         move();
     }
@@ -50,10 +39,10 @@ public class Zombie {
         } else if(Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) > Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)){
             id = 1;
         }
-        System.out.println("zombie: " + zomID + " Target: " + id);
+     //    System.out.println("zombie: " + zomID + " Target: " + id);
     }
 
-    public void move() throws InterruptedException {
+    public void move() {
         nearestPlayer();
         colliding();
         if (!(timer > 0)) {
@@ -87,7 +76,7 @@ public class Zombie {
         }
     }
 
-    private void colliding() throws InterruptedException {
+    private void colliding() {
         if (!(timer > 0)) {
             if (this.x < playerData[id][0]) {
                 velX = acc;
@@ -105,19 +94,7 @@ public class Zombie {
             if (this.y > playerData[id][1]) {
                 velY = (-acc);
             }
-            
-            if (this.x >= playerData[id][0]-19 && this.x <= playerData[id][0]+23 ) {
-            	if (this.y >= playerData[id][1]-19 && this.y <= playerData[id][1]+23 ) {
-            		if(canBite) {
-            			System.out.println("Bite");
-            			canBite= false;
-            			playerData[id][4]=0;
-            		}
-            	}
-            }
         }
-        
-        
 
         for (Zombie tempObject : zombieData) {
             if (!(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {

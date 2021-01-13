@@ -37,7 +37,7 @@ public class Server implements Runnable {
 
 	private static int pSpeed = 5;
 	private static String state = "lobby";
-	private static int bSpeed = 7;
+	
 
 	@Override
 	public void run() {
@@ -171,67 +171,67 @@ public class Server implements Runnable {
 				default:
 				}
 			}
-			player = lobby.getp(new FormalField(Integer.class), new ActualField("bullet"),
-					new FormalField(String.class));
-			if (player != null) {
-				int id = (int) player[0];
-//                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
-				switch (player[2] + "") {
-				case ("left"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = -bSpeed;
-							bulletData[id][j][3] = 0;
-							break;
-						}
-					}
-
-					break;
-				case ("right"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = bSpeed;
-							bulletData[id][j][3] = 0;
-							break;
-						}
-					}
-
-					break;
-				case ("up"):
-
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = 0;
-							bulletData[id][j][3] = -bSpeed;
-							break;
-						}
-					}
-					break;
-				case ("down"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = 0;
-							bulletData[id][j][3] = bSpeed;
-							break;
-						}
-					}
-					break;
-				default:
-
-				}
-			}
+//			player = lobby.getp(new FormalField(Integer.class), new ActualField("bullet"),
+//					new FormalField(String.class));
+//			if (player != null) {
+//				int id = (int) player[0];
+////                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
+//				switch (player[2] + "") {
+//				case ("left"):
+//					for (int j = 0; j < bulletData[id].length; j++) {
+//						if (bulletData[id][j][4] == 0) {
+//							bulletData[id][j][4] = 1;
+//							bulletData[id][j][0] = playerData[id][0];
+//							bulletData[id][j][1] = playerData[id][1];
+//							bulletData[id][j][2] = -bSpeed;
+//							bulletData[id][j][3] = 0;
+//							break;
+//						}
+//					}
+//
+//					break;
+//				case ("right"):
+//					for (int j = 0; j < bulletData[id].length; j++) {
+//						if (bulletData[id][j][4] == 0) {
+//							bulletData[id][j][4] = 1;
+//							bulletData[id][j][0] = playerData[id][0];
+//							bulletData[id][j][1] = playerData[id][1];
+//							bulletData[id][j][2] = bSpeed;
+//							bulletData[id][j][3] = 0;
+//							break;
+//						}
+//					}
+//
+//					break;
+//				case ("up"):
+//
+//					for (int j = 0; j < bulletData[id].length; j++) {
+//						if (bulletData[id][j][4] == 0) {
+//							bulletData[id][j][4] = 1;
+//							bulletData[id][j][0] = playerData[id][0];
+//							bulletData[id][j][1] = playerData[id][1];
+//							bulletData[id][j][2] = 0;
+//							bulletData[id][j][3] = -bSpeed;
+//							break;
+//						}
+//					}
+//					break;
+//				case ("down"):
+//					for (int j = 0; j < bulletData[id].length; j++) {
+//						if (bulletData[id][j][4] == 0) {
+//							bulletData[id][j][4] = 1;
+//							bulletData[id][j][0] = playerData[id][0];
+//							bulletData[id][j][1] = playerData[id][1];
+//							bulletData[id][j][2] = 0;
+//							bulletData[id][j][3] = bSpeed;
+//							break;
+//						}
+//					}
+//					break;
+//				default:
+//
+//				}
+//			}
 		}
 	}
 
@@ -274,6 +274,7 @@ public class Server implements Runnable {
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
+		new Thread(new ServerBullet(lobby,playerData,bulletData)).start();
 		state = "game";
 
 	}

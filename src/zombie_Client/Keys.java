@@ -33,15 +33,16 @@ public class Keys extends KeyAdapter {
 				
 			case (KeyEvent.VK_UP):
 				toServer.put(client.getID(), "bullet", "up");
-				
+				break;
 			case (KeyEvent.VK_DOWN):
 				toServer.put(client.getID(), "bullet", "down");
-				
+				break;
 			case (KeyEvent.VK_LEFT):
 				toServer.put(client.getID(), "bullet", "left");
-				
+				break;
 			case (KeyEvent.VK_RIGHT):
 				toServer.put(client.getID(), "bullet", "right");
+				break;
 			}
 
 		} catch (InterruptedException e1) {

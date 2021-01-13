@@ -67,7 +67,7 @@ public class TickServer implements Runnable {
 		}
 
 		for (int i = 0; i < zombieData.length; i++) {
-			zombieData[i].move(0);
+			zombieData[i].move();
 			space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 			space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
 		}

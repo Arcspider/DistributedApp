@@ -94,7 +94,7 @@ public class Server implements Runnable {
 					new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
-				if (playerData[id][4] != 0) {
+//				if (playerData[id][4] != 0) {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
 					switch (player[2] + "") {
 					case ("left"):
@@ -122,7 +122,7 @@ public class Server implements Runnable {
 					default:
 
 					}
-				}
+//				}
 			}
 			player = lobby.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
 			if (player != null) {

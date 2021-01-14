@@ -1,0 +1,96 @@
+package zombie_Server;
+
+import java.util.ArrayList;
+
+import org.jspace.Space;
+
+public class TickServer implements Runnable {
+
+	private Space space;
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer=0;
+	private final int MAX_FRAMESKIP = 5;
+	private final int TICKS_PER_SECOND = 25;
+	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
+	private int[][] playerData;
+	private Zombie[] zombieData;
+	private boolean[][] playerD;
+
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData) {
+		this.space = space;
+		this.playerData = playerData;
+		this.playerD = playerD;
+		this.zombieData = zombieData;
+	}
+
+	@Override
+	public void run() {
+		double next_game_tick = System.currentTimeMillis();
+		int loops;
+		while (true) {
+			int frames = 0;
+			long timer = System.currentTimeMillis();
+			long lastTime = System.nanoTime();
+			double amountOfTicks = 30.0;
+			double ns = 1000000000 / amountOfTicks;
+			double delta = 0.0;
+			long now = System.nanoTime();
+			loops = 0;
+
+			delta += (now - lastTime) / ns;
+//            System.out.println((double)delta+"");
+//            while (delta >= 1.0) {
+			while (System.currentTimeMillis() > next_game_tick && loops < MAX_FRAMESKIP) {
+				try {
+//                    System.out.println("tick tock");
+					tick();
+					next_game_tick += SKIP_TICKS;
+					loops++;
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				delta--;
+			}
+		}
+	}
+
+	public void tick() throws InterruptedException {
+		for (int i = 0; i < 2; i++) {
+			int newX = playerData[i][0] + playerData[i][2];
+			int newY = playerData[i][1] + playerData[i][3];
+			if (!(newX >= WIDTH - 32) && !(newX <= -5)) {
+				playerData[i][0] = newX;
+			}
+			if (!(newY >= HEIGHT - 56) && !(newY <= -5)) {
+				playerData[i][1] = newY;
+			}
+		}
+
+		for (int i = 0; i < zombieData.length; i++) {
+			if (zombieData[i] != null){
+				zombieData[i].move();
+				space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+				space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+			}
+		}
+
+		broadcast();
+		if (zombieTimer == 3*30){
+			space.put("spawnZombie", true);
+			zombieTimer=0;
+		}
+		zombieTimer++;
+	}
+
+	private void broadcast() throws InterruptedException {
+		if (playerD[0][0] || playerD[0][1] || playerD[0][2] || playerD[0][3]) {
+			space.put(0, 0, "move", playerData[0][0], playerData[0][1]);
+			space.put(1, 0, "move", playerData[0][0], playerData[0][1]);
+
+		}
+		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
+			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
+			space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+		}
+	}
+}

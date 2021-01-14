@@ -4,104 +4,131 @@ import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
+
+import org.jspace.ActualField;
+import org.jspace.FormalField;
+import org.jspace.RemoteSpace;
 
 public class Game extends Canvas implements Runnable {
+    private static final long serialVersionUID = -6914405215118544814L;
+    private static Client client;
 
-	private static final long serialVersionUID = -6914405215118544814L;
-	
-	Thread gameThread;
-	boolean gameActive;
-	int WIDTH = 980, HEIGHT = WIDTH / 12*9;
-	
-	private Handler handler;
-	
-	public Game() {
-		handler = new Handler();
-		this.addKeyListener(new KeyInput(handler));
+    Thread gameThread;
+    boolean gameActive;
+    int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 
-		new Window(WIDTH, HEIGHT, "Title",this);
+    private HandlerPlayer handlerPlayer;
+    private String URI = "tcp://localhost:31145/lobby?keep";
+    private RemoteSpace lobby;
+    private ArrayList<Player> player = new ArrayList<Player>();
 
-		//Den her gut tilføjer og kontrollerer alle objekter i spillet.
-		//Spilleren bliver tilføjet her. Det skal selvfølgelig gøres via. serveren i fremtiden.
-		Player player1 = new Player(100, 100, ID.Player);
-		handler.addObject(player1);
-		handler.addObject(new Player(200, 200, ID.Player2));
-		handler.addObject(new Zombie((int)(Math.random()*WIDTH), (int)(Math.random()*HEIGHT),ID.Enemy, player1));
-	}
+    public Game() throws UnknownHostException, IOException, InterruptedException {
+        new Window(WIDTH, HEIGHT, "Title", this);
+        lobby = new RemoteSpace(URI);
+        new Thread(new GameData(player)).start();
+        handlerPlayer = new HandlerPlayer(player, client);
+        this.addKeyListener(new KeyInput(lobby, client));
+        //Object[] p = lobby.get(new ActualField(client.getID()), new ActualField("go"), new FormalField(Integer.class));
 
-	@Override
-	public void run() {
-		int frames = 0;
-		long timer = System.currentTimeMillis();
-		long lastTime = System.nanoTime();
-		double amountOfTicks = 60.0;
-		double ns = 1000000000/amountOfTicks;
-		double delta = 0.0;
-		while(gameActive) {
-			long now = System.nanoTime();
-			delta += (now - lastTime) / ns;
-			lastTime = now;
-			while(delta >= 1) {
-				tick();
-				delta--;
-			}
-			if(gameActive) {
-				render();
-			}
-			frames++;
-			
-			if(System.currentTimeMillis() - timer > 1000) {
-				timer += 1000;
-				System.out.println("FPS: " + frames);
-				frames = 0;
-			}
-		}
-		gameStop();
-	}
-	
-	private void tick() {
-		handler.tick();
-	}
-	
-	private void render() {
-		BufferStrategy bs = this.getBufferStrategy();
-		if(bs == null) {
-			this.createBufferStrategy(3);
-			return;
-		}
-		
-		Graphics g = bs.getDrawGraphics();
-		
-		g.setColor(Color.gray);
-		g.fillRect(0, 0, WIDTH, HEIGHT);
-		
-		handler.render(g);
-		
-		g.dispose();
-		bs.show();
-		
-	}
-	
-	public synchronized void gameStart() {
-		gameThread = new Thread(this);
-		gameActive = true;
-		gameThread.start(); 
-	}
-	
-	public synchronized void gameStop() {
-		try {
-			gameThread.join();
-			gameActive = false;
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	public static void main(String[] args) {
-		
-		new Game();
-		
-	}
+//        handlerPlayer.fromServer.put(new Player(200, 200, 0), client.getID());
+//		handlerPlayer.fromServer.put(new Player(300,300,1),client.getID());
 
 
+    }
+
+    @Override
+    public void run() {
+        int frames = 0;
+        long timer = System.currentTimeMillis();
+        long lastTime = System.nanoTime();
+        double amountOfTicks = 60.0;
+        double ns = 1000000000 / amountOfTicks;
+        double delta = 0.0;
+        long now = System.nanoTime();
+        while (gameActive) {
+
+            try {
+                render();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            frames++;
+
+            if (System.currentTimeMillis() - timer > 1000) {
+                timer += 1000;
+//				System.out.println("FPS: " + frames);
+                frames = 0;
+            }
+        }
+        gameStop();
+    }
+
+    private void render() throws InterruptedException {
+        BufferStrategy bs = this.getBufferStrategy();
+        if (bs == null) {
+            this.createBufferStrategy(3);
+            return;
+        }
+
+        Graphics g = bs.getDrawGraphics();
+
+        g.setColor(Color.GRAY);
+//		System.out.println("rendered");
+        g.fillRect(0, 0, WIDTH, HEIGHT);
+
+        handlerPlayer.render(g);
+//		handlerPlayer.render2(g);
+
+        g.dispose();
+        bs.show();
+
+    }
+
+    public synchronized void gameStart() {
+        gameThread = new Thread(this);
+        gameActive = true;
+        gameThread.start();
+    }
+
+    public synchronized void gameStop() {
+        try {
+            gameThread.join();
+            gameActive = false;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) throws IOException, InterruptedException {
+        BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
+        System.out.println("host or join: ");
+        while (true) {
+            String s = input.readLine();
+            switch (s) {
+                case "host":
+                    new Thread(new Server()).start();
+                    System.out.println("Join game yes or no: ");
+                    s = input.readLine();
+                    if (s.equals("yes")) {
+                        System.out.println("Enter game with: ready ");
+                        client = new Client();
+                        client.joinGame();
+                    }
+                    break;
+                case "join":
+                    System.out.println("Enter game with: ready ");
+                    client = new Client();
+                    client.joinGame();
+                    break;
+                case "ready":
+                    new Game();
+                    break;
+            }
+        }
+    }
 }

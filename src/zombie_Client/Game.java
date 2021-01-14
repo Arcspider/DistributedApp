@@ -36,7 +36,7 @@ public class Game extends Canvas implements Runnable {
 	private Menu menu;
 
 	public enum STATE {
-		Menu, Game;
+		Menu, Game, GameOver;
 	}
 
 	public STATE gameState = STATE.Menu;
@@ -101,6 +101,12 @@ public class Game extends Canvas implements Runnable {
 			g.setColor(Color.black);
 			g.fillRect(0, 0, WIDTH, HEIGHT);
 			menu.render(g);
+			
+		} else if(gameState == STATE.GameOver) {
+			
+			BufferedImage image = ImageIO.read(new File("gameOver.jpg"));
+			g.drawImage(image, 0, 0, this);
+			
 		} else {
 
 //			g.setColor(Color.GRAY);
@@ -145,6 +151,10 @@ public class Game extends Canvas implements Runnable {
 				BufferedImage image2 = ImageIO.read(new File("24x24skeleton.png"));
 				g.drawImage(image2, playerData[1][0], playerData[1][1], this);
 			}
+			
+			if(!p0Alive && !p1Alive) {
+				gameState = STATE.GameOver;
+			}
 
 			for (int[] zombies : zombieData) {
 				if (zombies != null) {
@@ -154,7 +164,6 @@ public class Game extends Canvas implements Runnable {
 						g.drawImage(image2, zombies[0], zombies[1], this);
 					}
 				}
-
 			}
 		}
 
@@ -183,7 +192,7 @@ public class Game extends Canvas implements Runnable {
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
 		new Thread(new BulletData(client.getID(), bulletData)).start();
-		for (int i = 0; i < maxZombies; i = i+5) {
+		for (int i = 0; i < maxZombies; i = i + 5) {
 			new Thread(new ZombieData(client.getID(), i, 5, zombieData)).start();
 		}
 		this.addKeyListener(new Keys(lobby, client));

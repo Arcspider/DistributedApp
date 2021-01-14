@@ -13,7 +13,7 @@ public class Server implements Runnable {
 
 	private static int maxZombiesTotal = 20, maxZombiesInitial = 5, zomTimer = 0, zombCurrent = maxZombiesInitial;
 
-	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
+	// [id][0 = x, 1 = y, 2 = valX. 3 = valY, 4 = HP, 5 = invultimer, 6= Alive]
 	private static int[][] playerData = new int[maxNumberOfJoinPlayers][7];
 	private static Zombie[] zombieData = new Zombie[maxZombiesTotal];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
@@ -22,7 +22,6 @@ public class Server implements Runnable {
 	private static int[][][] bulletData = new int[2][5][5];
 
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
-
 	final int MAX_FRAMESKIP = 5;
 	final int TICKS_PER_SECOND = 25;
 	final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -229,12 +228,13 @@ public class Server implements Runnable {
 	}
 
 	private static void initGame() throws InterruptedException {
+		int maxHP = 5;
 		for (int i = 0; i < numberOfJoinPlayers; i++) {
 			playerData[i][0] = 200; // set x
 			playerData[i][1] = 200; // set y
 			playerData[i][2] = 0; // set valX
 			playerData[i][3] = 0; // set valY
-			playerData[i][4] = 5; // HP
+			playerData[i][4] = maxHP; // HP
 			playerData[i][5] = 60; // Invul
 			playerData[i][6] = 1; // Alive
 		}
@@ -267,7 +267,7 @@ public class Server implements Runnable {
 		// Player 2
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
+		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData, maxHP)).start();
 		new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
 		state = "game";
 

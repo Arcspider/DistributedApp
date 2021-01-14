@@ -33,6 +33,8 @@ public class Game extends Canvas implements Runnable {
 	private static int maxZombies = 10;
 	private static int[][] zombieData = new int[maxZombies][3];
 	private static int[][][] bulletData = new int[2][5][3];
+	private int hp1 = 5, hp2 = hp1;
+
 	private Menu menu;
 
 	public enum STATE {
@@ -165,6 +167,7 @@ public class Game extends Canvas implements Runnable {
 					}
 				}
 			}
+			playerHealthDraw(g);
 		}
 
 		g.dispose();
@@ -217,6 +220,26 @@ public class Game extends Canvas implements Runnable {
 			int zombieID = (int) t[2];
 			// zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
+		}
+	}
+	private void playerHealthDraw(Graphics g) throws InterruptedException, IOException {
+		for (int i = 0; i < hp1; i++) {
+			BufferedImage hpImg = ImageIO.read(new File("heart.png"));
+			g.drawImage(hpImg, 5 + 25 * i, 5, this);
+		}
+		for (int i = 0; i < hp2; i++) {
+			BufferedImage hpImg2 = ImageIO.read(new File("heart.png"));
+			g.drawImage(hpImg2, 940 - 25 * i, 5, this);
+		}
+		Object[] hp = lobby.getp(new ActualField("playerHealth"), new FormalField(Integer.class), new FormalField(Integer.class));
+		if (hp != null) {
+			if ((int) hp[1] == 0) {
+				hp1 = (int) hp[2];
+			}
+			if ((int) hp[1] == 1) {
+				hp2 = (int) hp[2];
+			}
+
 		}
 	}
 }

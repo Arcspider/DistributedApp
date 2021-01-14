@@ -184,7 +184,7 @@ public class Game extends Canvas implements Runnable {
 		t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
 		if (t != null) {
 			int zombieID = (int) t[2];
-			zombieThread[zombieID].stop();
+			//zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
 		}
 	}

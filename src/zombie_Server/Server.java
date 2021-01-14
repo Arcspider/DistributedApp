@@ -241,7 +241,7 @@ public class Server implements Runnable{
 			playerData[i][3] = 0; // set valY
 		}
 
-		createZombies(maxZombiesInitial, 10, 3, 0, playerData);
+		createZombies(maxZombiesInitial, 10, 3, 0, playerData,bulletData);
 		for (int i = 0; i < maxZombiesInitial; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
@@ -270,7 +270,7 @@ public class Server implements Runnable{
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
-		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData)).start();
+		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
 		state = "game";
 
 	}
@@ -302,9 +302,9 @@ public class Server implements Runnable{
 		}
 	}
 
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData, int[][][] bulletData) {
 		for (int i = 0; i < maxZombies; i++) {
-			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData);
+			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData,bulletData);
 		}
 		for (int i = 0; i < maxZombies; i++) {
 			zombieData[i].setZombieData(zombieData);

@@ -4,31 +4,32 @@ package zombie_Server;
 import zombie_Client.PlayerData;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Random;
 
 public class Zombie {
-    private int x, y, size, acc, id, zomID;
+    private int x, y, size, acc, id;
     private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
     private int[][][] bulletData;
 
-    private Zombie[] zombieData;
+    private ArrayList<Zombie> zombieData;
     private boolean alive = true;
     private Random random = new Random();
 
-    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int[][][] bulletData, int zomID) {
+    public Zombie(int x, int y, int size, int acc, int id, int[][] playerData, int[][][] bulletData) {
         this.x = x;
         this.y = y;
         this.size = size;
         this.id = id;
         this.acc = acc;
-        this.zomID = zomID;
+        //this.zomID = zomID;
         this.playerData = playerData;
         this.bulletData = bulletData;
     }
 
-    public void setZombieData(Zombie[] zombieData) {
-        this.zombieData = zombieData;
+    public void setZombieData(ArrayList<Zombie> zData) {
+        this.zombieData = zData;
     }
 
     public void update() {
@@ -123,7 +124,7 @@ public class Zombie {
 
         for (Zombie tempObject : zombieData) {
             if (tempObject != null && !(timer > 0) && (getBoundsX().intersects(tempObject.getBoundsX()) || getBoundsY().intersects(tempObject.getBoundsY()))) {
-                if (zomID != tempObject.getZomID()) {
+                if (this != tempObject) {
                     switch (random.nextInt(8)) {
                         case (0):
                             velY = -acc;
@@ -186,9 +187,9 @@ public class Zombie {
         return size;
     }
 
-    public int getZomID() {
-        return zomID;
-    }
+//    public int getZomID() {
+//        return zomID;
+//    }
 
     public int getVelX() {
         return velX;
@@ -229,7 +230,7 @@ public class Zombie {
                     bulletData[0][i][0] = -10;
                     bulletData[0][i][1] = -10;
                     bulletData[0][i][2] = 0;
-                    alive = false;
+                    zombieData.remove(this);
                     return true;
 
                 }
@@ -239,7 +240,7 @@ public class Zombie {
                     bulletData[1][i][0] = -20;
                     bulletData[1][i][1] = -20;
                     bulletData[1][i][4] = 0;
-                    alive = false;
+                    zombieData.remove(this);
                     return true;
 
                 }

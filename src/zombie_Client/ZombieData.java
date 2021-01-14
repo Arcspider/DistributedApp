@@ -2,6 +2,7 @@ package zombie_Client;
 
 import java.io.IOException;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 
 import org.jspace.ActualField;
 import org.jspace.FormalField;
@@ -10,12 +11,12 @@ import org.jspace.RemoteSpace;
 public class ZombieData implements Runnable {
 	private String URI = "tcp://localhost:31146/lobby?keep";
 	private RemoteSpace space;
-	private int[][] zombieData;
+	private ArrayList<GameObject> zombieData;
 	private int clientID;
 	private int zombieID;
 	private int interval;
 
-	public ZombieData(int clientID, int zombieID, int interval, int[][] zombieData)
+	public ZombieData(int clientID, int zombieID, int interval, ArrayList<GameObject> zombieData)
 			throws UnknownHostException, IOException {
 		this.clientID = clientID;
 		this.zombieID = zombieID;
@@ -32,11 +33,11 @@ public class ZombieData implements Runnable {
 					Object[] t = space.getp(new ActualField(clientID), new ActualField(i),
 							new ActualField("moveZombie"), new FormalField(Integer.class),
 							new FormalField(Integer.class));
-					if (t != null) {
+					if (t != null && i <zombieData.size()) {
 						int x = (int) t[3];
 						int y = (int) t[4];
-						zombieData[i][0] = x;
-						zombieData[i][1] = y;
+						zombieData.get(i).setX(x);
+						zombieData.get(i).setY(y);
 					}
 				} catch (InterruptedException e) {
 				}

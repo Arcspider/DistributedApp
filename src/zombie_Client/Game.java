@@ -19,6 +19,10 @@ public class Game extends Canvas implements Runnable {
 
 	private Thread gameThread;
 	private boolean gameActive;
+	
+	private boolean p0Alive = true;
+	private boolean p1Alive = true;
+	
 	private Window window;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private String URI = "tcp://localhost:31146/lobby?keep";
@@ -112,14 +116,34 @@ public class Game extends Canvas implements Runnable {
 				}
 			}
 
+			if(p0Alive) {
+				Object[] getP0LifeStatus = lobby.getp(new ActualField("playerDied"),new ActualField(0));
+				if(getP0LifeStatus != null) {
+					p0Alive = false;
+				}
+			}
+			if(p1Alive) {
+				Object[] getP1LifeStatus = lobby.getp(new ActualField("playerDied"),new ActualField(1));
+				if(getP1LifeStatus != null) {
+					p1Alive = false;
+				}
+			}
+
 			for (int i = 0; i < playerData.length; i++) {
 				if (i == 0) {
-					g.setColor(Color.BLUE);
+					if(p0Alive) {
+						g.setColor(Color.BLUE);						
+					} else {
+						g.setColor(Color.BLACK);
+					}
 				} else if (i == 1) {
-					g.setColor(Color.RED);
-				} else if (i == 2) {
-					g.setColor(Color.GREEN);
+					if(p1Alive) {
+						g.setColor(Color.RED);						
+					} else {
+						g.setColor(Color.WHITE);
+					}
 				}
+				
 				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
 			}
 
@@ -183,6 +207,7 @@ public class Game extends Canvas implements Runnable {
 		t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
 		if (t != null) {
 			int zombieID = (int) t[2];
+			//zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
 		}
 	}

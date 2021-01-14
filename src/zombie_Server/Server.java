@@ -20,7 +20,7 @@ public class Server implements Runnable{
 
 
 	// [id][0 = x, 1 = y, 2 = valX. 3 = valY]
-	private static int[][] playerData = new int[maxNumberOfJoinPlayers][4];
+	private static int[][] playerData = new int[maxNumberOfJoinPlayers][7];
 	private static Zombie[] zombieData = new Zombie[maxZombiesTotal];
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
 	private static boolean[][] playerDirection = new boolean[maxNumberOfJoinPlayers][4];
@@ -239,9 +239,12 @@ public class Server implements Runnable{
 			playerData[i][1] = 200; // set y
 			playerData[i][2] = 0; // set valX
 			playerData[i][3] = 0; // set valY
+			playerData[i][4] = 5; //HP
+			playerData[i][5] = 60; //Invul
+			playerData[i][6] = 1; //Alive
 		}
 
-		createZombies(maxZombiesInitial, 10, 3, 0, playerData);
+		createZombies(maxZombiesInitial, 10, 3, 0, playerData,bulletData);
 		for (int i = 0; i < maxZombiesInitial; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
@@ -270,7 +273,7 @@ public class Server implements Runnable{
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
-		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData)).start();
+		new Thread(new zombieDataServer(lobby, 5, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
 		state = "game";
 
 	}
@@ -302,9 +305,9 @@ public class Server implements Runnable{
 		}
 	}
 
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData) {
+	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData, int[][][] bulletData) {
 		for (int i = 0; i < maxZombies; i++) {
-			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData);
+			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData,bulletData);
 		}
 		for (int i = 0; i < maxZombies; i++) {
 			zombieData[i].setZombieData(zombieData);

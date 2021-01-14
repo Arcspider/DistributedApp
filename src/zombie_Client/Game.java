@@ -121,8 +121,8 @@ public class Game extends Canvas implements Runnable {
 				if (zombies != null){
 					Graphics2D q = (Graphics2D) g;
 					if (zombies[2] > 0) {
-						q.setColor(Color.GREEN);
-						q.fillRect(zombies[0], zombies[1], 20, 20);
+						BufferedImage image2 = ImageIO.read(new File("20x20zombie.png"));
+						g.drawImage(image2, zombies[0], zombies[1], this);
 					}
 				}
 

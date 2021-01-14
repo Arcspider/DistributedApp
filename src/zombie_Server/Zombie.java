@@ -95,7 +95,7 @@ public class Zombie {
             }
             
         }
-        
+        //This is far from finished but this is where zombies check to bite people.
         if(this.x+19 > playerData[id][0] && this.x < playerData[id][0]+23) {
         	if(this.y+19 > playerData[id][1] && this.y < playerData[id][1]+23) {
         		System.out.println("bite player " + id);

@@ -19,10 +19,10 @@ public class Game extends Canvas implements Runnable {
 
 	private Thread gameThread;
 	private boolean gameActive;
-	
+
 	private boolean p0Alive = true;
 	private boolean p1Alive = true;
-	
+
 	private Window window;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private String URI = "tcp://localhost:31146/lobby?keep";
@@ -112,44 +112,41 @@ public class Game extends Canvas implements Runnable {
 				for (int j = 0; j < bulletData[i].length; j++) {
 					if (bulletData[i][j][2] == 1) {
 						g.setColor(Color.CYAN);
-						g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 5,5);
+						g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 5, 5);
 					}
 				}
 			}
 
-			if(p0Alive) {
-				Object[] getP0LifeStatus = lobby.getp(new ActualField("playerDied"),new ActualField(0));
-				if(getP0LifeStatus != null) {
+			if (p0Alive) {
+				Object[] getP0LifeStatus = lobby.getp(new ActualField("playerDied"), new ActualField(0));
+				if (getP0LifeStatus != null) {
 					p0Alive = false;
 				}
 			}
-			if(p1Alive) {
-				Object[] getP1LifeStatus = lobby.getp(new ActualField("playerDied"),new ActualField(1));
-				if(getP1LifeStatus != null) {
+			if (p1Alive) {
+				Object[] getP1LifeStatus = lobby.getp(new ActualField("playerDied"), new ActualField(1));
+				if (getP1LifeStatus != null) {
 					p1Alive = false;
 				}
 			}
 
-			for (int i = 0; i < playerData.length; i++) {
-				if (i == 0) {
-					if(p0Alive) {
-						g.setColor(Color.BLUE);						
-					} else {
-						g.setColor(Color.BLACK);
-					}
-				} else if (i == 1) {
-					if(p1Alive) {
-						g.setColor(Color.RED);						
-					} else {
-						g.setColor(Color.WHITE);
-					}
-				}
-				
-				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
+			if (p0Alive) {
+				BufferedImage image2 = ImageIO.read(new File("24x24steve.png"));
+				g.drawImage(image2, playerData[0][0], playerData[0][1], this);
+			} else {
+				BufferedImage image2 = ImageIO.read(new File("24x24skeleton.png"));
+				g.drawImage(image2, playerData[0][0], playerData[0][1], this);
+			}
+			if (p1Alive) {
+				BufferedImage image2 = ImageIO.read(new File("24x24alex.png"));
+				g.drawImage(image2, playerData[1][0], playerData[1][1], this);
+			} else {
+				BufferedImage image2 = ImageIO.read(new File("24x24skeleton.png"));
+				g.drawImage(image2, playerData[1][0], playerData[1][1], this);
 			}
 
 			for (int[] zombies : zombieData) {
-				if (zombies != null){
+				if (zombies != null) {
 					Graphics2D q = (Graphics2D) g;
 					if (zombies[2] > 0) {
 						BufferedImage image2 = ImageIO.read(new File("20x20zombie.png"));
@@ -207,7 +204,7 @@ public class Game extends Canvas implements Runnable {
 		t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
 		if (t != null) {
 			int zombieID = (int) t[2];
-			//zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
+			// zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
 		}
 	}

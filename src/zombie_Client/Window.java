@@ -19,6 +19,9 @@ public class Window extends JFrame {
         setMinimumSize(new Dimension(width, height));
         setTitle(title);
 
+        ImageIcon img = new ImageIcon("NotADiamondSword.png");
+        setIconImage(img.getImage());
+
         setFocusable(true);
         requestFocus();
         pack();

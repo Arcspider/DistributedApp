@@ -126,7 +126,7 @@ public class Game extends Canvas implements Runnable {
 			if(p1Alive) {
 				Object[] getP1LifeStatus = lobby.getp(new ActualField("playerDied"),new ActualField(1));
 				if(getP1LifeStatus != null) {
-					p0Alive = false;
+					p1Alive = false;
 				}
 			}
 

@@ -109,15 +109,12 @@ public class Game extends Canvas implements Runnable {
 			
 		} else {
 
-//			g.setColor(Color.GRAY);
-//			g.fillRect(0, 0, WIDTH, HEIGHT);
+
 			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
 			g.drawImage(image, 0, 0, this);
 			for (int i = 0; i < bulletData.length; i++) {
 				for (int j = 0; j < bulletData[i].length; j++) {
 					if (bulletData[i][j][2] == 1) {
-//						g.setColor(Color.CYAN);
-//						g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 5, 5);
 						BufferedImage image2 = ImageIO.read(new File("bullet.png"));
 						g.drawImage(image2, bulletData[i][j][0], bulletData[i][j][1], this);
 					}

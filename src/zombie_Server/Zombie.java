@@ -11,7 +11,7 @@ public class Zombie {
     private int velX = acc, velY = acc, hp = 10, timer = 0;
     private int[][] playerData;
     private int[][][] bulletData;
-    
+
     private Zombie[] zombieData;
     private boolean alive = true;
     private Random random = new Random();
@@ -37,7 +37,11 @@ public class Zombie {
     }
 
     private void nearestPlayer() {
-        if (Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) < Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)) {
+        if (playerData[0][6] == 0) {
+            id = 1;
+        } else if(playerData[1][6] == 0){
+            id = 0;
+        } else if (Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) < Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)) {
             id = 0;
         } else if (Math.sqrt((playerData[0][0] - x) ^ 2 + (playerData[0][1] - y) ^ 2) > Math.sqrt((playerData[1][0] - x) ^ 2 + (playerData[1][1] - y) ^ 2)) {
             id = 1;
@@ -216,36 +220,36 @@ public class Zombie {
     public void setAlive(boolean alive) {
         this.alive = alive;
     }
-    
-    
+
+
     public boolean hitByBullet() {
-    	for(int i = 0; i < 5; i++) {
-        	if(bulletData[0][i][0]+5 > this.x && bulletData[0][i][0] < this.x+19) {
-            	if(bulletData[0][i][1]+5 > this.y && bulletData[0][i][1] < this.y+19) {
-            		bulletData[0][i][0] = -10;
-            		bulletData[0][i][1] = -10;
-            		bulletData[0][i][2] = 0;
-            		alive = false;
-            		return true;
-            		
-            	}        		
-        	}
-        	if(bulletData[1][i][0]+5 > this.x && bulletData[1][i][0] < this.x+19) {
-            	if(bulletData[1][i][1]+5 > this.y && bulletData[1][i][1] < this.y+19) {
-            		bulletData[1][i][0] = -20;
-            		bulletData[1][i][1] = -20;
-            		bulletData[1][i][4] = 0;
-            		alive = false;
-            		return true;
-            		
-            	}        		
-        	}
+        for (int i = 0; i < 5; i++) {
+            if (bulletData[0][i][0] + 5 > this.x && bulletData[0][i][0] < this.x + 19) {
+                if (bulletData[0][i][1] + 5 > this.y && bulletData[0][i][1] < this.y + 19) {
+                    bulletData[0][i][0] = -10;
+                    bulletData[0][i][1] = -10;
+                    bulletData[0][i][2] = 0;
+                    alive = false;
+                    return true;
+
+                }
+            }
+            if (bulletData[1][i][0] + 5 > this.x && bulletData[1][i][0] < this.x + 19) {
+                if (bulletData[1][i][1] + 5 > this.y && bulletData[1][i][1] < this.y + 19) {
+                    bulletData[1][i][0] = -20;
+                    bulletData[1][i][1] = -20;
+                    bulletData[1][i][4] = 0;
+                    alive = false;
+                    return true;
+
+                }
+            }
         }
-    	return false;
+        return false;
     }
 
-	public boolean getAlive() {
-		return alive;
-	}
-    
+    public boolean getAlive() {
+        return alive;
+    }
+
 }

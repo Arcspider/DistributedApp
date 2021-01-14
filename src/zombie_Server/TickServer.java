@@ -14,6 +14,8 @@ public class TickServer implements Runnable {
 	private int[][] playerData;
 	private Zombie[] zombieData;
 	private boolean[][] playerD;
+	private boolean p0Alive;
+	private boolean p1Alive;
 	private int[][][] bulletData;
 
 	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData) {
@@ -22,6 +24,8 @@ public class TickServer implements Runnable {
 		this.playerD = playerD;
 		this.zombieData = zombieData;
 		this.bulletData = bulletData;
+		p0Alive = true;
+		p1Alive = true;
 	}
 
     @Override
@@ -119,6 +123,16 @@ public class TickServer implements Runnable {
         if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
             space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
             space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+        }
+        if(playerData[0][6] == 0 && p0Alive) {
+        	p0Alive = false;
+        	space.put("playerDied",0);
+        	space.put("playerDied",0);
+        }
+        if(playerData[1][6] == 0 && p1Alive) {
+        	p1Alive = false;
+        	space.put("playerDied",1);
+        	space.put("playerDied",1);
         }
     }
 }

@@ -110,6 +110,7 @@ public class Zombie {
                     if (playerData[id][4] > 0) {
                         playerData[id][4]--;
                         playerData[id][5] = 60;
+                        System.out.println(playerData[id][4]);
                     }
                 }
 

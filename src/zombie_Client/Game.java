@@ -46,7 +46,7 @@ public class Game extends Canvas implements Runnable {
 		Game.client = client;
 		menu = new Menu(this, client);
 		this.addMouseListener(menu);
-		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
+		window = new Window(WIDTH, HEIGHT, "Zombie Game", this);
 
 	}
 

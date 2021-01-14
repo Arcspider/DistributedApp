@@ -14,12 +14,15 @@ public class TickServer implements Runnable {
 	private int[][] playerData;
 	private Zombie[] zombieData;
 	private boolean[][] playerD;
+	private int[][][] bulletData;
 
-	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData) {
+
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData,int[][][] bulletData) {
 		this.space = space;
 		this.playerData = playerData;
 		this.playerD = playerD;
 		this.zombieData = zombieData;
+		this.bulletData = bulletData;
 	}
 
 	@Override
@@ -65,6 +68,20 @@ public class TickServer implements Runnable {
 				playerData[i][1] = newY;
 			}
 		}
+		for (int i = 0; i <bulletData.length;i++) {
+			for(int j = 0; j <bulletData[i].length;j++) {
+				if( bulletData[i][j][4]==1) {
+					if(bulletData[i][j][0] < -20 || bulletData[i][j][0] > 980||bulletData[i][j][1] < -20|| bulletData[i][j][1] > 980/12*9) {
+						bulletData[i][j][4] = 0;
+					}	
+					bulletData[i][j][0] =bulletData[i][j][0] + bulletData[i][j][2];
+					bulletData[i][j][1] =bulletData[i][j][1] + bulletData[i][j][3];
+					space.put(0,i,j,"moveBullet",bulletData[i][j][0],bulletData[i][j][1],bulletData[i][j][4]);
+					space.put(1,i,j,"moveBullet",bulletData[i][j][0],bulletData[i][j][1],bulletData[i][j][4]);
+				}
+			} 
+		}
+
 
 		for (int i = 0; i < zombieData.length; i++) {
 			if (zombieData[i] != null){

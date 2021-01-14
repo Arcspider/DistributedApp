@@ -29,7 +29,7 @@ public class Game extends Canvas implements Runnable {
 	private static int maxZombies = 10;
 	private static int[][] zombieData = new int[maxZombies][3];
 	private static Thread[] zombieThread = new Thread[maxZombies];
-
+	private static int[][][] bulletData = new int[2][5][3];
 	private Menu menu;
 
 	public enum STATE {
@@ -104,6 +104,14 @@ public class Game extends Canvas implements Runnable {
 //			g.fillRect(0, 0, WIDTH, HEIGHT);
 			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
 			g.drawImage(image, 0, 0, this);
+			for (int i = 0; i < bulletData.length; i++) {
+				for (int j = 0; j < bulletData[i].length; j++) {
+					if (bulletData[i][j][2] == 1) {
+						g.setColor(Color.CYAN);
+						g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 5,5);
+					}
+				}
+			}
 
 
 			for (int i = 0; i < playerData.length; i++) {
@@ -153,6 +161,7 @@ public class Game extends Canvas implements Runnable {
 		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
+		new Thread(new BulletData(client.getID(), bulletData)).start();
 		this.addKeyListener(new Keys(lobby, client));
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;

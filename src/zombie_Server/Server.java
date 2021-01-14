@@ -165,64 +165,64 @@ public class Server implements Runnable {
 					new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
+				if (playerData[id][6] == 1) {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
-				switch (player[2] + "") {
-				case ("left"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = -bSpeed;
-							bulletData[id][j][3] = 0;
-							break;
+					switch (player[2] + "") {
+					case ("left"):
+						for (int j = 0; j < bulletData[id].length; j++) {
+							if (bulletData[id][j][4] == 0) {
+								bulletData[id][j][4] = 1;
+								bulletData[id][j][0] = playerData[id][0]+10;
+								bulletData[id][j][1] = playerData[id][1]+10;
+								bulletData[id][j][2] = -bSpeed;
+								bulletData[id][j][3] = 0;
+								break;
+							}
 						}
-					}
 
-					break;
-				case ("right"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = bSpeed;
-							bulletData[id][j][3] = 0;
-							break;
+						break;
+					case ("right"):
+						for (int j = 0; j < bulletData[id].length; j++) {
+							if (bulletData[id][j][4] == 0) {
+								bulletData[id][j][4] = 1;
+								bulletData[id][j][0] = playerData[id][0]+10;
+								bulletData[id][j][1] = playerData[id][1]+10;
+								bulletData[id][j][2] = bSpeed;
+								bulletData[id][j][3] = 0;
+								break;
+							}
 						}
-					}
 
-					break;
-				case ("up"):
+						break;
+					case ("up"):
 
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = 0;
-							bulletData[id][j][3] = -bSpeed;
-							break;
+						for (int j = 0; j < bulletData[id].length; j++) {
+							if (bulletData[id][j][4] == 0) {
+								bulletData[id][j][4] = 1;
+								bulletData[id][j][0] = playerData[id][0]+10;
+								bulletData[id][j][1] = playerData[id][1]+10;
+								bulletData[id][j][2] = 0;
+								bulletData[id][j][3] = -bSpeed;
+								break;
+							}
 						}
-					}
-					break;
-				case ("down"):
-					for (int j = 0; j < bulletData[id].length; j++) {
-						if (bulletData[id][j][4] == 0) {
-							bulletData[id][j][4] = 1;
-							bulletData[id][j][0] = playerData[id][0];
-							bulletData[id][j][1] = playerData[id][1];
-							bulletData[id][j][2] = 0;
-							bulletData[id][j][3] = bSpeed;
-							break;
+						break;
+					case ("down"):
+						for (int j = 0; j < bulletData[id].length; j++) {
+							if (bulletData[id][j][4] == 0) {
+								bulletData[id][j][4] = 1;
+								bulletData[id][j][0] = playerData[id][0]+10;
+								bulletData[id][j][1] = playerData[id][1]+10;
+								bulletData[id][j][2] = 0;
+								bulletData[id][j][3] = bSpeed;
+								break;
+							}
 						}
+						break;
+					default:
 					}
-					break;
-				default:
-
 				}
 			}
-
 		}
 	}
 

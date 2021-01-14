@@ -35,7 +35,7 @@ public class PlayerData implements Runnable {
 				int y = (int) t[4];
 				player[id][0]=x;
 				player[id][1]=y;
-				
+
 			} catch (InterruptedException e) {
 			}
 		}

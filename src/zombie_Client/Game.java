@@ -195,7 +195,7 @@ public class Game extends Canvas implements Runnable {
 		for (int i = 0; i < maxZombies; i = i + 5) {
 			new Thread(new ZombieData(client.getID(), i, 5, zombieData)).start();
 		}
-		this.addKeyListener(new Keys(lobby, client));
+		this.addKeyListener(new Keys(client));
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;
 	}

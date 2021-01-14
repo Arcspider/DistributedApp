@@ -17,6 +17,7 @@ public class TickServer implements Runnable {
 	private boolean p0Alive;
 	private boolean p1Alive;
 	private int[][][] bulletData;
+	private int spawnRate = 90;
 
 	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData) {
 		this.space = space;
@@ -108,8 +109,11 @@ public class TickServer implements Runnable {
 		}
 
 		broadcast();
-		if (zombieTimer == 3 * 30) {
+		if (zombieTimer == spawnRate) {
 			space.put("spawnZombie", true);
+				if(spawnRate != 1) {
+					spawnRate--;
+				}
 			zombieTimer = 0;
 		}
 		zombieTimer++;

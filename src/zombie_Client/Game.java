@@ -30,9 +30,9 @@ public class Game extends Canvas implements Runnable {
 	// [id][0 = x,1 = y]
 	private static int[][] playerData = new int[2][2];
 	// [id][0 = x, 1 = y, 2 = boolean]
-	private static int maxZombies = 10;
+	private static int maxZombies = 40;
 	private static int[][] zombieData = new int[maxZombies][3];
-	private static int[][][] bulletData = new int[2][5][3];
+	private static int[][][] bulletData = new int[2][10][3];
 	private Menu menu;
 
 	public enum STATE {

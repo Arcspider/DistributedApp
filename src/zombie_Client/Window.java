@@ -18,10 +18,8 @@ public class Window extends JFrame {
         setMaximumSize(new Dimension(width, height));
         setMinimumSize(new Dimension(width, height));
         setTitle(title);
-
         ImageIcon img = new ImageIcon("NotADiamondSword.png");
         setIconImage(img.getImage());
-
         setFocusable(true);
         requestFocus();
         pack();

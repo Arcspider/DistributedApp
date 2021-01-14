@@ -169,145 +169,151 @@ public class Server implements Runnable {
 				int id = (int) player[0];
 				if (playerData[id][6] == 1) {
 //                System.out.println("lobby test: 0:" + player[0] +", 1: " + player[1] + ", 2: "+  player[2]);
-					switch (player[2] + "") {
-					case ("left"):
-						for (int j = 0; j < bulletData[id].length; j++) {
-							if (bulletData[id][j][4] == 0) {
-								bulletData[id][j][4] = 1;
-								bulletData[id][j][0] = playerData[id][0]+10;
-								bulletData[id][j][1] = playerData[id][1]+10;
-								bulletData[id][j][2] = -bSpeed;
-								bulletData[id][j][3] = 0;
-								break;
-							}
-						}
+                    switch (player[2] + "") {
+                        case ("left"):
+                            for (int j = 0; j < bulletData[id].length; j++) {
+                                if (bulletData[id][j][4] == 0) {
+                                    bulletData[id][j][4] = 1;
+                                    bulletData[id][j][0] = playerData[id][0] + 10;
+                                    bulletData[id][j][1] = playerData[id][1] + 10;
+                                    bulletData[id][j][2] = -bSpeed;
+                                    bulletData[id][j][3] = 0;
+                                    break;
+                                }
+                            }
 
-						break;
-					case ("right"):
-						for (int j = 0; j < bulletData[id].length; j++) {
-							if (bulletData[id][j][4] == 0) {
-								bulletData[id][j][4] = 1;
-								bulletData[id][j][0] = playerData[id][0]+10;
-								bulletData[id][j][1] = playerData[id][1]+10;
-								bulletData[id][j][2] = bSpeed;
-								bulletData[id][j][3] = 0;
-								break;
-							}
-						}
+                            break;
+                        case ("right"):
+                            for (int j = 0; j < bulletData[id].length; j++) {
+                                if (bulletData[id][j][4] == 0) {
+                                    bulletData[id][j][4] = 1;
+                                    bulletData[id][j][0] = playerData[id][0] + 10;
+                                    bulletData[id][j][1] = playerData[id][1] + 10;
+                                    bulletData[id][j][2] = bSpeed;
+                                    bulletData[id][j][3] = 0;
+                                    break;
+                                }
+                            }
 
-						break;
-					case ("up"):
+                            break;
+                        case ("up"):
 
-						for (int j = 0; j < bulletData[id].length; j++) {
-							if (bulletData[id][j][4] == 0) {
-								bulletData[id][j][4] = 1;
-								bulletData[id][j][0] = playerData[id][0]+10;
-								bulletData[id][j][1] = playerData[id][1]+10;
-								bulletData[id][j][2] = 0;
-								bulletData[id][j][3] = -bSpeed;
-								break;
-							}
-						}
-						break;
-					case ("down"):
-						for (int j = 0; j < bulletData[id].length; j++) {
-							if (bulletData[id][j][4] == 0) {
-								bulletData[id][j][4] = 1;
-								bulletData[id][j][0] = playerData[id][0]+10;
-								bulletData[id][j][1] = playerData[id][1]+10;
-								bulletData[id][j][2] = 0;
-								bulletData[id][j][3] = bSpeed;
-								break;
-							}
-						}
-						break;
-					default:
-					}
-				}
-			}
-		}
-	}
+                            for (int j = 0; j < bulletData[id].length; j++) {
+                                if (bulletData[id][j][4] == 0) {
+                                    bulletData[id][j][4] = 1;
+                                    bulletData[id][j][0] = playerData[id][0] + 10;
+                                    bulletData[id][j][1] = playerData[id][1] + 10;
+                                    bulletData[id][j][2] = 0;
+                                    bulletData[id][j][3] = -bSpeed;
+                                    break;
+                                }
+                            }
+                            break;
+                        case ("down"):
+                            for (int j = 0; j < bulletData[id].length; j++) {
+                                if (bulletData[id][j][4] == 0) {
+                                    bulletData[id][j][4] = 1;
+                                    bulletData[id][j][0] = playerData[id][0] + 10;
+                                    bulletData[id][j][1] = playerData[id][1] + 10;
+                                    bulletData[id][j][2] = 0;
+                                    bulletData[id][j][3] = bSpeed;
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                    }
+                }
+            }
+        }
+    }
 
-	private static void initGame() throws InterruptedException {
-		for (int i = 0; i < numberOfJoinPlayers; i++) {
-			playerData[i][0] = 200; // set x
-			playerData[i][1] = 200; // set y
-			playerData[i][2] = 0; // set valX
-			playerData[i][3] = 0; // set valY
-			playerData[i][4] = 5; // HP
-			playerData[i][5] = 60; // Invul
-			playerData[i][6] = 1; // Alive
-		}
+    private static void initGame() throws InterruptedException {
+        int maxHP = 5;
+        for (int i = 0; i < numberOfJoinPlayers; i++) {
+            playerData[i][0] = 200; // set x
+            playerData[i][1] = 200; // set y
+            playerData[i][2] = 0; // set valX
+            playerData[i][3] = 0; // set valY
+            playerData[i][4] = maxHP; // HP
+            playerData[i][5] = 60; // Invul
+            playerData[i][6] = 1; // Alive
+        }
 
-		createZombies(maxZombiesInitial, 20, 3, 0, playerData,bulletData);
-		for (int i = 0; i < maxZombiesInitial; i++) {
-			int spawnLoc = (int) (Math.random() * 4) + 1;
-			if (spawnLoc == 1) {
-				zombieData[i].setX((int) (Math.random() * 980));
-				zombieData[i].setY(0);
-			} else if (spawnLoc == 2) {
-				zombieData[i].setX((int) (Math.random() * 980));
-				zombieData[i].setY(980 / 12 * 9);
-			} else if (spawnLoc == 3) {
-				zombieData[i].setX(0);
-				zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
-			} else if (spawnLoc == 4) {
-				zombieData[i].setX(980);
-				zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
-			}
+        createZombies(maxZombiesInitial, 20, 3, 0, playerData, bulletData);
+        for (int i = 0; i < maxZombiesInitial; i++) {
+            int spawnLoc = (int) (Math.random() * 4) + 1;
+            if (spawnLoc == 1) {
+                zombieData[i].setX((int) (Math.random() * 980));
+                zombieData[i].setY(0);
+            } else if (spawnLoc == 2) {
+                zombieData[i].setX((int) (Math.random() * 980));
+                zombieData[i].setY(980 / 12 * 9);
+            } else if (spawnLoc == 3) {
+                zombieData[i].setX(0);
+                zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
+            } else if (spawnLoc == 4) {
+                zombieData[i].setX(980);
+                zombieData[i].setY((int) (Math.random() * (980 / 12 * 9)));
+            }
 
-		}
-		for (int i = 0; i < maxZombiesInitial; i++) {
-			lobby.put(0, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
-			lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
-		}
-		// Player 1
-		lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
-		lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
-		// Player 2
-		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData)).start();
-		new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
-		state = "game";
+        }
+        for (int i = 0; i < maxZombiesInitial; i++) {
+            lobby.put(0, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
+            lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
+        }
+        // Player 1
+        lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
+        lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
+        lobby.put("playerHealth", 0, playerData[0][4]);
+        lobby.put("playerHealth", 0, playerData[0][4]);
+        // Player 2
+        lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
+        lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+        lobby.put("playerHealth", 1, playerData[1][4]);
+        lobby.put("playerHealth", 1, playerData[1][4]);
 
-	}
+        new Thread(new TickServer(lobby, playerData, playerDirection, zombieData, bulletData, maxHP)).start();
+        new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData, bulletData)).start();
+        state = "game";
 
-	private static void lobbyState() throws InterruptedException {
-		for (int i = 0; i < maxNumberOfJoinPlayers; i++) {
-			lobby.put("ServerExists"); // Lets the menu know that players can join now.
-		}
+    }
 
-		lobby.put("createID", nextID);
-		while (true) {
-			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
-			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
+    private static void lobbyState() throws InterruptedException {
+        for (int i = 0; i < maxNumberOfJoinPlayers; i++) {
+            lobby.put("ServerExists"); // Lets the menu know that players can join now.
+        }
 
-			numberOfJoinPlayers++;
-			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
-				nextID = numberOfJoinPlayers;
-				lobby.put("createID", numberOfJoinPlayers);
-				for (int i = 0; i < numberOfJoinPlayers; i++) {
-					lobby.put("#Players", numberOfJoinPlayers);
-				}
-			} else {
-				for (int i = 0; i < numberOfJoinPlayers; i++) {
-					lobby.get(new ActualField("ReadyPressed"));
-				}
-				state = "initGame";
-				break;
-			}
-		}
-	}
+        lobby.put("createID", nextID);
+        while (true) {
+            Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
+            System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
 
-	public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData,
-			int[][][] bulletData) {
-		for (int i = 0; i < maxZombies; i++) {
-			zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData, bulletData);
-		}
-		for (int i = 0; i < maxZombies; i++) {
-			zombieData[i].setZombieData(zombieData);
-		}
-	}
+            numberOfJoinPlayers++;
+            if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
+                nextID = numberOfJoinPlayers;
+                lobby.put("createID", numberOfJoinPlayers);
+                for (int i = 0; i < numberOfJoinPlayers; i++) {
+                    lobby.put("#Players", numberOfJoinPlayers);
+                }
+            } else {
+                for (int i = 0; i < numberOfJoinPlayers; i++) {
+                    lobby.get(new ActualField("ReadyPressed"));
+                }
+                state = "initGame";
+                break;
+            }
+        }
+    }
+
+    public static void createZombies(int maxZombies, int size, int acc, int id, int[][] playerData,
+                                     int[][][] bulletData) {
+        for (int i = 0; i < maxZombies; i++) {
+            zombieDataServer.spawnLock(zombieData, i, size, acc, id, playerData, bulletData);
+        }
+        for (int i = 0; i < maxZombies; i++) {
+            zombieData[i].setZombieData(zombieData);
+        }
+    }
 
 }

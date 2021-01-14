@@ -7,7 +7,7 @@ import org.jspace.Space;
 public class TickServer implements Runnable {
 
 	private Space space;
-	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer=0;
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0;
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -16,8 +16,7 @@ public class TickServer implements Runnable {
 	private boolean[][] playerD;
 	private int[][][] bulletData;
 
-
-	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData,int[][][] bulletData) {
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData) {
 		this.space = space;
 		this.playerData = playerData;
 		this.playerD = playerD;
@@ -68,37 +67,39 @@ public class TickServer implements Runnable {
 				playerData[i][1] = newY;
 			}
 		}
-		for (int i = 0; i <bulletData.length;i++) {
-			for(int j = 0; j <bulletData[i].length;j++) {
-				if( bulletData[i][j][4]==1) {
-					if(bulletData[i][j][0] < -20 || bulletData[i][j][0] > 980||bulletData[i][j][1] < -20|| bulletData[i][j][1] > 980/12*9) {
+		for (int i = 0; i < bulletData.length; i++) {
+			for (int j = 0; j < bulletData[i].length; j++) {
+				if (bulletData[i][j][4] == 1) {
+					if (bulletData[i][j][0] < -20 || bulletData[i][j][0] > 980 || bulletData[i][j][1] < -20
+							|| bulletData[i][j][1] > 980 / 12 * 9) {
 						bulletData[i][j][4] = 0;
-					}	
-					bulletData[i][j][0] =bulletData[i][j][0] + bulletData[i][j][2];
-					bulletData[i][j][1] =bulletData[i][j][1] + bulletData[i][j][3];
-					space.put(0,i,j,"moveBullet",bulletData[i][j][0],bulletData[i][j][1],bulletData[i][j][4]);
-					space.put(1,i,j,"moveBullet",bulletData[i][j][0],bulletData[i][j][1],bulletData[i][j][4]);
+					}
+					bulletData[i][j][0] = bulletData[i][j][0] + bulletData[i][j][2];
+					bulletData[i][j][1] = bulletData[i][j][1] + bulletData[i][j][3];
+					space.put(0, i, j, "moveBullet", bulletData[i][j][0], bulletData[i][j][1], bulletData[i][j][4]);
+					space.put(1, i, j, "moveBullet", bulletData[i][j][0], bulletData[i][j][1], bulletData[i][j][4]);
 				}
-			} 
+			}
 		}
 
-
 		for (int i = 0; i < zombieData.length; i++) {
-			if (zombieData[i] != null){
-				zombieData[i].move();
-				if(zombieData[i].hitByBullet()) {
-					space.put(0,"remove",i);
-					space.put(1,"remove",i);
+			if (zombieData[i] != null) {
+				if (zombieData[i].getAlive()) {
+					zombieData[i].move();
+					if (zombieData[i].hitByBullet()) {
+						space.put(0, "remove", i);
+						space.put(1, "remove", i);
+					}
 				}
-				space.put(0,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
-				space.put(1,i,"moveZombie",zombieData[i].getX(),zombieData[i].getY());
+				space.put(0, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
+				space.put(1, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
 			}
 		}
 
 		broadcast();
-		if (zombieTimer == 3*30){
+		if (zombieTimer == 3 * 30) {
 			space.put("spawnZombie", true);
-			zombieTimer=0;
+			zombieTimer = 0;
 		}
 		zombieTimer++;
 	}

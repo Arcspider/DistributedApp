@@ -209,18 +209,20 @@ public class Zombie {
     	for(int i = 0; i < 5; i++) {
         	if(bulletData[0][i][0] > this.x && bulletData[0][i][0] < this.x+19) {
             	if(bulletData[0][i][1] > this.y && bulletData[0][i][1] < this.y+19) {
-            		//bulletData[0][i][0] = -10;
-            		//bulletData[0][i][1] = -10;
-            		//bulletData[0][i][2] = 0;
+            		bulletData[0][i][0] = -10;
+            		bulletData[0][i][1] = -10;
+            		bulletData[0][i][2] = 0;
+            		alive = false;
             		return true;
             		
             	}        		
         	}
         	if(bulletData[1][i][0] > this.x && bulletData[1][i][0] < this.x+19) {
             	if(bulletData[1][i][1] > this.y && bulletData[1][i][1] < this.y+19) {
-            		//bulletData[1][i][0] = -10;
-            		//bulletData[1][i][1] = -10;
-            		//bulletData[1][i][2] = 0;
+            		bulletData[1][i][0] = -20;
+            		bulletData[1][i][1] = -20;
+            		bulletData[1][i][4] = 0;
+            		alive = false;
             		return true;
             		
             	}        		
@@ -228,5 +230,9 @@ public class Zombie {
         }
     	return false;
     }
+
+	public boolean getAlive() {
+		return alive;
+	}
     
 }

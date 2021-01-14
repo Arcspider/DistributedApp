@@ -35,7 +35,6 @@ public class zombieDataServer implements Runnable {
                 Object[] t = lobby.getp(new ActualField("spawnZombie"), new FormalField(Boolean.class));
                 if (t != null ) {
                     if (zomCurrent < maxZombies && (boolean) t[1] && zomCurrent< maxZombiesOnScreen) {
-//                createZombie(5,3,0,playerData,zomCurrent);
                         spawnLock(zombieData, zomCurrent, size, acc, id, playerData, bulletData);
                         zombieData[zomCurrent].setZombieData(zombieData);
                         try {

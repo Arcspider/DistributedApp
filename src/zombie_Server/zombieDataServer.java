@@ -12,13 +12,15 @@ public class zombieDataServer implements Runnable {
     private Zombie[] zombieData;
     private Space lobby;
     private int[][] playerData;
+    private int[][][] bulletData;
 
-    public zombieDataServer(Space lobby, int size, int acc, int id, int zomCurrent, int maxZombies, Zombie[] zombieData, int[][] playerData) {
+    public zombieDataServer(Space lobby, int size, int acc, int id, int zomCurrent, int maxZombies, Zombie[] zombieData, int[][] playerData, int[][][] bulletData) {
         this.lobby = lobby;
         this.zomCurrent = zomCurrent;
         this.zombieData = zombieData;
         this.maxZombies = maxZombies;
         this.playerData = playerData;
+        this.bulletData = bulletData;
         this.size = size;
         this.acc = acc;
         this.id = id;
@@ -33,8 +35,7 @@ public class zombieDataServer implements Runnable {
                 Object[] t = lobby.getp(new ActualField("spawnZombie"), new FormalField(Boolean.class));
                 if (t != null ) {
                     if (zomCurrent < maxZombies && (boolean) t[1] && zomCurrent< maxZombiesOnScreen) {
-//                createZombie(5,3,0,playerData,zomCurrent);
-                        spawnLock(zombieData, zomCurrent, size, acc, id, playerData);
+                        spawnLock(zombieData, zomCurrent, size, acc, id, playerData, bulletData);
                         zombieData[zomCurrent].setZombieData(zombieData);
                         try {
                             lobby.put(0, "addZombie", zomCurrent, zombieData[zomCurrent].getX(), zombieData[zomCurrent].getY());
@@ -52,16 +53,16 @@ public class zombieDataServer implements Runnable {
         }
     }
 
-    static void spawnLock(Zombie[] zombieData, int zomCurrent, int size, int acc, int id, int[][] playerData) {
+    static void spawnLock(Zombie[] zombieData, int zomCurrent, int size, int acc, int id, int[][] playerData, int[][][] bulletData) {
         int spawnLoc = (int) (Math.random() * 4) + 1;
         if (spawnLoc == 1) {
-            zombieData[zomCurrent] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData, zomCurrent);
+            zombieData[zomCurrent] = new Zombie((int) (Math.random() * 980), 0, size, acc, id, playerData, bulletData, zomCurrent);
         } else if (spawnLoc == 2) {
-            zombieData[zomCurrent] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData, zomCurrent);
+            zombieData[zomCurrent] = new Zombie((int) (Math.random() * 980), (980 / 12 * 9), size, acc, id, playerData, bulletData, zomCurrent);
         } else if (spawnLoc == 3) {
-            zombieData[zomCurrent] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, zomCurrent);
+            zombieData[zomCurrent] = new Zombie(0, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, bulletData, zomCurrent);
         } else if (spawnLoc == 4) {
-            zombieData[zomCurrent] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, zomCurrent);
+            zombieData[zomCurrent] = new Zombie(980, (int) (Math.random() * (980 / 12 * 9)), size, acc, id, playerData, bulletData, zomCurrent);
         }
     }
 }

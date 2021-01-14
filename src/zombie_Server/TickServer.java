@@ -6,21 +6,27 @@ import org.jspace.Space;
 
 public class TickServer implements Runnable {
 
-    private Space space;
-    private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0;
-    private final int MAX_FRAMESKIP = 5;
-    private final int TICKS_PER_SECOND = 25;
-    private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
-    private int[][] playerData;
-    private Zombie[] zombieData;
-    private boolean[][] playerD;
+	private Space space;
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0;
+	private final int MAX_FRAMESKIP = 5;
+	private final int TICKS_PER_SECOND = 25;
+	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
+	private int[][] playerData;
+	private Zombie[] zombieData;
+	private boolean[][] playerD;
+	private boolean p0Alive;
+	private boolean p1Alive;
+	private int[][][] bulletData;
 
-    public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData) {
-        this.space = space;
-        this.playerData = playerData;
-        this.playerD = playerD;
-        this.zombieData = zombieData;
-    }
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData) {
+		this.space = space;
+		this.playerData = playerData;
+		this.playerD = playerD;
+		this.zombieData = zombieData;
+		this.bulletData = bulletData;
+		p0Alive = true;
+		p1Alive = true;
+	}
 
     @Override
     public void run() {
@@ -70,23 +76,43 @@ public class TickServer implements Runnable {
             if (playerData[i][4] == 0) {
 				playerData[i][6] = 0;
 			}
-        }
+		}
+		for (int i = 0; i < bulletData.length; i++) {
+			for (int j = 0; j < bulletData[i].length; j++) {
+				if (bulletData[i][j][4] == 1) {
+					if (bulletData[i][j][0] < -20 || bulletData[i][j][0] > 980 || bulletData[i][j][1] < -20
+							|| bulletData[i][j][1] > 980 / 12 * 9) {
+						bulletData[i][j][4] = 0;
+					}
+					bulletData[i][j][0] = bulletData[i][j][0] + bulletData[i][j][2];
+					bulletData[i][j][1] = bulletData[i][j][1] + bulletData[i][j][3];
+					space.put(0, i, j, "moveBullet", bulletData[i][j][0], bulletData[i][j][1], bulletData[i][j][4]);
+					space.put(1, i, j, "moveBullet", bulletData[i][j][0], bulletData[i][j][1], bulletData[i][j][4]);
+				}
+			}
+		}
 
-        for (int i = 0; i < zombieData.length; i++) {
-            if (zombieData[i] != null) {
-                zombieData[i].move();
-                space.put(0, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
-                space.put(1, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
-            }
-        }
+		for (int i = 0; i < zombieData.length; i++) {
+			if (zombieData[i] != null) {
+				if (zombieData[i].getAlive()) {
+					zombieData[i].move();
+					if (zombieData[i].hitByBullet()) {
+						space.put(0, "remove", i);
+						space.put(1, "remove", i);
+					}
+				}
+				space.put(0, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
+				space.put(1, i, "moveZombie", zombieData[i].getX(), zombieData[i].getY());
+			}
+		}
 
-        broadcast();
-        if (zombieTimer == 3 * 30) {
-            space.put("spawnZombie", true);
-            zombieTimer = 0;
-        }
-        zombieTimer++;
-    }
+		broadcast();
+		if (zombieTimer == 3 * 30) {
+			space.put("spawnZombie", true);
+			zombieTimer = 0;
+		}
+		zombieTimer++;
+	}
 
     private void broadcast() throws InterruptedException {
         if (playerD[0][0] || playerD[0][1] || playerD[0][2] || playerD[0][3]) {
@@ -97,6 +123,16 @@ public class TickServer implements Runnable {
         if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
             space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
             space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+        }
+        if(playerData[0][6] == 0 && p0Alive) {
+        	p0Alive = false;
+        	space.put("playerDied",0);
+        	space.put("playerDied",0);
+        }
+        if(playerData[1][6] == 0 && p1Alive) {
+        	p1Alive = false;
+        	space.put("playerDied",1);
+        	space.put("playerDied",1);
         }
     }
 }

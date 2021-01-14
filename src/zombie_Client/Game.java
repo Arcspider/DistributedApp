@@ -19,6 +19,10 @@ public class Game extends Canvas implements Runnable {
 
 	private Thread gameThread;
 	private boolean gameActive;
+
+	private boolean p0Alive = true;
+	private boolean p1Alive = true;
+
 	private Window window;
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	private String URI = "tcp://localhost:31146/lobby?keep";
@@ -28,8 +32,7 @@ public class Game extends Canvas implements Runnable {
 	// [id][0 = x, 1 = y, 2 = boolean]
 	private static int maxZombies = 10;
 	private static int[][] zombieData = new int[maxZombies][3];
-	private static Thread[] zombieThread = new Thread[maxZombies];
-
+	private static int[][][] bulletData = new int[2][5][3];
 	private Menu menu;
 
 	public enum STATE {
@@ -42,7 +45,7 @@ public class Game extends Canvas implements Runnable {
 		Game.client = client;
 		menu = new Menu(this, client);
 		this.addMouseListener(menu);
-		window = new Window(WIDTH, HEIGHT, "Zombie Menu", this);
+		window = new Window(WIDTH, HEIGHT, "Zombie Game", this);
 
 	}
 
@@ -104,21 +107,47 @@ public class Game extends Canvas implements Runnable {
 //			g.fillRect(0, 0, WIDTH, HEIGHT);
 			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
 			g.drawImage(image, 0, 0, this);
-
-
-			for (int i = 0; i < playerData.length; i++) {
-				if (i == 0) {
-					g.setColor(Color.BLUE);
-				} else if (i == 1) {
-					g.setColor(Color.RED);
-				} else if (i == 2) {
-					g.setColor(Color.GREEN);
+			for (int i = 0; i < bulletData.length; i++) {
+				for (int j = 0; j < bulletData[i].length; j++) {
+					if (bulletData[i][j][2] == 1) {
+//						g.setColor(Color.CYAN);
+//						g.fillRect(bulletData[i][j][0], bulletData[i][j][1], 5, 5);
+						BufferedImage image2 = ImageIO.read(new File("bullet.png"));
+						g.drawImage(image2, bulletData[i][j][0], bulletData[i][j][1], this);
+					}
 				}
-				g.fillRect(playerData[i][0], playerData[i][1], 24, 24);
+			}
+
+			if (p0Alive) {
+				Object[] getP0LifeStatus = lobby.getp(new ActualField("playerDied"), new ActualField(0));
+				if (getP0LifeStatus != null) {
+					p0Alive = false;
+				}
+			}
+			if (p1Alive) {
+				Object[] getP1LifeStatus = lobby.getp(new ActualField("playerDied"), new ActualField(1));
+				if (getP1LifeStatus != null) {
+					p1Alive = false;
+				}
+			}
+
+			if (p0Alive) {
+				BufferedImage image2 = ImageIO.read(new File("24x24steve.png"));
+				g.drawImage(image2, playerData[0][0], playerData[0][1], this);
+			} else {
+				BufferedImage image2 = ImageIO.read(new File("24x24skeleton.png"));
+				g.drawImage(image2, playerData[0][0], playerData[0][1], this);
+			}
+			if (p1Alive) {
+				BufferedImage image2 = ImageIO.read(new File("24x24alex.png"));
+				g.drawImage(image2, playerData[1][0], playerData[1][1], this);
+			} else {
+				BufferedImage image2 = ImageIO.read(new File("24x24skeleton.png"));
+				g.drawImage(image2, playerData[1][0], playerData[1][1], this);
 			}
 
 			for (int[] zombies : zombieData) {
-				if (zombies != null){
+				if (zombies != null) {
 					Graphics2D q = (Graphics2D) g;
 					if (zombies[2] > 0) {
 						BufferedImage image2 = ImageIO.read(new File("20x20zombie.png"));
@@ -153,6 +182,10 @@ public class Game extends Canvas implements Runnable {
 		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
+		new Thread(new BulletData(client.getID(), bulletData)).start();
+		for (int i = 0; i < maxZombies; i = i+5) {
+			new Thread(new ZombieData(client.getID(), i, 5, zombieData)).start();
+		}
 		this.addKeyListener(new Keys(lobby, client));
 		window.setTitle("Zombie game player: " + client.getID());
 		gameState = STATE.Game;
@@ -166,8 +199,6 @@ public class Game extends Canvas implements Runnable {
 			int zombieID = (int) t[2];
 			int x = (int) t[3];
 			int y = (int) t[4];
-			zombieThread[zombieID] = new Thread(new ZombieData(client.getID(), zombieID, zombieData));
-			zombieThread[zombieID].start();
 			zombieData[zombieID][0] = x;
 			zombieData[zombieID][1] = y;
 			zombieData[zombieID][2] = 1;
@@ -175,7 +206,7 @@ public class Game extends Canvas implements Runnable {
 		t = lobby.getp(new ActualField(client.getID()), new ActualField("remove"), new FormalField(Integer.class));
 		if (t != null) {
 			int zombieID = (int) t[2];
-			zombieThread[zombieID].stop();
+			// zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
 		}
 	}

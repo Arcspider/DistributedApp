@@ -104,13 +104,13 @@ public class Game extends Canvas implements Runnable {
 			
 		} else if(gameState == STATE.GameOver) {
 			
-			BufferedImage image = ImageIO.read(new File("gameOver.jpg"));
+			BufferedImage image = ImageIO.read(new File("gameOver.png"));
 			g.drawImage(image, 0, 0, this);
 			
 		} else {
 
 
-			BufferedImage image = ImageIO.read(new File("zombie.jpg"));
+			BufferedImage image = ImageIO.read(new File("zombieBackground.jpg"));
 			g.drawImage(image, 0, 0, this);
 			for (int i = 0; i < bulletData.length; i++) {
 				for (int j = 0; j < bulletData[i].length; j++) {

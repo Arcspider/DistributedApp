@@ -8,7 +8,7 @@ import org.jspace.Space;
 import java.rmi.Remote;
 
 public class zombieDataServer implements Runnable {
-	private int maxZombies, zomTimer = 0, maxZombiesOnScreen = 10, zomCurrent, size, acc, id;
+	private int maxZombies, zomTimer = 0, maxZombiesOnScreen = 20, zomCurrent, size, acc, id;
 	private Zombie[] zombieData;
 	private Space lobby;
 	private int[][] playerData;

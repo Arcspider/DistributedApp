@@ -108,6 +108,14 @@ public class Game extends Canvas implements Runnable {
 			
 			BufferedImage image = ImageIO.read(new File("gameOver.png"));
 			g.drawImage(image, 0, 0, this);
+			
+			image = ImageIO.read(new File("highscore.png"));
+			g.drawImage(image, 275, 520, this);
+			
+			Font fnt = new Font("arial", 1, 40);
+			g.setFont(fnt);
+			g.setColor(Color.RED);
+			g.drawString("Your score: " , 350, 550);
 
 		} else {
 

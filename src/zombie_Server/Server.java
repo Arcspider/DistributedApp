@@ -173,7 +173,7 @@ public class Server implements Runnable {
 							for (int j = 0; j < bulletData[id].length; j++) {
 								if (bulletData[id][j][4] == 0) {
 									bulletData[id][j][4] = 1;
-									bulletData[id][j][0] = playerData[id][0]+10;
+									bulletData[id][j][0] = playerData[id][0]+9;
 									bulletData[id][j][1] = playerData[id][1]+10;
 									bulletData[id][j][2] = -bSpeed;
 									bulletData[id][j][3] = 0;
@@ -186,7 +186,7 @@ public class Server implements Runnable {
 							for (int j = 0; j < bulletData[id].length; j++) {
 								if (bulletData[id][j][4] == 0) {
 									bulletData[id][j][4] = 1;
-									bulletData[id][j][0] = playerData[id][0]+10;
+									bulletData[id][j][0] = playerData[id][0]+9;
 									bulletData[id][j][1] = playerData[id][1]+10;
 									bulletData[id][j][2] = bSpeed;
 									bulletData[id][j][3] = 0;
@@ -200,7 +200,7 @@ public class Server implements Runnable {
 							for (int j = 0; j < bulletData[id].length; j++) {
 								if (bulletData[id][j][4] == 0) {
 									bulletData[id][j][4] = 1;
-									bulletData[id][j][0] = playerData[id][0]+10;
+									bulletData[id][j][0] = playerData[id][0]+9;
 									bulletData[id][j][1] = playerData[id][1]+10;
 									bulletData[id][j][2] = 0;
 									bulletData[id][j][3] = -bSpeed;
@@ -212,7 +212,7 @@ public class Server implements Runnable {
 							for (int j = 0; j < bulletData[id].length; j++) {
 								if (bulletData[id][j][4] == 0) {
 									bulletData[id][j][4] = 1;
-									bulletData[id][j][0] = playerData[id][0]+10;
+									bulletData[id][j][0] = playerData[id][0]+9;
 									bulletData[id][j][1] = playerData[id][1]+10;
 									bulletData[id][j][2] = 0;
 									bulletData[id][j][3] = bSpeed;

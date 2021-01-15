@@ -12,7 +12,7 @@ public class Keys extends KeyAdapter {
 	private Client client;
 	private String URI = "tcp://localhost:31146/playerInput?keep";
 	private RemoteSpace space;
-			
+
 
 	public Keys(Client client) throws UnknownHostException, IOException {
 		this.client = client;

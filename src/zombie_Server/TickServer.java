@@ -7,7 +7,8 @@ import org.jspace.Space;
 public class TickServer implements Runnable {
 
 	private Space space;
-	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0;
+	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0, maxHP, currentHP1=maxHP,currentHP2=maxHP;
+	;
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -19,7 +20,7 @@ public class TickServer implements Runnable {
 	private int[][][] bulletData;
 	private int spawnRate = 90;
 
-	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData) {
+	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData, int maxHP) {
 		this.space = space;
 		this.playerData = playerData;
 		this.playerD = playerD;
@@ -27,6 +28,9 @@ public class TickServer implements Runnable {
 		this.bulletData = bulletData;
 		p0Alive = true;
 		p1Alive = true;
+		this.maxHP = maxHP;
+
+
 	}
 
 	@Override
@@ -124,20 +128,31 @@ public class TickServer implements Runnable {
 			space.put(0, 0, "move", playerData[0][0], playerData[0][1]);
 			space.put(1, 0, "move", playerData[0][0], playerData[0][1]);
 
+        }
+        if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
+            space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
+            space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+        }
+        if(playerData[0][6] == 0 && p0Alive) {
+        	p0Alive = false;
+        	space.put("playerDied",0);
+        	space.put("playerDied",0);
+        }
+        if(playerData[1][6] == 0 && p1Alive) {
+        	p1Alive = false;
+        	space.put("playerDied",1);
+        	space.put("playerDied",1);
+        }
+		if (playerData[0][4] != currentHP1){
+			currentHP1 = playerData[0][4];
+			space.put("playerHealth",0,playerData[0][4]);
+			space.put("playerHealth",0,playerData[0][4]);
 		}
-		if (playerD[1][0] || playerD[1][1] || playerD[1][2] || playerD[1][3]) {
-			space.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-			space.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+		if (playerData[1][4] != currentHP1){
+			currentHP2 = playerData[1][4];
+			space.put("playerHealth",1,playerData[1][4]);
+			space.put("playerHealth",1,playerData[1][4]);
 		}
-		if (playerData[0][6] == 0 && p0Alive) {
-			p0Alive = false;
-			space.put("playerDied", 0);
-			space.put("playerDied", 0);
-		}
-		if (playerData[1][6] == 0 && p1Alive) {
-			p1Alive = false;
-			space.put("playerDied", 1);
-			space.put("playerDied", 1);
-		}
+
 	}
 }

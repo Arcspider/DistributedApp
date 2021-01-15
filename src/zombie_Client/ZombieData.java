@@ -8,7 +8,7 @@ import org.jspace.FormalField;
 import org.jspace.RemoteSpace;
 
 public class ZombieData implements Runnable {
-	private String URI = "tcp://localhost:31146/lobby?keep";
+	private String URI = "tcp://localhost:31146/zombieSpace?keep";
 	private RemoteSpace space;
 	private int[][] zombieData;
 	private int clientID;

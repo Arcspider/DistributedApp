@@ -10,7 +10,7 @@ import org.jspace.RemoteSpace;
 public class Keys extends KeyAdapter {
 
 	private Client client;
-	private String URI = "tcp://localhost:31146/playerInput?keep";
+	private String URI = "tcp://localhost:31146/inputSpace?keep";
 	private RemoteSpace space;
 
 

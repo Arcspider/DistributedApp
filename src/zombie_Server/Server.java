@@ -28,7 +28,10 @@ public class Server implements Runnable {
 	private static String URI = "tcp://localhost:31146/?keep";
 	private static SpaceRepository repository = new SpaceRepository();
 	private static Space lobby = new SequentialSpace();
-	private static Space playerInput = new SequentialSpace();
+	private static Space inputSpace = new SequentialSpace();
+	private static Space playerSpace = new SequentialSpace();
+	private static Space zombieSpace = new SequentialSpace();
+	private static Space bulletSpace = new SequentialSpace();
 
 	private static int nextID = 0;
 
@@ -40,7 +43,10 @@ public class Server implements Runnable {
 	public void run() {
 		System.out.println("Server: Stating ");
 		repository.add("lobby", lobby);
-		repository.add("playerInput", playerInput);
+		repository.add("inputSpace", inputSpace);
+		repository.add("playerSpace", playerSpace);
+		repository.add("zombieSpace", zombieSpace);
+		repository.add("bulletSpace", bulletSpace);
 		repository.addGate(URI);
 		System.out.println("Server: ready");
 		switch (state) {
@@ -86,7 +92,7 @@ public class Server implements Runnable {
 		}
 		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
-			Object[] player = playerInput.getp(new FormalField(Integer.class), new ActualField("move"),
+			Object[] player = inputSpace.getp(new FormalField(Integer.class), new ActualField("move"),
 					new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
@@ -119,7 +125,7 @@ public class Server implements Runnable {
 					}
 				}
 			}
-			player = playerInput.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
+			player = inputSpace.getp(new FormalField(Integer.class), new ActualField("stop"), new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
 				switch (player[2] + "") {
@@ -162,7 +168,7 @@ public class Server implements Runnable {
 					default:
 				}
 			}
-			player = playerInput.getp(new FormalField(Integer.class), new ActualField("bullet"),
+			player = inputSpace.getp(new FormalField(Integer.class), new ActualField("bullet"),
 					new FormalField(String.class));
 			if (player != null) {
 				int id = (int) player[0];
@@ -262,12 +268,12 @@ public class Server implements Runnable {
 			lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 		}
 		// Player 1
-		lobby.put(0, 0, "move", playerData[0][0], playerData[0][1]);
-		lobby.put(1, 0, "move", playerData[0][0], playerData[0][1]);
+		playerSpace.put(0, 0, "move", playerData[0][0], playerData[0][1]);
+		playerSpace.put(1, 0, "move", playerData[0][0], playerData[0][1]);
 		// Player 2
-		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
-		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
-		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData, maxHP)).start();
+		playerSpace.put(0, 1, "move", playerData[1][0], playerData[1][1]);
+		playerSpace.put(1, 1, "move", playerData[1][0], playerData[1][1]);
+		new Thread(new TickServer(lobby,playerSpace,zombieSpace,bulletSpace, playerData, playerDirection, zombieData,bulletData, maxHP)).start();
 		new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
 		state = "game";
 

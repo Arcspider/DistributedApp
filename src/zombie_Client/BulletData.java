@@ -9,7 +9,7 @@ import org.jspace.RemoteSpace;
 
 public class BulletData implements Runnable {
 
-	private String URI = "tcp://localhost:31146/lobby?keep";
+	private String URI = "tcp://localhost:31146/bulletSpace?keep";
 	private RemoteSpace space;
 	private int[][][] bulletData;
 	private int clientID;

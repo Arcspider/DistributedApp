@@ -11,7 +11,7 @@ import org.jspace.RemoteSpace;
 
 
 public class PlayerData implements Runnable {
-	private String URI = "tcp://localhost:31146/lobby?keep";
+	private String URI = "tcp://localhost:31146/playerSpace?keep";
 //	private String URI = "tcp://localhost:80/lobby?keep";
 //	private String URI = "tcp://2.tcp.ngrok.io:12224/lobby?keep";
 	private RemoteSpace space;

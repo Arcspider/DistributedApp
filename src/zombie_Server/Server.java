@@ -11,7 +11,7 @@ public class Server implements Runnable {
 	private static int numberOfJoinPlayers = 0;
 	private static int maxNumberOfJoinPlayers = 2;
 
-	private static int maxZombiesTotal = 40, maxZombiesInitial = 5, zomTimer = 0, zombCurrent = maxZombiesInitial;
+	private static int maxZombiesTotal = 10, maxZombiesInitial = 5, zomTimer = 0, zombCurrent = maxZombiesInitial;
 
 	// [id][0 = x, 1 = y, 2 = valX. 3 = valY, 4 = HP, 5 = invultimer, 6= Alive]
 	private static int[][] playerData = new int[maxNumberOfJoinPlayers][7];
@@ -19,7 +19,7 @@ public class Server implements Runnable {
 	// [id][0 = up, 1 = down. 2 = left, 3 =right]
 	private static boolean[][] playerDirection = new boolean[maxNumberOfJoinPlayers][4];
 	//	[PlayerID][bulletID][0 = x, 1 = y, 2= valX, 3= valY, 4=boolean]
-	private static int[][][] bulletData = new int[2][10][5];
+	private static int[][][] bulletData = new int[2][5][5];
 
 	int WIDTH = 980, HEIGHT = WIDTH / 12 * 9;
 	final int MAX_FRAMESKIP = 5;

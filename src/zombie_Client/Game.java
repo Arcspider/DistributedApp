@@ -110,12 +110,12 @@ public class Game extends Canvas implements Runnable {
 			g.drawImage(image, 0, 0, this);
 			
 			image = ImageIO.read(new File("highscore.png"));
-			g.drawImage(image, 275, 520, this);
+			g.drawImage(image, 225, 520, this);
 			
 			Font fnt = new Font("arial", 1, 40);
 			g.setFont(fnt);
 			g.setColor(Color.RED);
-			g.drawString("Your score: " , 350, 550);
+			g.drawString("Your score: " , 325, 575);
 
 		} else {
 
@@ -196,7 +196,6 @@ public class Game extends Canvas implements Runnable {
 	}
 
 	public void setServer() throws UnknownHostException, IOException {
-		System.out.println("We set the game server");
 		lobby = new RemoteSpace(URI);
 		new Thread(new PlayerData(client.getID(), playerData)).start();
 		new Thread(new BulletData(client.getID(), bulletData)).start();
@@ -212,7 +211,6 @@ public class Game extends Canvas implements Runnable {
 		Object[] t = lobby.getp(new ActualField(client.getID()), new ActualField("addZombie"),
 				new FormalField(Integer.class), new FormalField(Integer.class), new FormalField(Integer.class));
 		if (t != null) {
-			System.out.println("zombie: " + (int) t[2]);
 			int zombieID = (int) t[2];
 			int x = (int) t[3];
 			int y = (int) t[4];

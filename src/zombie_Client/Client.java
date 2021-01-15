@@ -21,14 +21,14 @@ public class Client {
     }
 
     public void joinGame() throws UnknownHostException, IOException, InterruptedException {
-        System.out.println("Client: joinGame");
+//        System.out.println("Client: joinGame");
         lobby = new RemoteSpace(URI);
 
         Object[] t = lobby.get(new ActualField("createID"), new FormalField(Integer.class));
         id = (int) t[1];
-        System.out.println("Client: " + id);
+//        System.out.println("Client: " + id);
         lobby.put("gotIt", id);
-        System.out.println("Client: getID");
+//        System.out.println("Client: getID");
 
 
         //new Game(this);

@@ -38,11 +38,11 @@ public class Server implements Runnable {
 
 	@Override
 	public void run() {
-		System.out.println("Server: Stating ");
+//		System.out.println("Server: Stating ");
 		repository.add("lobby", lobby);
 		repository.add("playerInput", playerInput);
 		repository.addGate(URI);
-		System.out.println("Server: ready");
+//		System.out.println("Server: ready");
 		switch (state) {
 			case ("lobby"):
 
@@ -84,7 +84,7 @@ public class Server implements Runnable {
 			}
 
 		}
-		System.out.println("Server: Game begin");
+//		System.out.println("Server: Game begin");
 		while (state.equals("game")) {
 			Object[] player = playerInput.getp(new FormalField(Integer.class), new ActualField("move"),
 					new FormalField(String.class));
@@ -281,7 +281,7 @@ public class Server implements Runnable {
 		lobby.put("createID", nextID);
 		while (true) {
 			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
-			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
+//			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
 
 			numberOfJoinPlayers++;
 			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {

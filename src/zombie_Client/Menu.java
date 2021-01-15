@@ -88,7 +88,6 @@ public class Menu extends MouseAdapter {
 		}
 		
 		if (mouseOnTarget(mx, my, 300, 500, 340, 100)) {
-			System.out.println("Click");
 			if (!hasClickedReadyButton) {
 				hasClickedReadyButton = true;
 				try {

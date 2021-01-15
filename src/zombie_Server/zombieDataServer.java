@@ -34,13 +34,7 @@ public class zombieDataServer implements Runnable {
             try {
                 Object[] t = lobby.getp(new ActualField("spawnZombie"), new FormalField(Boolean.class));
                 if (t != null ) {
-                	for(int i =0; i<zombieData.length; i++) {
-                		if(zombieData[i] ==null || !zombieData[i].getAlive()) {
-                			zomCurrent=i;
-                			break;
-                		}
-                	
-                	}
+ 
                     if (zomCurrent < maxZombies && (boolean) t[1] && zomCurrent< maxZombiesOnScreen) {
                         spawnLock(zombieData, zomCurrent, size, acc, id, playerData, bulletData);
                         zombieData[zomCurrent].setZombieData(zombieData);
@@ -50,10 +44,11 @@ public class zombieDataServer implements Runnable {
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
+                        zomCurrent++;
   
                     }
-
                 }
+
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

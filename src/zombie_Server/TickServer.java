@@ -8,7 +8,8 @@ public class TickServer implements Runnable {
 
 	private Space space;
 	private int WIDTH = 980, HEIGHT = WIDTH / 12 * 9, zombieTimer = 0, maxHP, currentHP1=maxHP,currentHP2=maxHP;
-	;
+	private int zombieKill = 0;
+	private int spawnRato = 90;
 	private final int MAX_FRAMESKIP = 5;
 	private final int TICKS_PER_SECOND = 25;
 	private final int SKIP_TICKS = 1000 / TICKS_PER_SECOND;
@@ -103,6 +104,7 @@ public class TickServer implements Runnable {
 				if (zombieData[i].getAlive()) {
 					zombieData[i].move();
 					if (zombieData[i].hitByBullet()) {
+						zombieKill++;
 						space.put(0, "remove", i);
 						space.put(1, "remove", i);
 					}
@@ -113,7 +115,13 @@ public class TickServer implements Runnable {
 		}
 
 		broadcast();
-		if (zombieTimer == 3 * 30) {
+		if(spawnRato >= 1) {
+			spawnRato = 1;
+		}else{
+			spawnRato = 90 - zombieKill;
+		}
+			
+		if (zombieTimer == spawnRato) {
 			space.put("spawnZombie", true);
 			zombieTimer = 0;
 		}

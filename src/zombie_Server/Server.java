@@ -10,7 +10,7 @@ import org.jspace.StackSpace;
 public class Server implements Runnable {
     private static int numberOfJoinPlayers = 0;
     private static int maxNumberOfJoinPlayers = 2;
-    private static int maxZombiesTotal = 20, maxZombiesInitial = 5, zomTimer = 0, zombCurrent = maxZombiesInitial;
+    private static int maxZombiesTotal = 10, maxZombiesInitial = 5, zomTimer = 0, zombCurrent = maxZombiesInitial;
 
     // [id][0 = x, 1 = y, 2 = valX. 3 = valY]
     private static int[][] playerData = new int[maxNumberOfJoinPlayers][7];

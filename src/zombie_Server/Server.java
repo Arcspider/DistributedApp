@@ -239,8 +239,8 @@ public class Server implements Runnable {
 			playerData[i][6] = 1; // Alive
 		}
 
-		createZombies(maxZombiesInitial, 20, 3, 0, playerData,bulletData);
-		for (int i = 0; i < maxZombiesInitial; i++) {
+		createZombies(maxZombiesTotal, 20, 3, 0, playerData,bulletData);
+		for (int i = 0; i < maxZombiesTotal; i++) {
 			int spawnLoc = (int) (Math.random() * 4) + 1;
 			if (spawnLoc == 1) {
 				zombieData[i].setX((int) (Math.random() * 980));
@@ -257,7 +257,7 @@ public class Server implements Runnable {
 			}
 
 		}
-		for (int i = 0; i < maxZombiesInitial; i++) {
+		for (int i = 0; i < maxZombiesTotal; i++) {
 			lobby.put(0, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 			lobby.put(1, "addZombie", i, zombieData[i].getX(), zombieData[i].getY());
 		}
@@ -268,7 +268,7 @@ public class Server implements Runnable {
 		lobby.put(0, 1, "move", playerData[1][0], playerData[1][1]);
 		lobby.put(1, 1, "move", playerData[1][0], playerData[1][1]);
 		new Thread(new TickServer(lobby, playerData, playerDirection, zombieData,bulletData, maxHP)).start();
-		new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesInitial, maxZombiesTotal, zombieData, playerData,bulletData)).start();
+		new Thread(new zombieDataServer(lobby, 20, 3, 0, maxZombiesTotal, maxZombiesTotal, zombieData, playerData,bulletData)).start();
 		state = "game";
 
 	}
@@ -282,14 +282,13 @@ public class Server implements Runnable {
 		while (true) {
 			Object[] t = lobby.get(new ActualField("gotIt"), new ActualField(nextID));
 //			System.out.println("Server: Player " + numberOfJoinPlayers + " has joined");
-
 			numberOfJoinPlayers++;
+			for (int i = 0; i < numberOfJoinPlayers; i++) {
+				lobby.put("#Players", numberOfJoinPlayers);
+			}
 			if (numberOfJoinPlayers < maxNumberOfJoinPlayers) {
 				nextID = numberOfJoinPlayers;
 				lobby.put("createID", numberOfJoinPlayers);
-				for (int i = 0; i < numberOfJoinPlayers; i++) {
-					lobby.put("#Players", numberOfJoinPlayers);
-				}
 			} else {
 				for (int i = 0; i < numberOfJoinPlayers; i++) {
 					lobby.get(new ActualField("ReadyPressed"));

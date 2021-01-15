@@ -18,7 +18,7 @@ public class TickServer implements Runnable {
 	private boolean p0Alive;
 	private boolean p1Alive;
 	private int[][][] bulletData;
-	private int spawnRate = 90;
+	private int spawnRate = 45;
 
 	public TickServer(Space space, int[][] playerData, boolean[][] playerD, Zombie[] zombieData, int[][][] bulletData, int maxHP) {
 		this.space = space;

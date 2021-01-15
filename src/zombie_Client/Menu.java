@@ -76,7 +76,6 @@ public class Menu extends MouseAdapter {
 						try {
 
 							client.joinGame();
-
 						} catch (IOException | InterruptedException e1) {
 						}
 					}
@@ -109,10 +108,7 @@ public class Menu extends MouseAdapter {
 
 	private boolean mouseOnTarget(int mx, int my, int x, int y, int width, int height) {
 		if (mx > x && mx < x + width) {
-			if (my > y && my < y + height) {
-				return true;
-			} else
-				return false;
+			return my > y && my < y + height;
 		} else
 			return false;
 	}

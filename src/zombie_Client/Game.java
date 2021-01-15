@@ -34,6 +34,7 @@ public class Game extends Canvas implements Runnable {
 	private static int[][] zombieData = new int[maxZombies][3];
 	private static int[][][] bulletData = new int[2][10][3];
 	private int hp1 = 5, hp2 = hp1;
+	private int score = 0;
 
 	private Menu menu;
 
@@ -110,12 +111,12 @@ public class Game extends Canvas implements Runnable {
 			g.drawImage(image, 0, 0, this);
 			
 			image = ImageIO.read(new File("highscore.png"));
-			g.drawImage(image, 225, 520, this);
+			g.drawImage(image, 270, 520, this);
 			
 			Font fnt = new Font("arial", 1, 40);
 			g.setFont(fnt);
 			g.setColor(Color.RED);
-			g.drawString("Your score: " , 325, 575);
+			g.drawString("Your score: " + score, 370, 575);
 
 		} else {
 
@@ -223,6 +224,7 @@ public class Game extends Canvas implements Runnable {
 			int zombieID = (int) t[2];
 			// zombieThread[zombieID].stop(); //Not stopping the thread kills everything.
 			zombieData[zombieID][2] = 0;
+			score++;
 		}
 	}
 	private void playerHealthDraw(Graphics g) throws InterruptedException, IOException {
